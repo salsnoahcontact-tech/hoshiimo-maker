@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ほしいもメーカー｜名前を入れるとほしい物リストができる</title>
+<meta name="description" content="名前を入れるだけで、あなたがほしい物リストに入れるべき商品が5個わかる。全3,000商品から選ばれる、あなただけのリスト。#ほしいもメーカー">
+<meta property="og:type" content="website">
+<meta property="og:title" content="ほしいもメーカー｜名前を入れるとほしい物リストができる">
+<meta property="og:description" content="名前を入れるだけで、あなたのほしい物リストが完成。全3,000商品からぴったりの5個を選びます。">
+<meta property="og:image" content="__OG_IMAGE__">
+<meta property="og:url" content="__SITE_URL__">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ほしいもメーカー">
+<meta name="twitter:description" content="名前を入れるだけで、あなたのほしい物リストが完成。#ほしいもメーカー">
+<meta name="twitter:image" content="__OG_IMAGE__">
+<meta name="theme-color" content="#131921">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23ff9900'/%3E%3Ctext x='50' y='70' font-size='60' text-anchor='middle'%3E%F0%9F%9B%92%3C/text%3E%3C/svg%3E">
+<style>
+:root{
+  --nav:#131921;--nav2:#232f3e;--nav3:#37475a;--bg:#eaeded;--card:#fff;
+  --text:#0f1111;--muted:#565959;--line:#d5d9d9;--link:#007185;--link-h:#c7511f;
+  --orange:#ff9900;--orange2:#febd69;--yellow:#ffd814;--yellow-b:#fcd200;--btn-o:#ffa41c;--btn-o-b:#ff8f00;
+  --star:#ffa41c;--deal:#cc0c39;--green:#007600;
+  --font:"Hiragino Kaku Gothic ProN","Hiragino Sans","Meiryo","Yu Gothic UI","Noto Sans JP",system-ui,sans-serif;
+  --emoji:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji","Segoe UI Symbol",sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);font-size:14px;line-height:1.45}
+a{color:var(--link);text-decoration:none}
+a:hover{color:var(--link-h);text-decoration:underline}
+button{font-family:inherit;cursor:pointer}
+.emj{font-family:var(--emoji);line-height:1}
+
+/* ---------- ヘッダー ---------- */
+.nav{background:var(--nav);color:#fff}
+.nav-main{display:flex;align-items:center;gap:10px;padding:8px 14px;min-height:60px}
+.logo{display:flex;align-items:center;gap:8px;color:#fff;padding:6px 8px;border:1px solid transparent;border-radius:3px;flex-shrink:0}
+.logo:hover{border-color:#fff;text-decoration:none;color:#fff}
+.logo-mark{width:34px;height:34px;border-radius:8px;background:var(--orange);display:grid;place-items:center;font-size:20px}
+.logo-text{font-weight:800;font-size:21px;letter-spacing:.02em;white-space:nowrap}
+.logo-text b{color:var(--orange)}
+.nav-box{padding:6px 8px;border:1px solid transparent;border-radius:3px;line-height:1.2;white-space:nowrap}
+.nav-box:hover{border-color:#fff}
+.nav-box small{display:block;color:#ccc;font-size:12px}
+.nav-box strong{font-size:14px}
+.deliver{display:flex;align-items:flex-end;gap:4px;max-width:180px}
+.deliver strong{display:block;overflow:hidden;text-overflow:ellipsis}
+.search{flex:1;display:flex;height:40px;border-radius:6px;overflow:hidden;min-width:0;background:#fff}
+.search:focus-within{box-shadow:0 0 0 3px var(--orange)}
+.search-cat{background:#e6e6e6;color:#555;font-size:12px;display:flex;align-items:center;padding:0 10px;border-right:1px solid #cdcdcd;white-space:nowrap}
+.search input{flex:1;border:0;outline:0;font-size:15px;padding:0 10px;min-width:0;font-family:inherit;color:var(--text)}
+.search button{width:48px;border:0;background:var(--orange2);font-size:18px}
+.search button:hover{background:#f3a847}
+.cart{display:flex;align-items:flex-end;gap:2px;font-weight:700;position:relative}
+.cart .emj{font-size:28px}
+.cart-count{position:absolute;left:18px;top:0;color:var(--orange);font-size:15px;font-weight:800}
+.nav-sub{background:var(--nav2);display:flex;gap:2px;padding:4px 10px;overflow-x:auto;scrollbar-width:none;white-space:nowrap}
+.nav-sub::-webkit-scrollbar{display:none}
+.nav-sub a{color:#fff;padding:5px 9px;border:1px solid transparent;border-radius:2px;font-size:14px}
+.nav-sub a:hover{border-color:#fff;text-decoration:none}
+.nav-sub a.all{font-weight:700}
+
+/* ---------- トップ ---------- */
+.hero{position:relative;background:linear-gradient(180deg,#1f6f7a 0%,#2a9aa2 38%,#9fd4cf 72%,var(--bg) 100%);padding:34px 16px 120px;overflow:hidden}
+.hero::after{content:"";position:absolute;inset:auto 0 0 0;height:110px;background:linear-gradient(180deg,rgba(234,237,237,0),var(--bg))}
+.hero-inner{position:relative;z-index:1;max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1.15fr .85fr;gap:24px;align-items:center}
+.hero-tag{display:inline-block;background:var(--deal);color:#fff;font-weight:700;font-size:13px;padding:3px 10px;border-radius:3px;margin-bottom:10px}
+.hero h1{margin:0 0 10px;color:#fff;font-size:clamp(26px,4.2vw,42px);line-height:1.25;font-weight:800;text-shadow:0 2px 0 rgba(0,0,0,.12)}
+.hero h1 em{font-style:normal;color:var(--yellow)}
+.hero p{margin:0 0 18px;color:#e9fbf9;font-size:15px}
+.hero-form{display:flex;gap:8px;background:#fff;padding:8px;border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.18);max-width:560px}
+.hero-form input{flex:1;min-width:0;border:1px solid #888c8c;border-radius:6px;padding:0 12px;height:48px;font-size:17px;font-family:inherit;box-shadow:0 1px 2px rgba(15,17,17,.15) inset}
+.hero-form input:focus{outline:0;border-color:#e77600;box-shadow:0 0 0 3px #c8f3fa,0 1px 2px rgba(15,17,17,.15) inset}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border-radius:100px;border:1px solid;padding:0 18px;height:36px;font-size:14px;color:var(--text);white-space:nowrap;text-decoration:none}
+.btn:hover{text-decoration:none;color:var(--text)}
+.btn-y{background:var(--yellow);border-color:var(--yellow-b);box-shadow:0 2px 5px rgba(213,217,217,.5)}
+.btn-y:hover{background:#f7ca00;border-color:#f2c200}
+.btn-o{background:var(--btn-o);border-color:var(--btn-o-b)}
+.btn-o:hover{background:#fa8900;border-color:#e3931e}
+.btn-w{background:#fff;border-color:var(--line);box-shadow:0 2px 5px rgba(213,217,217,.5)}
+.btn-w:hover{background:#f7fafa}
+.btn-x{background:#0f1111;border-color:#0f1111;color:#fff;font-weight:700}
+.btn-x:hover{background:#333;color:#fff}
+.btn-lg{height:48px;font-size:16px;padding:0 24px;font-weight:700}
+.btn-block{width:100%}
+.hero-note{margin-top:10px;color:#fff;font-size:13px;opacity:.95}
+.hero-art{position:relative;height:250px}
+.float-card{position:absolute;background:#fff;border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.2);padding:12px 14px;display:flex;align-items:center;gap:10px;font-size:13px;width:250px}
+.float-card .emj{font-size:34px;width:52px;height:52px;display:grid;place-items:center;background:#f7f8f8;border-radius:8px;flex-shrink:0}
+.float-card b{display:block;color:var(--link);font-weight:400;line-height:1.3}
+.float-card i{font-style:normal;font-weight:700;font-size:16px}
+.fc1{top:0;left:10%;transform:rotate(-4deg)}
+.fc2{top:86px;right:0;transform:rotate(3deg)}
+.fc3{top:170px;left:0;transform:rotate(-1deg)}
+
+.cards{position:relative;z-index:2;max-width:1100px;margin:-96px auto 20px;padding:0 16px;display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.card{background:#fff;padding:18px 18px 14px;display:flex;flex-direction:column}
+.card h2{font-size:19px;margin:0 0 12px;line-height:1.3}
+.card-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px 10px;flex:1}
+.card-grid div{font-size:12px;color:var(--text)}
+.card-grid .emj{display:grid;place-items:center;aspect-ratio:1;background:#f7f8f8;font-size:40px;margin-bottom:4px}
+.card a.more{margin-top:12px;font-size:13px}
+
+.howto{max-width:1100px;margin:0 auto 28px;padding:0 16px}
+.howto-box{background:#fff;padding:18px 22px;display:flex;gap:24px;flex-wrap:wrap;align-items:center}
+.howto-box h3{margin:0;font-size:18px}
+.howto-steps{display:flex;gap:18px;flex-wrap:wrap;color:var(--muted);font-size:14px}
+.howto-steps span b{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--nav2);color:#fff;font-size:12px;margin-right:6px}
+
+/* ---------- 結果 ---------- */
+#result{max-width:1240px;margin:0 auto;padding:14px 16px 30px}
+.crumb{font-size:12px;color:var(--muted);margin:4px 0 12px}
+.res-wrap{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:20px;align-items:start}
+.list{background:#fff;padding:20px 22px 8px}
+.list-head{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:flex-start;padding-bottom:14px;border-bottom:1px solid #e7e7e7}
+.list-head h1{margin:0;font-size:26px;font-weight:700;line-height:1.3;word-break:break-all}
+.list-meta{color:var(--muted);font-size:13px;margin-top:4px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.pill{display:inline-flex;align-items:center;gap:4px;background:#f0f2f2;border-radius:3px;padding:1px 7px;font-size:12px;color:var(--text)}
+.list-actions{display:flex;gap:8px;flex-wrap:wrap}
+.items{list-style:none;margin:0;padding:0}
+.item{display:grid;grid-template-columns:180px minmax(0,1fr) 190px;gap:20px;padding:22px 0;border-bottom:1px solid #e7e7e7;opacity:0;transform:translateY(8px);animation:pop .45s ease forwards}
+.item:last-child{border-bottom:0}
+@keyframes pop{to{opacity:1;transform:none}}
+.thumb{position:relative;aspect-ratio:1;background:#f7f8f8;display:grid;place-items:center;border-radius:4px;overflow:hidden}
+.thumb .emj{font-size:92px;filter:drop-shadow(0 10px 8px rgba(0,0,0,.18));transform:translateY(-4px)}
+.thumb::after{content:"";position:absolute;bottom:14%;left:30%;right:30%;height:10px;border-radius:50%;background:rgba(0,0,0,.08);filter:blur(4px)}
+.rank{position:absolute;top:8px;left:8px;background:var(--nav2);color:#fff;font-size:12px;font-weight:700;padding:2px 7px;border-radius:3px;z-index:1}
+.badges{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px}
+.b-best{background:#e47911;color:#fff;font-size:12px;padding:2px 8px 2px 7px;clip-path:polygon(0 0,100% 0,94% 50%,100% 100%,0 100%);padding-right:14px}
+.b-best+.b-cat{font-size:12px;color:var(--link)}
+.b-choice{background:var(--nav2);color:#fff;font-size:12px;padding:2px 8px}
+.b-choice em{color:var(--orange);font-style:normal}
+.b-deal{background:var(--deal);color:#fff;font-size:12px;padding:2px 8px;border-radius:2px}
+.title{font-size:18px;line-height:1.35;margin:0 0 4px;font-weight:400;word-break:auto-phrase;line-break:strict}
+.title a{color:var(--link)}
+.title .pre{color:var(--text);font-weight:700}
+.stars{display:flex;align-items:center;gap:6px;font-size:14px;margin-bottom:4px}
+.stars .s{color:var(--star);letter-spacing:1px;font-size:15px}
+.stars a{font-size:14px}
+.bought{font-size:13px;color:var(--muted);margin-bottom:6px}
+.bought b{color:var(--text)}
+.ship{font-size:13px;margin:4px 0}
+.ship b{font-weight:700}
+.stock{color:var(--green);font-size:13px}
+.stock.low{color:#b12704}
+.comment{margin-top:10px;background:#f7fafa;border-left:3px solid #c7e0e3;padding:8px 12px;font-size:14px;border-radius:0 4px 4px 0}
+.comment .who{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted);margin-bottom:2px}
+.comment .avatar{width:18px;height:18px;border-radius:50%;background:#d5d9d9;display:grid;place-items:center;font-size:10px}
+.comment .s{color:var(--star);font-size:12px}
+.comment.tip{border-left-color:var(--orange);background:#fff8ef}
+.buy{display:flex;flex-direction:column;gap:6px;align-items:stretch}
+.price{display:flex;align-items:flex-start;gap:6px;flex-wrap:wrap}
+.price .off{color:var(--deal);font-size:22px;font-weight:300;line-height:1.1}
+.price .yen{font-size:28px;font-weight:500;line-height:1.1}
+.price .yen small{font-size:14px;vertical-align:top;position:relative;top:4px;margin-right:1px}
+.ref{color:var(--muted);font-size:12px}
+.ref s{color:var(--muted)}
+.pt{font-size:12px;color:var(--text)}
+.added{font-size:12px;color:var(--muted);margin-top:2px}
+.buy .btn{height:32px;font-size:13px}
+
+.side{position:sticky;top:12px;display:flex;flex-direction:column;gap:16px}
+.box{background:#fff;padding:18px}
+.subtotal{font-size:18px;margin-bottom:12px}
+.subtotal b{font-weight:700}
+.free{color:var(--green);font-size:13px;margin-bottom:10px;display:flex;gap:6px;align-items:flex-start}
+.share-hint{font-size:12px;color:var(--muted);margin-top:8px;line-height:1.5}
+.preview{width:100%;border:1px solid var(--line);border-radius:6px;display:block;background:#f7f8f8;aspect-ratio:1}
+.box h3{margin:0 0 10px;font-size:16px}
+.side .btn+.btn{margin-top:8px}
+.again{font-size:13px;margin-top:10px;display:block;text-align:center}
+
+/* ---------- フッター ---------- */
+.totop{display:block;background:var(--nav3);color:#fff;text-align:center;padding:15px 0;font-size:13px;border:0;width:100%}
+.totop:hover{background:#485769}
+.foot{background:var(--nav2);color:#ddd;padding:28px 16px;text-align:center;font-size:12px}
+.foot-links{display:flex;gap:22px;justify-content:center;flex-wrap:wrap;margin-bottom:16px}
+.foot-links span{color:#fff;font-size:14px}
+.foot p{margin:6px 0;color:#ccc}
+.foot2{background:var(--nav);color:#999;text-align:center;font-size:12px;padding:14px}
+
+/* ---------- トースト・モーダル ---------- */
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(30px);background:#0f1111;color:#fff;padding:12px 18px;border-radius:8px;font-size:14px;opacity:0;pointer-events:none;transition:.25s;z-index:50;max-width:92vw;text-align:center;box-shadow:0 6px 20px rgba(0,0,0,.3)}
+#toast.show{opacity:1;transform:translateX(-50%)}
+.modal{position:fixed;inset:0;background:rgba(15,17,17,.55);display:none;align-items:center;justify-content:center;z-index:60;padding:16px}
+.modal.show{display:flex}
+.modal-box{background:#fff;border-radius:10px;max-width:440px;width:100%;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+.modal-head{background:#f0f2f2;padding:12px 18px;font-weight:700;font-size:16px;border-bottom:1px solid var(--line)}
+.modal-body{padding:18px}
+.modal-body p{margin:0 0 12px;font-size:14px}
+.kbd{display:inline-block;border:1px solid #bbb;border-bottom-width:3px;border-radius:5px;padding:1px 7px;font-family:ui-monospace,monospace;font-size:14px;background:#fafafa}
+.step-ok{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;background:#f0fff4;border:1px solid #b7e1c1;border-radius:6px;margin-bottom:12px;font-size:14px}
+.step-ng{background:#fff8ef;border-color:#f2d4a7}
+.modal-foot{display:flex;gap:8px;justify-content:flex-end;padding:0 18px 18px;flex-wrap:wrap}
+
+.shake{animation:shake .4s}
+@keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+
+/* ---------- スマホ ---------- */
+@media (max-width:980px){
+  .cards{grid-template-columns:repeat(2,1fr)}
+  .hero-inner{grid-template-columns:1fr}
+  .hero-art{display:none}
+  .res-wrap{grid-template-columns:1fr}
+  .side{position:static}
+  .item{grid-template-columns:150px minmax(0,1fr);}
+  .buy{grid-column:2}
+}
+@media (max-width:640px){
+  .nav-main{flex-wrap:wrap;gap:6px;padding:8px 10px}
+  .search{order:5;flex-basis:100%}
+  .deliver,.nav-hide{display:none}
+  .logo-text{font-size:19px}
+  .cart{margin-left:auto}
+  .hero{padding:24px 14px 100px}
+  .hero-form{flex-direction:column}
+  .hero-form input{flex:none;height:50px}
+  .hero-form .btn{width:100%}
+  .cards{gap:10px;padding:0 10px}
+  .card{padding:14px 12px 10px}
+  .card h2{font-size:16px}
+  .card-grid .emj{font-size:32px}
+  #result{padding:10px 8px 24px}
+  .list{padding:14px 12px 4px}
+  .list-head h1{font-size:21px}
+  .list-actions{width:100%}
+  .list-actions .btn{flex:1}
+  .item{grid-template-columns:110px minmax(0,1fr);gap:12px;padding:16px 0}
+  .thumb .emj{font-size:58px}
+  .title{font-size:15px}
+  .price .yen{font-size:22px}
+  .howto-box{padding:14px}
+}
+</style>
+</head>
+<body>
+<header class="nav">
+  <div class="nav-main">
+    <a class="logo" href="./" aria-label="ほしいもメーカー トップへ">
+      <span class="logo-mark emj">🛒</span>
+      <span class="logo-text">ほしいも<b>メーカー</b></span>
+    </a>
+    <div class="nav-box deliver">
+      <span class="emj" style="font-size:16px">📍</span>
+      <div><small>お届け先</small><strong id="deliverName">名前を入力してね</strong></div>
+    </div>
+    <form class="search" id="navForm" autocomplete="off">
+      <span class="search-cat">ほしい物リスト</span>
+      <input id="navName" maxlength="20" placeholder="名前を入力してリストを作る" aria-label="名前">
+      <button type="submit" aria-label="リストを作る"><span class="emj">🔍</span></button>
+    </form>
+    <div class="nav-box nav-hide"><small>こんにちは</small><strong>アカウント＆リスト</strong></div>
+    <div class="nav-box nav-hide"><small>返品もこちら</small><strong>注文履歴</strong></div>
+    <div class="nav-box cart" id="cartBtn" role="button" tabindex="0"><span class="emj">🛒</span><span class="cart-count" id="cartCount">0</span><span>カート</span></div>
+  </div>
+  <nav class="nav-sub" aria-label="カテゴリ">
+    <a href="#" class="all">≡ すべて</a>
+    <a href="#">タイムセール</a>
+    <a href="#">ほしい物リスト</a>
+    <a href="#">深夜のポチり</a>
+    <a href="#">推し活ストア</a>
+    <a href="#">自分へのご褒美</a>
+    <a href="#">給料日前セール</a>
+    <a href="#">配信者の機材部</a>
+    <a href="#">ととのいストア</a>
+    <a href="#">ベストセラー</a>
+  </nav>
+</header>
+
+<main>
+  <section id="top">
+    <div class="hero">
+      <div class="hero-inner">
+        <div>
+          <span class="hero-tag">新サービス</span>
+          <h1>名前を入れるだけ。<br>あなたの<em>ほしい物リスト</em>、<br>作っておきました。</h1>
+          <p>全<span id="totalCount">3,000</span>商品の中から、あなたにぴったりの5個を選びます。</p>
+          <form class="hero-form" id="heroForm" autocomplete="off">
+            <input id="heroName" maxlength="20" placeholder="あなたの名前（ニックネームOK）" aria-label="名前">
+            <button class="btn btn-o btn-lg" type="submit">リストを作る</button>
+          </form>
+          <div class="hero-note">同じ名前なら、何度やっても同じリストになります</div>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="float-card fc1"><span class="emj">⚡</span><div><b>エナジードリンク 355ml×24本</b><i>￥4,980</i></div></div>
+          <div class="float-card fc2"><span class="emj">🔦</span><div><b>ペンライト 24色 2本</b><i>￥4,980</i></div></div>
+          <div class="float-card fc3"><span class="emj">🎋</span><div><b>ししおどし 卓上サイズ</b><i>￥3,980</i></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="cards" id="cards"></div>
+    <div class="howto">
+      <div class="howto-box">
+        <h3>かんたん3ステップ</h3>
+        <div class="howto-steps">
+          <span><b>1</b>名前を入れる</span>
+          <span><b>2</b>5個の商品がリストに入る</span>
+          <span><b>3</b>画像つきでXにポスト</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="result" hidden>
+    <div class="crumb">アカウントサービス › ほしい物リスト › <span id="crumbName"></span></div>
+    <div class="res-wrap">
+      <div class="list">
+        <div class="list-head">
+          <div>
+            <h1 id="listTitle"></h1>
+            <div class="list-meta">
+              <span class="pill"><span class="emj">🌐</span>公開</span>
+              <span id="listCount">5個の商品</span>
+              <span>・</span>
+              <span>並べ替え：おすすめ順</span>
+            </div>
+          </div>
+          <div class="list-actions">
+            <button class="btn btn-x" data-act="post">𝕏 でポスト</button>
+            <button class="btn btn-w" data-act="save"><span class="emj">⬇️</span>画像を保存</button>
+          </div>
+        </div>
+        <ol class="items" id="items"></ol>
+      </div>
+      <aside class="side">
+        <div class="box">
+          <div class="free"><span class="emj">✅</span><span>このリストは<b>送料無料</b>の対象です（すべて架空なので）</span></div>
+          <div class="subtotal">小計（5個の商品）：<b id="subtotal"></b></div>
+          <button class="btn btn-y btn-block" data-act="cartall">すべてカートに入れる</button>
+          <button class="btn btn-x btn-lg btn-block" data-act="post" style="margin-top:10px">𝕏 でポスト（画像つき）</button>
+          <button class="btn btn-w btn-block" data-act="save"><span class="emj">⬇️</span>画像を保存</button>
+          <div class="share-hint" id="shareHint"></div>
+          <a href="#top" class="again" data-act="again">別の名前でリストを作る</a>
+        </div>
+        <div class="box">
+          <h3>ポストされる画像</h3>
+          <img id="preview" class="preview" alt="ほしい物リストの画像">
+        </div>
+      </aside>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <button class="totop" id="toTop">トップへ戻る</button>
+  <div class="foot">
+    <div class="foot-links"><span>ほしいもメーカーについて</span><span>よくある質問</span><span>#ほしいもメーカー</span></div>
+    <p>ほしいもメーカーは、名前から「ほしい物リスト」を作って遊ぶジョークサイトです。</p>
+    <p>実在の通販サイト・企業とは関係ありません。表示される商品・価格・レビュー・お届け日はすべて架空です。</p>
+  </div>
+  <div class="foot2">© 2026 ほしいもメーカー</div>
+</footer>
+
+<div id="toast" role="status" aria-live="polite"></div>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-box">
+    <div class="modal-head" id="modalTitle">Xにポストする</div>
+    <div class="modal-body" id="modalBody"></div>
+    <div class="modal-foot" id="modalFoot"></div>
+  </div>
+</div>
+<canvas id="cv" width="1200" height="1200" hidden></canvas>
+
+<script>
+const DATA = /*__DATA__*/null;
+(() => {
+"use strict";
+const SALT = "hoshiimo-v1";
+const HASHTAG = "#ほしいもメーカー";
+const X_LIMIT = 280;
+const $ = s => document.querySelector(s);
+const $$ = s => document.querySelectorAll(s);
+
+/* ---------- データの下準備 ---------- */
+const ITEMS = DATA.items.map(([e, n, v, t, c], i) => ({ i, e, n, v, t, c }));
+const THEMES = DATA.themes;
+const THEME_KEYS = Object.keys(THEMES);
+const byTheme = {};
+THEME_KEYS.forEach(k => byTheme[k] = []);
+const surreal = [];
+ITEMS.forEach(it => {
+  if (it.t.includes("surreal")) { surreal.push(it.i); return; }
+  it.t.forEach(k => byTheme[k] && byTheme[k].push(it.i));
+});
+const TOTAL = ITEMS.reduce((s, it) => s + it.v.length, 0);
+$("#totalCount").textContent = TOTAL.toLocaleString("ja-JP");
+
+/* ---------- 乱数（名前から毎回同じ結果） ---------- */
+function hash(str) {
+  let h1 = 0xdeadbeef, h2 = 0x41c6ce57;
+  for (let i = 0; i < str.length; i++) {
+    const ch = str.charCodeAt(i);
+    h1 = Math.imul(h1 ^ ch, 2654435761);
+    h2 = Math.imul(h2 ^ ch, 1597334677);
+  }
+  h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+  h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+  return (h2 >>> 0) ^ (h1 >>> 0);
+}
+function rng(seed) {
+  let a = seed >>> 0;
+  return () => {
+    a = (a + 0x6D2B79F5) | 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+const normalize = s => (s || "").normalize("NFKC").replace(/\s+/g, " ").trim();
+const honorific = n => /(さん|様|さま|ちゃん|くん|君|氏|殿|たん|先生|せんせい)$/.test(n) ? n : n + "さん";
+const yen = n => "￥" + n.toLocaleString("ja-JP");
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+function nicePrice(v) {
+  if (v < 1000) return Math.max(180, Math.round(v / 100) * 100 - 20);
+  if (v < 10000) return Math.round(v / 500) * 500 - 20;
+  if (v < 100000) return Math.round(v / 1000) * 1000 - 200;
+  return Math.round(v / 10000) * 10000 - 2000;
+}
+
+/* ---------- リストを作る ---------- */
+function makeList(rawName) {
+  const name = normalize(rawName);
+  const r = rng(hash(SALT + "|" + name));
+  const pick = arr => arr[Math.floor(r() * arr.length)];
+  const used = new Set();
+  const take = pool => {
+    for (let k = 0; k < 80; k++) {
+      const idx = pick(pool);
+      if (!used.has(idx)) { used.add(idx); return idx; }
+    }
+    const rest = ITEMS.filter(it => !used.has(it.i) && !it.t.includes("surreal"));
+    const idx = pick(rest).i; used.add(idx); return idx;
+  };
+  const T = pick(THEME_KEYS);
+  const U = pick(THEMES[T].nb);
+  const first = [take(byTheme[T]), take(byTheme[T]), take(byTheme[U])];
+  for (let i = first.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [first[i], first[j]] = [first[j], first[i]]; }
+  const extra = take(r() < 0.5 ? byTheme[T] : byTheme[U]);
+  const odd = take(surreal);
+  const order = r() < 0.5 ? [...first, odd, extra] : [...first, extra, odd];
+
+  const display = honorific(name);
+  const products = order.map(idx => buildProduct(ITEMS[idx], r, [T, U]));
+  const cnt = { cross: 0, named: 0, seen: new Set() };
+  products.forEach((p, k) => {
+    let c = "";
+    for (let tries = 0; tries < 6; tries++) { c = makeComment(p, products, k, display, r, cnt); if (!cnt.seen.has(c)) break; }
+    cnt.seen.add(c); p.comment = c;
+  });
+  return { name, display, theme: T, sub: U, products, total: products.reduce((s, p) => s + p.price, 0) };
+}
+
+function buildProduct(it, r, themes) {
+  // 後ろの仕様ほど「業務用」「1年分」など振り切った内容なので、少し出やすくする
+  const w = [1, 1.4, 2.4, 2.4].slice(0, it.v.length);
+  let x = r() * w.reduce((a, b) => a + b, 0), vi = 0;
+  while (x > w[vi] && vi < w.length - 1) { x -= w[vi]; vi++; }
+  const [spec, price] = it.v[vi];
+  const isOdd = it.t.includes("surreal");
+  const rating = Math.round((3.4 + r() * 1.55) * 10) / 10;
+  const reviews = Math.floor(Math.exp(r() * Math.log(48000))) + 2;
+  const home = themes.find(k => it.t.includes(k)) || it.t.find(k => THEMES[k]) || themes[0];
+  let badge = null;
+  const b = r();
+  if (b < 0.14) badge = { type: "best", cat: isOdd ? "なぜか売れている商品" : THEMES[home].label };
+  else if (b < 0.26) badge = { type: "choice" };
+  else if (b < 0.40) badge = { type: "bought", n: [50, 100, 200, 300, 500, 1000, 2000, 5000][Math.floor(r() * 8)] };
+  const sale = r() < 0.3 ? Math.floor(5 + r() * 36) : 0;
+  const ref = sale ? nicePrice(price / (1 - sale / 100)) : 0;
+  const days = 1 + Math.floor(r() * 4);
+  const joke = r() < 0.12 ? DATA.comments.delivery_jokes[Math.floor(r() * DATA.comments.delivery_jokes.length)] : null;
+  const stock = r() < 0.22 ? 1 + Math.floor(r() * 4) : 0;
+  const pre = r() < 0.18 ? ["【まとめ買い】", "【ほしいも限定】", "【在庫限り】", "【大人気】", "【訳あり】"][Math.floor(r() * 5)] : "";
+  const ptRate = [1, 1, 2, 3, 5, 10][Math.floor(r() * 6)];
+  return {
+    e: it.e, noun: it.n, spec, title: `${it.n} ${spec}`, pre, price, rating, reviews, badge, sale, ref,
+    days, joke, stock, isOdd, own: it.c, home, pts: Math.floor(price * ptRate / 100), ptRate,
+  };
+}
+
+function makeComment(p, list, k, display, r, cnt) {
+  const C = DATA.comments;
+  const pk = arr => arr[Math.floor(r() * arr.length)];
+  if (p.own && (p.isOdd || r() < 0.6)) return p.own;
+  const x = r();
+  if (x < 0.25 && cnt.cross < 1) {
+    const others = list.filter((_, j) => j !== k && !list[j].isOdd);
+    if (others.length) { cnt.cross++; return pk(C.cross).replace("{o}", pk(others).noun); }
+  }
+  if (x >= 0.25 && x < 0.42 && cnt.named < 1) { cnt.named++; return pk(C.named).replace("{n}", display); }
+  if (x < 0.88 && C.theme[p.home]) return pk(C.theme[p.home]);
+  return pk(C.generic);
+}
+
+/* ---------- 表示 ---------- */
+const WEEK = "日月火水木金土";
+function delivery(days) {
+  const d = new Date(); d.setDate(d.getDate() + days);
+  const label = days === 1 ? "明日 " : "";
+  return `${label}${d.getMonth() + 1}月${d.getDate()}日(${WEEK[d.getDay()]})`;
+}
+function starText(v) {
+  const full = Math.floor(v), half = v - full >= 0.5 ? 1 : 0;
+  return "★".repeat(full) + (half ? "★" : "") + "☆".repeat(5 - full - half);
+}
+function starHTML(v) {
+  const pct = v / 5 * 100;
+  return `<span class="s" style="background:linear-gradient(90deg,var(--star) ${pct}%,#d5d9d9 ${pct}%);-webkit-background-clip:text;background-clip:text;color:transparent">★★★★★</span>`;
+}
+function badgeHTML(p) {
+  const out = [];
+  if (p.badge?.type === "best") out.push(`<span class="b-best">ベストセラー1位</span><span class="b-cat">カテゴリ：${esc(p.badge.cat)}</span>`);
+  if (p.badge?.type === "choice") out.push(`<span class="b-choice">ほしいも<em>チョイス</em></span>`);
+  if (p.sale >= 20) out.push(`<span class="b-deal">タイムセール</span>`);
+  return out.length ? `<div class="badges">${out.join("")}</div>` : "";
+}
+function commentHTML(c) {
+  if (c.startsWith("レビュー：")) {
+    return `<div class="comment"><div class="who"><span class="avatar emj">👤</span>購入者<span class="s">★★★★★</span>ほしいもで購入</div>「${esc(c.slice(5))}」</div>`;
+  }
+  return `<div class="comment tip"><div class="who"><span class="emj">💬</span>ひとこと</div>${esc(c)}</div>`;
+}
+const todayStr = (() => { const d = new Date(); return `${d.getFullYear()}年${d.getMonth() + 1}月${d.getDate()}日`; })();
+
+function render(list) {
+  $("#listTitle").textContent = `${list.display}のほしい物リスト`;
+  $("#crumbName").textContent = `${list.display}のほしい物リスト`;
+  $("#deliverName").textContent = list.display;
+  $("#subtotal").textContent = yen(list.total);
+  $("#items").innerHTML = list.products.map((p, k) => `
+    <li class="item" style="animation-delay:${k * 90}ms">
+      <div class="thumb"><span class="rank">${k + 1}</span><span class="emj" aria-hidden="true">${p.e}</span></div>
+      <div>
+        ${badgeHTML(p)}
+        <h2 class="title"><a href="#" data-act="cart">${p.pre ? `<span class="pre">${esc(p.pre)}</span>` : ""}${esc(p.title)}</a></h2>
+        <div class="stars">${starHTML(p.rating)}<span>${p.rating.toFixed(1)}</span><a href="#" data-act="cart">${p.reviews.toLocaleString("ja-JP")}</a></div>
+        ${p.badge?.type === "bought" ? `<div class="bought">過去1か月で<b>${p.badge.n.toLocaleString("ja-JP")}点以上</b>購入されました</div>` : ""}
+        <div class="ship">${p.joke ? esc(p.joke) : `<b>${delivery(p.days)}</b> にお届け`}</div>
+        ${p.stock ? `<div class="stock low">残り${p.stock}点 ご注文はお早めに</div>` : `<div class="stock">在庫あり</div>`}
+        ${commentHTML(p.comment)}
+      </div>
+      <div class="buy">
+        <div class="price">${p.sale ? `<span class="off">-${p.sale}%</span>` : ""}<span class="yen"><small>￥</small>${p.price.toLocaleString("ja-JP")}</span></div>
+        ${p.sale ? `<div class="ref">参考価格：<s>${yen(p.ref)}</s></div>` : ""}
+        <div class="pt">${p.pts.toLocaleString("ja-JP")}pt (${p.ptRate}%)</div>
+        <div class="added">リストに追加日：${todayStr}</div>
+        <button class="btn btn-y" data-act="cart">カートに入れる</button>
+        <button class="btn btn-w" data-act="remove">削除</button>
+      </div>
+    </li>`).join("");
+}
+
+/* ---------- 画像を作る ---------- */
+const FONT = getComputedStyle(document.documentElement).getPropertyValue("--font");
+const EMOJI = getComputedStyle(document.documentElement).getPropertyValue("--emoji");
+function rr(ctx, x, y, w, h, r) {
+  ctx.beginPath();
+  if (ctx.roundRect) ctx.roundRect(x, y, w, h, r);
+  else { ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); }
+}
+function wrap(ctx, text, maxW, maxLines) {
+  const lines = []; let cur = "";
+  const noStart = "ーァィゥェォッャュョヮぁぃぅぇぉっゃゅょ、。，．・：）」』】〕！？)]!?%"; 
+  for (const ch of Array.from(text)) {
+    if (ctx.measureText(cur + ch).width > maxW && cur) {
+      let carry = "";
+      if (noStart.includes(ch) && cur.length > 1) { carry = cur.slice(-1); cur = cur.slice(0, -1); }
+      lines.push(cur); cur = carry + ch;
+      if (lines.length === maxLines) break;
+    } else cur += ch;
+  }
+  if (lines.length < maxLines) lines.push(cur);
+  else if (cur) { let last = lines[maxLines - 1]; while (ctx.measureText(last + "…").width > maxW) last = last.slice(0, -1); lines[maxLines - 1] = last + "…"; }
+  return lines;
+}
+function fitFont(ctx, text, weight, size, maxW, min) {
+  let s = size;
+  do { ctx.font = `${weight} ${s}px ${FONT}`; s -= 2; } while (ctx.measureText(text).width > maxW && s > min);
+}
+function drawImage(list) {
+  const cv = $("#cv"), ctx = cv.getContext("2d");
+  const W = 1200, H = 1200;
+  ctx.textBaseline = "alphabetic";
+  ctx.fillStyle = "#eaeded"; ctx.fillRect(0, 0, W, H);
+  // ヘッダー
+  ctx.fillStyle = "#131921"; ctx.fillRect(0, 0, W, 100);
+  ctx.fillStyle = "#ff9900"; rr(ctx, 40, 24, 52, 52, 12); ctx.fill();
+  ctx.font = `30px ${EMOJI}`; ctx.textAlign = "center"; ctx.fillText("🛒", 66, 62);
+  ctx.textAlign = "left"; ctx.font = `800 38px ${FONT}`; ctx.fillStyle = "#fff"; ctx.fillText("ほしいも", 108, 64);
+  const w1 = ctx.measureText("ほしいも").width; ctx.fillStyle = "#ff9900"; ctx.fillText("メーカー", 108 + w1, 64);
+  ctx.textAlign = "right"; ctx.font = `700 30px ${FONT}`; ctx.fillStyle = "#febd69"; ctx.fillText(HASHTAG, W - 40, 62);
+  ctx.fillStyle = "#232f3e"; ctx.fillRect(0, 100, W, 44);
+  ctx.textAlign = "left"; ctx.font = `22px ${FONT}`; ctx.fillStyle = "#fff";
+  ctx.fillText(`📍 お届け先：${list.display}`, 40, 130);
+  // カード
+  ctx.fillStyle = "#fff"; ctx.fillRect(30, 164, W - 60, 990);
+  ctx.fillStyle = "#0f1111"; ctx.textAlign = "left";
+  fitFont(ctx, `${list.display}のほしい物リスト`, 800, 46, W - 140, 26);
+  ctx.fillText(`${list.display}のほしい物リスト`, 64, 226);
+  ctx.font = `22px ${FONT}`; ctx.fillStyle = "#565959";
+  ctx.fillText("🌐 公開リスト ・ 5個の商品 ・ おすすめ順", 64, 264);
+  ctx.fillStyle = "#e7e7e7"; ctx.fillRect(64, 288, W - 128, 2);
+  const top = 302, rowH = 150;
+  list.products.forEach((p, k) => {
+    const y = top + k * rowH;
+    ctx.fillStyle = "#f7f8f8"; rr(ctx, 64, y + 10, 130, 130, 10); ctx.fill();
+    ctx.fillStyle = "#232f3e"; rr(ctx, 70, y + 16, 30, 26, 5); ctx.fill();
+    ctx.fillStyle = "#fff"; ctx.font = `700 18px ${FONT}`; ctx.textAlign = "center"; ctx.fillText(String(k + 1), 85, y + 36);
+    ctx.font = `76px ${EMOJI}`; ctx.fillText(p.e, 129, y + 103);
+    ctx.textAlign = "left"; ctx.font = `30px ${FONT}`; ctx.fillStyle = "#007185";
+    const lines = wrap(ctx, p.title, 640, 2);
+    lines.forEach((ln, j) => ctx.fillText(ln, 220, y + 52 + j * 38));
+    const sy = y + 52 + lines.length * 38 + 4;
+    ctx.font = `26px ${FONT}`; ctx.fillStyle = "#ffa41c"; ctx.fillText(starText(p.rating), 220, sy);
+    const sw = ctx.measureText(starText(p.rating)).width;
+    ctx.fillStyle = "#007185"; ctx.font = `22px ${FONT}`; ctx.fillText(p.reviews.toLocaleString("ja-JP"), 230 + sw, sy - 2);
+    ctx.textAlign = "right"; ctx.fillStyle = "#0f1111"; ctx.font = `600 40px ${FONT}`;
+    ctx.fillText(yen(p.price), W - 64, y + 70);
+    if (p.sale) { ctx.font = `700 22px ${FONT}`; ctx.fillStyle = "#cc0c39"; ctx.fillText(`-${p.sale}% タイムセール`, W - 64, y + 104); }
+    else if (p.badge?.type === "best") { ctx.font = `700 22px ${FONT}`; ctx.fillStyle = "#e47911"; ctx.fillText("ベストセラー1位", W - 64, y + 104); }
+    ctx.textAlign = "left";
+    if (k < 4) { ctx.fillStyle = "#eeeeee"; ctx.fillRect(220, y + rowH - 1, W - 284, 1); }
+  });
+  // 合計
+  const ty = top + 5 * rowH + 10;
+  ctx.fillStyle = "#f0f2f2"; rr(ctx, 64, ty, W - 128, 72, 10); ctx.fill();
+  ctx.fillStyle = "#0f1111"; ctx.font = `24px ${FONT}`; ctx.fillText("小計（5個の商品）", 90, ty + 46);
+  ctx.textAlign = "right"; ctx.font = `800 40px ${FONT}`; ctx.fillText(yen(list.total), W - 90, ty + 50);
+  // フッター
+  ctx.textAlign = "center"; ctx.fillStyle = "#565959"; ctx.font = `22px ${FONT}`;
+  ctx.fillText(`名前を入れるだけで作れる  ▶  ${siteLabel()}`, W / 2, 1184);
+  return new Promise(res => cv.toBlob(b => res(b), "image/png"));
+}
+function siteLabel() {
+  const u = siteUrl().replace(/^https?:\/\//, "").replace(/\/$/, "");
+  return u.length > 46 ? "ほしいもメーカーで検索" : u;
+}
+function siteUrl() {
+  const u = new URL(location.href); u.search = ""; u.hash = "";
+  return u.href.replace(/index\.html$/, "");
+}
+
+/* ---------- ポスト文 ---------- */
+function xLen(text) {
+  const url = /https?:\/\/\S+/g;
+  let n = 0;
+  const rest = text.replace(url, () => { n += 23; return ""; });
+  for (const ch of rest) {
+    const cp = ch.codePointAt(0);
+    n += (cp <= 0x10FF || (cp >= 0x2000 && cp <= 0x200D) || (cp >= 0x2010 && cp <= 0x201F) || (cp >= 0x2032 && cp <= 0x2037)) ? 1 : 2;
+  }
+  return n;
+}
+function postText(list) {
+  const head = `${list.display}のほしい物リストができました🛒`;
+  const tail = `\n合計 ${yen(list.total)}\n\n${HASHTAG}\n${siteUrl()}`;
+  for (const mode of ["full", "noun"]) {
+    for (let k = 5; k >= 2; k--) {
+      const body = list.products.slice(0, k).map((p, i) => `${i + 1}. ${mode === "full" ? p.title : p.noun}`).join("\n") + (k < 5 ? `\n…ほか${5 - k}点` : "");
+      const t = `${head}\n\n${body}\n${tail}`;
+      if (xLen(t) <= X_LIMIT) return t;
+    }
+  }
+  return `${head}\n${tail}`;
+}
+
+/* ---------- 端末判定 ---------- */
+const isMobile = () => (navigator.userAgentData && navigator.userAgentData.mobile) || /iPhone|iPad|iPod|Android/i.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+const isMac = () => /Mac/i.test(navigator.platform || navigator.userAgent) && !isMobile();
+const canShareFile = file => !!(navigator.canShare && navigator.canShare({ files: [file] }));
+
+/* ---------- 状態 ---------- */
+let current = null, blobPromise = null, previewUrl = null;
+let cart = 0;
+
+function run(raw) {
+  const name = normalize(raw);
+  if (!name) {
+    const f = document.activeElement && document.activeElement.form ? document.activeElement.form : $("#heroForm");
+    f.classList.remove("shake"); void f.offsetWidth; f.classList.add("shake");
+    toast("名前を入力してください");
+    return;
+  }
+  current = makeList(name);
+  render(current);
+  $("#heroName").value = name; $("#navName").value = name;
+  $("#result").hidden = false; $("#top").hidden = true;
+  $("#shareHint").innerHTML = isMobile()
+    ? "ポストボタンを押すと共有メニューが開きます。<b>X</b>を選ぶと画像と文章がそのまま入ります。"
+    : `ポストボタンを押すと<b>画像がコピー</b>されてXが開きます。投稿欄で <span class="kbd">${isMac() ? "⌘" : "Ctrl"}</span> + <span class="kbd">V</span> を押すと画像が貼り付けられます。`;
+  blobPromise = (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => drawImage(current));
+  blobPromise.then(b => { if (previewUrl) URL.revokeObjectURL(previewUrl); previewUrl = URL.createObjectURL(b); $("#preview").src = previewUrl; });
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+/* ---------- ポスト・保存 ---------- */
+function fileName() { return `hoshiimo_${current.name.replace(/[\\/:*?"<>|\s]/g, "_").slice(0, 20)}.png`; }
+function download(blob) {
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob); a.download = fileName();
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+}
+async function post() {
+  if (!current) return;
+  const text = postText(current);
+  const blob = await blobPromise;
+  const file = new File([blob], fileName(), { type: "image/png" });
+  if (isMobile() && canShareFile(file)) {
+    try { await navigator.share({ files: [file], text }); return; }
+    catch (e) { if (e && e.name === "AbortError") return; }
+  }
+  let copied = false;
+  if (!isMobile() && navigator.clipboard && window.ClipboardItem) {
+    try { await navigator.clipboard.write([new ClipboardItem({ "image/png": blob })]); copied = true; } catch (e) { copied = false; }
+  }
+  const intent = "https://x.com/intent/post?text=" + encodeURIComponent(text);
+  const w = window.open(intent, "_blank");
+  if (w) { try { w.opener = null; } catch (e) {} }
+  if (!copied) download(blob);
+  showGuide(copied, !w, intent);
+}
+async function save() {
+  if (!current) return;
+  const blob = await blobPromise;
+  const file = new File([blob], fileName(), { type: "image/png" });
+  if (isMobile() && canShareFile(file)) {
+    try { await navigator.share({ files: [file] }); return; } catch (e) { if (e && e.name === "AbortError") return; }
+  }
+  download(blob);
+  toast("画像を保存しました");
+}
+function showGuide(copied, blocked, intent) {
+  const key = isMac() ? "⌘" : "Ctrl";
+  $("#modalBody").innerHTML = copied
+    ? `<div class="step-ok"><span class="emj">✅</span><div><b>画像をコピーしました</b><br>Xの投稿画面で <span class="kbd">${key}</span> + <span class="kbd">V</span> を押すと、画像が貼り付けられます。</div></div>
+       <p>文章と <b>${HASHTAG}</b> は入力済みです。画像を貼ったらそのままポストしてね。</p>`
+    : `<div class="step-ok step-ng"><span class="emj">⬇️</span><div><b>画像を保存しました</b><br>このブラウザは画像のコピーに対応していないため、画像をダウンロードしました。Xの投稿画面で画像ボタンから添付してね。</div></div>
+       <p>文章と <b>${HASHTAG}</b> は入力済みです。</p>`;
+  $("#modalFoot").innerHTML = (blocked ? `<a class="btn btn-x" href="${esc(intent)}" target="_blank" rel="noopener">𝕏 投稿画面を開く</a>` : `<a class="btn btn-w" href="${esc(intent)}" target="_blank" rel="noopener">投稿画面をもう一度開く</a>`)
+    + `<button class="btn btn-y" data-act="close">OK</button>`;
+  $("#modal").classList.add("show");
+}
+
+/* ---------- トップのカード ---------- */
+function renderCards() {
+  const titles = {
+    shachiku: "限界社会人のみなさまへ", oshi: "推し活ストア", haishin: "配信者の機材部", gohoubi: "自分へのご褒美",
+    yofukashi: "深夜にポチりがち", kinketsu: "給料日前の味方", sauna: "ととのいストア", gamer: "ゲーマーの必需品",
+    remote: "在宅ワークを快適に", amai: "甘党のための売り場", karada: "体のガタに", sleep: "とにかく寝たい",
+  };
+  const keys = Object.keys(titles).sort(() => Math.random() - 0.5).slice(0, 4);
+  $("#cards").innerHTML = keys.map(k => {
+    const pool = [...byTheme[k]].sort(() => Math.random() - 0.5).slice(0, 4).map(i => ITEMS[i]);
+    return `<div class="card"><h2>${titles[k]}</h2><div class="card-grid">${pool.map(it => `<div><span class="emj">${it.e}</span>${esc(it.n)}</div>`).join("")}</div><a class="more" href="#heroName" data-act="focus">名前を入れて自分のリストを見る</a></div>`;
+  }).join("");
+}
+
+/* ---------- 小物 ---------- */
+let toastTimer;
+function toast(msg) {
+  const t = $("#toast"); t.textContent = msg; t.classList.add("show");
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove("show"), 2600);
+}
+function backToTop(focus) {
+  $("#result").hidden = true; $("#top").hidden = false;
+  window.scrollTo({ top: 0, behavior: "smooth" });
+  if (focus) setTimeout(() => { const i = $("#heroName"); i.focus(); i.select(); }, 250);
+}
+
+document.addEventListener("click", e => {
+  const el = e.target.closest("[data-act]");
+  if (!el) return;
+  const act = el.dataset.act;
+  if (act !== "focus") e.preventDefault();
+  if (act === "post") post();
+  else if (act === "save") save();
+  else if (act === "cart") { cart++; $("#cartCount").textContent = cart; toast("カートに入れました（※架空の商品なので届きません）"); }
+  else if (act === "cartall") { cart += 5; $("#cartCount").textContent = cart; toast(`合計 ${yen(current.total)}…お財布と相談してください`); }
+  else if (act === "remove") toast("ほしい物は、そう簡単には消せません");
+  else if (act === "again") backToTop(true);
+  else if (act === "close") $("#modal").classList.remove("show");
+  else if (act === "focus") { e.preventDefault(); $("#heroName").focus(); window.scrollTo({ top: 0, behavior: "smooth" }); }
+});
+$("#modal").addEventListener("click", e => { if (e.target.id === "modal") $("#modal").classList.remove("show"); });
+document.addEventListener("keydown", e => { if (e.key === "Escape") $("#modal").classList.remove("show"); });
+$("#heroForm").addEventListener("submit", e => { e.preventDefault(); run($("#heroName").value); });
+$("#navForm").addEventListener("submit", e => { e.preventDefault(); run($("#navName").value); });
+$("#toTop").addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+$("#cartBtn").addEventListener("click", () => toast(cart ? `カートに${cart}個入っています（買えません）` : "カートは空です"));
+document.querySelector(".logo").addEventListener("click", e => { if (current) { e.preventDefault(); backToTop(false); } });
+
+renderCards();
+const q = new URLSearchParams(location.search).get("n");
+if (q) run(q);
+})();
+</script>
+</body>
+</html>

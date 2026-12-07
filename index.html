@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ほしいもメーカー｜名前を入れるとほしい物リストができる</title>
+<meta name="description" content="名前を入れるだけで、あなたがほしい物リストに入れるべき商品が5個わかる。全3,000商品から選ばれる、あなただけのリスト。#ほしいもメーカー">
+<meta property="og:type" content="website">
+<meta property="og:title" content="ほしいもメーカー｜名前を入れるとほしい物リストができる">
+<meta property="og:description" content="名前を入れるだけで、あなたのほしい物リストが完成。全3,000商品からぴったりの5個を選びます。">
+<meta property="og:image" content="https://salsnoahcontact-tech.github.io/hoshiimo-maker/ogp.png">
+<meta property="og:url" content="https://salsnoahcontact-tech.github.io/hoshiimo-maker/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ほしいもメーカー">
+<meta name="twitter:description" content="名前を入れるだけで、あなたのほしい物リストが完成。#ほしいもメーカー">
+<meta name="twitter:image" content="https://salsnoahcontact-tech.github.io/hoshiimo-maker/ogp.png">
+<meta name="theme-color" content="#131921">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23ff9900'/%3E%3Ctext x='50' y='70' font-size='60' text-anchor='middle'%3E%F0%9F%9B%92%3C/text%3E%3C/svg%3E">
+<style>
+:root{
+  --nav:#131921;--nav2:#232f3e;--nav3:#37475a;--bg:#eaeded;--card:#fff;
+  --text:#0f1111;--muted:#565959;--line:#d5d9d9;--link:#007185;--link-h:#c7511f;
+  --orange:#ff9900;--orange2:#febd69;--yellow:#ffd814;--yellow-b:#fcd200;--btn-o:#ffa41c;--btn-o-b:#ff8f00;
+  --star:#ffa41c;--deal:#cc0c39;--green:#007600;
+  --font:"Hiragino Kaku Gothic ProN","Hiragino Sans","Meiryo","Yu Gothic UI","Noto Sans JP",system-ui,sans-serif;
+  --emoji:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji","Segoe UI Symbol",sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);font-size:14px;line-height:1.45}
+a{color:var(--link);text-decoration:none}
+a:hover{color:var(--link-h);text-decoration:underline}
+button{font-family:inherit;cursor:pointer}
+.emj{font-family:var(--emoji);line-height:1}
+
+/* ---------- ヘッダー ---------- */
+.nav{background:var(--nav);color:#fff}
+.nav-main{display:flex;align-items:center;gap:10px;padding:8px 14px;min-height:60px}
+.logo{display:flex;align-items:center;gap:8px;color:#fff;padding:6px 8px;border:1px solid transparent;border-radius:3px;flex-shrink:0}
+.logo:hover{border-color:#fff;text-decoration:none;color:#fff}
+.logo-mark{width:34px;height:34px;border-radius:8px;background:var(--orange);display:grid;place-items:center;font-size:20px}
+.logo-text{font-weight:800;font-size:21px;letter-spacing:.02em;white-space:nowrap}
+.logo-text b{color:var(--orange)}
+.nav-box{padding:6px 8px;border:1px solid transparent;border-radius:3px;line-height:1.2;white-space:nowrap}
+.nav-box:hover{border-color:#fff}
+.nav-box small{display:block;color:#ccc;font-size:12px}
+.nav-box strong{font-size:14px}
+.deliver{display:flex;align-items:flex-end;gap:4px;max-width:180px}
+.deliver strong{display:block;overflow:hidden;text-overflow:ellipsis}
+.search{flex:1;display:flex;height:40px;border-radius:6px;overflow:hidden;min-width:0;background:#fff}
+.search:focus-within{box-shadow:0 0 0 3px var(--orange)}
+.search-cat{background:#e6e6e6;color:#555;font-size:12px;display:flex;align-items:center;padding:0 10px;border-right:1px solid #cdcdcd;white-space:nowrap}
+.search input{flex:1;border:0;outline:0;font-size:15px;padding:0 10px;min-width:0;font-family:inherit;color:var(--text)}
+.search button{width:48px;border:0;background:var(--orange2);font-size:18px}
+.search button:hover{background:#f3a847}
+.cart{display:flex;align-items:flex-end;gap:2px;font-weight:700;position:relative}
+.cart .emj{font-size:28px}
+.cart-count{position:absolute;left:18px;top:0;color:var(--orange);font-size:15px;font-weight:800}
+.nav-sub{background:var(--nav2);display:flex;gap:2px;padding:4px 10px;overflow-x:auto;scrollbar-width:none;white-space:nowrap}
+.nav-sub::-webkit-scrollbar{display:none}
+.nav-sub a{color:#fff;padding:5px 9px;border:1px solid transparent;border-radius:2px;font-size:14px}
+.nav-sub a:hover{border-color:#fff;text-decoration:none}
+.nav-sub a.all{font-weight:700}
+
+/* ---------- トップ ---------- */
+.hero{position:relative;background:linear-gradient(180deg,#1f6f7a 0%,#2a9aa2 38%,#9fd4cf 72%,var(--bg) 100%);padding:34px 16px 120px;overflow:hidden}
+.hero::after{content:"";position:absolute;inset:auto 0 0 0;height:110px;background:linear-gradient(180deg,rgba(234,237,237,0),var(--bg))}
+.hero-inner{position:relative;z-index:1;max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1.15fr .85fr;gap:24px;align-items:center}
+.hero-tag{display:inline-block;background:var(--deal);color:#fff;font-weight:700;font-size:13px;padding:3px 10px;border-radius:3px;margin-bottom:10px}
+.hero h1{margin:0 0 10px;color:#fff;font-size:clamp(26px,4.2vw,42px);line-height:1.25;font-weight:800;text-shadow:0 2px 0 rgba(0,0,0,.12)}
+.hero h1 em{font-style:normal;color:var(--yellow)}
+.hero p{margin:0 0 18px;color:#e9fbf9;font-size:15px}
+.hero-form{display:flex;gap:8px;background:#fff;padding:8px;border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.18);max-width:560px}
+.hero-form input{flex:1;min-width:0;border:1px solid #888c8c;border-radius:6px;padding:0 12px;height:48px;font-size:17px;font-family:inherit;box-shadow:0 1px 2px rgba(15,17,17,.15) inset}
+.hero-form input:focus{outline:0;border-color:#e77600;box-shadow:0 0 0 3px #c8f3fa,0 1px 2px rgba(15,17,17,.15) inset}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border-radius:100px;border:1px solid;padding:0 18px;height:36px;font-size:14px;color:var(--text);white-space:nowrap;text-decoration:none}
+.btn:hover{text-decoration:none;color:var(--text)}
+.btn-y{background:var(--yellow);border-color:var(--yellow-b);box-shadow:0 2px 5px rgba(213,217,217,.5)}
+.btn-y:hover{background:#f7ca00;border-color:#f2c200}
+.btn-o{background:var(--btn-o);border-color:var(--btn-o-b)}
+.btn-o:hover{background:#fa8900;border-color:#e3931e}
+.btn-w{background:#fff;border-color:var(--line);box-shadow:0 2px 5px rgba(213,217,217,.5)}
+.btn-w:hover{background:#f7fafa}
+.btn-x{background:#0f1111;border-color:#0f1111;color:#fff;font-weight:700}
+.btn-x:hover{background:#333;color:#fff}
+.btn-lg{height:48px;font-size:16px;padding:0 24px;font-weight:700}
+.btn-block{width:100%}
+.hero-note{margin-top:10px;color:#fff;font-size:13px;opacity:.95}
+.hero-art{position:relative;height:250px}
+.float-card{position:absolute;background:#fff;border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.2);padding:12px 14px;display:flex;align-items:center;gap:10px;font-size:13px;width:250px}
+.float-card .emj{font-size:34px;width:52px;height:52px;display:grid;place-items:center;background:#f7f8f8;border-radius:8px;flex-shrink:0}
+.float-card b{display:block;color:var(--link);font-weight:400;line-height:1.3}
+.float-card i{font-style:normal;font-weight:700;font-size:16px}
+.fc1{top:0;left:10%;transform:rotate(-4deg)}
+.fc2{top:86px;right:0;transform:rotate(3deg)}
+.fc3{top:170px;left:0;transform:rotate(-1deg)}
+
+.cards{position:relative;z-index:2;max-width:1100px;margin:-96px auto 20px;padding:0 16px;display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.card{background:#fff;padding:18px 18px 14px;display:flex;flex-direction:column}
+.card h2{font-size:19px;margin:0 0 12px;line-height:1.3}
+.card-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px 10px;flex:1}
+.card-grid div{font-size:12px;color:var(--text)}
+.card-grid .emj{display:grid;place-items:center;aspect-ratio:1;background:#f7f8f8;font-size:40px;margin-bottom:4px}
+.card a.more{margin-top:12px;font-size:13px}
+
+.howto{max-width:1100px;margin:0 auto 28px;padding:0 16px}
+.howto-box{background:#fff;padding:18px 22px;display:flex;gap:24px;flex-wrap:wrap;align-items:center}
+.howto-box h3{margin:0;font-size:18px}
+.howto-steps{display:flex;gap:18px;flex-wrap:wrap;color:var(--muted);font-size:14px}
+.howto-steps span b{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--nav2);color:#fff;font-size:12px;margin-right:6px}
+
+/* ---------- 結果 ---------- */
+#result{max-width:1240px;margin:0 auto;padding:14px 16px 30px}
+.crumb{font-size:12px;color:var(--muted);margin:4px 0 12px}
+.res-wrap{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:20px;align-items:start}
+.list{background:#fff;padding:20px 22px 8px}
+.list-head{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:flex-start;padding-bottom:14px;border-bottom:1px solid #e7e7e7}
+.list-head h1{margin:0;font-size:26px;font-weight:700;line-height:1.3;word-break:break-all}
+.list-meta{color:var(--muted);font-size:13px;margin-top:4px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.pill{display:inline-flex;align-items:center;gap:4px;background:#f0f2f2;border-radius:3px;padding:1px 7px;font-size:12px;color:var(--text)}
+.list-actions{display:flex;gap:8px;flex-wrap:wrap}
+.items{list-style:none;margin:0;padding:0}
+.item{display:grid;grid-template-columns:180px minmax(0,1fr) 190px;gap:20px;padding:22px 0;border-bottom:1px solid #e7e7e7;opacity:0;transform:translateY(8px);animation:pop .45s ease forwards}
+.item:last-child{border-bottom:0}
+@keyframes pop{to{opacity:1;transform:none}}
+.thumb{position:relative;aspect-ratio:1;background:#f7f8f8;display:grid;place-items:center;border-radius:4px;overflow:hidden}
+.thumb .emj{font-size:92px;filter:drop-shadow(0 10px 8px rgba(0,0,0,.18));transform:translateY(-4px)}
+.thumb::after{content:"";position:absolute;bottom:14%;left:30%;right:30%;height:10px;border-radius:50%;background:rgba(0,0,0,.08);filter:blur(4px)}
+.rank{position:absolute;top:8px;left:8px;background:var(--nav2);color:#fff;font-size:12px;font-weight:700;padding:2px 7px;border-radius:3px;z-index:1}
+.badges{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px}
+.b-best{background:#e47911;color:#fff;font-size:12px;padding:2px 8px 2px 7px;clip-path:polygon(0 0,100% 0,94% 50%,100% 100%,0 100%);padding-right:14px}
+.b-best+.b-cat{font-size:12px;color:var(--link)}
+.b-choice{background:var(--nav2);color:#fff;font-size:12px;padding:2px 8px}
+.b-choice em{color:var(--orange);font-style:normal}
+.b-deal{background:var(--deal);color:#fff;font-size:12px;padding:2px 8px;border-radius:2px}
+.title{font-size:18px;line-height:1.35;margin:0 0 4px;font-weight:400;word-break:auto-phrase;line-break:strict}
+.title a{color:var(--link)}
+.title .pre{color:var(--text);font-weight:700}
+.stars{display:flex;align-items:center;gap:6px;font-size:14px;margin-bottom:4px}
+.stars .s{color:var(--star);letter-spacing:1px;font-size:15px}
+.stars a{font-size:14px}
+.bought{font-size:13px;color:var(--muted);margin-bottom:6px}
+.bought b{color:var(--text)}
+.ship{font-size:13px;margin:4px 0}
+.ship b{font-weight:700}
+.stock{color:var(--green);font-size:13px}
+.stock.low{color:#b12704}
+.comment{margin-top:10px;background:#f7fafa;border-left:3px solid #c7e0e3;padding:8px 12px;font-size:14px;border-radius:0 4px 4px 0}
+.comment .who{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted);margin-bottom:2px}
+.comment .avatar{width:18px;height:18px;border-radius:50%;background:#d5d9d9;display:grid;place-items:center;font-size:10px}
+.comment .s{color:var(--star);font-size:12px}
+.comment.tip{border-left-color:var(--orange);background:#fff8ef}
+.buy{display:flex;flex-direction:column;gap:6px;align-items:stretch}
+.price{display:flex;align-items:flex-start;gap:6px;flex-wrap:wrap}
+.price .off{color:var(--deal);font-size:22px;font-weight:300;line-height:1.1}
+.price .yen{font-size:28px;font-weight:500;line-height:1.1}
+.price .yen small{font-size:14px;vertical-align:top;position:relative;top:4px;margin-right:1px}
+.ref{color:var(--muted);font-size:12px}
+.ref s{color:var(--muted)}
+.pt{font-size:12px;color:var(--text)}
+.added{font-size:12px;color:var(--muted);margin-top:2px}
+.buy .btn{height:32px;font-size:13px}
+
+.side{position:sticky;top:12px;display:flex;flex-direction:column;gap:16px}
+.box{background:#fff;padding:18px}
+.subtotal{font-size:18px;margin-bottom:12px}
+.subtotal b{font-weight:700}
+.free{color:var(--green);font-size:13px;margin-bottom:10px;display:flex;gap:6px;align-items:flex-start}
+.share-hint{font-size:12px;color:var(--muted);margin-top:8px;line-height:1.5}
+.preview{width:100%;border:1px solid var(--line);border-radius:6px;display:block;background:#f7f8f8;aspect-ratio:1}
+.box h3{margin:0 0 10px;font-size:16px}
+.side .btn+.btn{margin-top:8px}
+.again{font-size:13px;margin-top:10px;display:block;text-align:center}
+
+/* ---------- フッター ---------- */
+.totop{display:block;background:var(--nav3);color:#fff;text-align:center;padding:15px 0;font-size:13px;border:0;width:100%}
+.totop:hover{background:#485769}
+.foot{background:var(--nav2);color:#ddd;padding:28px 16px;text-align:center;font-size:12px}
+.foot-links{display:flex;gap:22px;justify-content:center;flex-wrap:wrap;margin-bottom:16px}
+.foot-links span{color:#fff;font-size:14px}
+.foot p{margin:6px 0;color:#ccc}
+.foot2{background:var(--nav);color:#999;text-align:center;font-size:12px;padding:14px}
+
+/* ---------- トースト・モーダル ---------- */
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(30px);background:#0f1111;color:#fff;padding:12px 18px;border-radius:8px;font-size:14px;opacity:0;pointer-events:none;transition:.25s;z-index:50;max-width:92vw;text-align:center;box-shadow:0 6px 20px rgba(0,0,0,.3)}
+#toast.show{opacity:1;transform:translateX(-50%)}
+.modal{position:fixed;inset:0;background:rgba(15,17,17,.55);display:none;align-items:center;justify-content:center;z-index:60;padding:16px}
+.modal.show{display:flex}
+.modal-box{background:#fff;border-radius:10px;max-width:440px;width:100%;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+.modal-head{background:#f0f2f2;padding:12px 18px;font-weight:700;font-size:16px;border-bottom:1px solid var(--line)}
+.modal-body{padding:18px}
+.modal-body p{margin:0 0 12px;font-size:14px}
+.kbd{display:inline-block;border:1px solid #bbb;border-bottom-width:3px;border-radius:5px;padding:1px 7px;font-family:ui-monospace,monospace;font-size:14px;background:#fafafa}
+.step-ok{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;background:#f0fff4;border:1px solid #b7e1c1;border-radius:6px;margin-bottom:12px;font-size:14px}
+.step-ng{background:#fff8ef;border-color:#f2d4a7}
+.modal-foot{display:flex;gap:8px;justify-content:flex-end;padding:0 18px 18px;flex-wrap:wrap}
+
+.shake{animation:shake .4s}
+@keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+
+/* ---------- スマホ ---------- */
+@media (max-width:980px){
+  .cards{grid-template-columns:repeat(2,1fr)}
+  .hero-inner{grid-template-columns:1fr}
+  .hero-art{display:none}
+  .res-wrap{grid-template-columns:1fr}
+  .side{position:static}
+  .item{grid-template-columns:150px minmax(0,1fr);}
+  .buy{grid-column:2}
+}
+@media (max-width:640px){
+  .nav-main{flex-wrap:wrap;gap:6px;padding:8px 10px}
+  .search{order:5;flex-basis:100%}
+  .deliver,.nav-hide{display:none}
+  .logo-text{font-size:19px}
+  .cart{margin-left:auto}
+  .hero{padding:24px 14px 100px}
+  .hero-form{flex-direction:column}
+  .hero-form input{flex:none;height:50px}
+  .hero-form .btn{width:100%}
+  .cards{gap:10px;padding:0 10px}
+  .card{padding:14px 12px 10px}
+  .card h2{font-size:16px}
+  .card-grid .emj{font-size:32px}
+  #result{padding:10px 8px 24px}
+  .list{padding:14px 12px 4px}
+  .list-head h1{font-size:21px}
+  .list-actions{width:100%}
+  .list-actions .btn{flex:1}
+  .item{grid-template-columns:110px minmax(0,1fr);gap:12px;padding:16px 0}
+  .thumb .emj{font-size:58px}
+  .title{font-size:15px}
+  .price .yen{font-size:22px}
+  .howto-box{padding:14px}
+}
+</style>
+</head>
+<body>
+<header class="nav">
+  <div class="nav-main">
+    <a class="logo" href="./" aria-label="ほしいもメーカー トップへ">
+      <span class="logo-mark emj">🛒</span>
+      <span class="logo-text">ほしいも<b>メーカー</b></span>
+    </a>
+    <div class="nav-box deliver">
+      <span class="emj" style="font-size:16px">📍</span>
+      <div><small>お届け先</small><strong id="deliverName">名前を入力してね</strong></div>
+    </div>
+    <form class="search" id="navForm" autocomplete="off">
+      <span class="search-cat">ほしい物リスト</span>
+      <input id="navName" maxlength="20" placeholder="名前を入力してリストを作る" aria-label="名前">
+      <button type="submit" aria-label="リストを作る"><span class="emj">🔍</span></button>
+    </form>
+    <div class="nav-box nav-hide"><small>こんにちは</small><strong>アカウント＆リスト</strong></div>
+    <div class="nav-box nav-hide"><small>返品もこちら</small><strong>注文履歴</strong></div>
+    <div class="nav-box cart" id="cartBtn" role="button" tabindex="0"><span class="emj">🛒</span><span class="cart-count" id="cartCount">0</span><span>カート</span></div>
+  </div>
+  <nav class="nav-sub" aria-label="カテゴリ">
+    <a href="#" class="all">≡ すべて</a>
+    <a href="#">タイムセール</a>
+    <a href="#">ほしい物リスト</a>
+    <a href="#">深夜のポチり</a>
+    <a href="#">推し活ストア</a>
+    <a href="#">自分へのご褒美</a>
+    <a href="#">給料日前セール</a>
+    <a href="#">配信者の機材部</a>
+    <a href="#">ととのいストア</a>
+    <a href="#">ベストセラー</a>
+  </nav>
+</header>
+
+<main>
+  <section id="top">
+    <div class="hero">
+      <div class="hero-inner">
+        <div>
+          <span class="hero-tag">新サービス</span>
+          <h1>名前を入れるだけ。<br>あなたの<em>ほしい物リスト</em>、<br>作っておきました。</h1>
+          <p>全<span id="totalCount">3,000</span>商品の中から、あなたにぴったりの5個を選びます。</p>
+          <form class="hero-form" id="heroForm" autocomplete="off">
+            <input id="heroName" maxlength="20" placeholder="あなたの名前（ニックネームOK）" aria-label="名前">
+            <button class="btn btn-o btn-lg" type="submit">リストを作る</button>
+          </form>
+          <div class="hero-note">同じ名前なら、何度やっても同じリストになります</div>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="float-card fc1"><span class="emj">⚡</span><div><b>エナジードリンク 355ml×24本</b><i>￥4,980</i></div></div>
+          <div class="float-card fc2"><span class="emj">🔦</span><div><b>ペンライト 24色 2本</b><i>￥4,980</i></div></div>
+          <div class="float-card fc3"><span class="emj">🎋</span><div><b>ししおどし 卓上サイズ</b><i>￥3,980</i></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="cards" id="cards"></div>
+    <div class="howto">
+      <div class="howto-box">
+        <h3>かんたん3ステップ</h3>
+        <div class="howto-steps">
+          <span><b>1</b>名前を入れる</span>
+          <span><b>2</b>5個の商品がリストに入る</span>
+          <span><b>3</b>画像つきでXにポスト</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="result" hidden>
+    <div class="crumb">アカウントサービス › ほしい物リスト › <span id="crumbName"></span></div>
+    <div class="res-wrap">
+      <div class="list">
+        <div class="list-head">
+          <div>
+            <h1 id="listTitle"></h1>
+            <div class="list-meta">
+              <span class="pill"><span class="emj">🌐</span>公開</span>
+              <span id="listCount">5個の商品</span>
+              <span>・</span>
+              <span>並べ替え：おすすめ順</span>
+            </div>
+          </div>
+          <div class="list-actions">
+            <button class="btn btn-x" data-act="post">𝕏 でポスト</button>
+            <button class="btn btn-w" data-act="save"><span class="emj">⬇️</span>画像を保存</button>
+          </div>
+        </div>
+        <ol class="items" id="items"></ol>
+      </div>
+      <aside class="side">
+        <div class="box">
+          <div class="free"><span class="emj">✅</span><span>このリストは<b>送料無料</b>の対象です（すべて架空なので）</span></div>
+          <div class="subtotal">小計（5個の商品）：<b id="subtotal"></b></div>
+          <button class="btn btn-y btn-block" data-act="cartall">すべてカートに入れる</button>
+          <button class="btn btn-x btn-lg btn-block" data-act="post" style="margin-top:10px">𝕏 でポスト（画像つき）</button>
+          <button class="btn btn-w btn-block" data-act="save"><span class="emj">⬇️</span>画像を保存</button>
+          <div class="share-hint" id="shareHint"></div>
+          <a href="#top" class="again" data-act="again">別の名前でリストを作る</a>
+        </div>
+        <div class="box">
+          <h3>ポストされる画像</h3>
+          <img id="preview" class="preview" alt="ほしい物リストの画像">
+        </div>
+      </aside>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <button class="totop" id="toTop">トップへ戻る</button>
+  <div class="foot">
+    <div class="foot-links"><span>ほしいもメーカーについて</span><span>よくある質問</span><span>#ほしいもメーカー</span></div>
+    <p>ほしいもメーカーは、名前から「ほしい物リスト」を作って遊ぶジョークサイトです。</p>
+    <p>実在の通販サイト・企業とは関係ありません。表示される商品・価格・レビュー・お届け日はすべて架空です。</p>
+  </div>
+  <div class="foot2">© 2026 ほしいもメーカー</div>
+</footer>
+
+<div id="toast" role="status" aria-live="polite"></div>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-box">
+    <div class="modal-head" id="modalTitle">Xにポストする</div>
+    <div class="modal-body" id="modalBody"></div>
+    <div class="modal-foot" id="modalFoot"></div>
+  </div>
+</div>
+<canvas id="cv" width="1200" height="1200" hidden></canvas>
+
+<script>
+const DATA = {"themes":{"shachiku":{"label":"限界社会人","nb":["sleep","karada","gohoubi","yofukashi","remote","kinketsu"]},"remote":{"label":"在宅ワーク","nb":["shachiku","interior","cafe","karada","haishin","yofukashi"]},"asa":{"label":"朝が弱い","nb":["sleep","shachiku","cafe","kaji","jisui"]},"gohoubi":{"label":"自分へのご褒美","nb":["amai","sauna","oshi","kinketsu","cafe","shachiku"]},"kinketsu":{"label":"給料日前","nb":["jisui","gohoubi","kaji","oshi","ensei"]},"benkyo":{"label":"資格勉強","nb":["cafe","shachiku","sleep","asa","yofukashi"]},"karada":{"label":"体のガタ","nb":["shachiku","remote","sauna","kenkou","gamer"]},"sleep":{"label":"睡眠不足","nb":["shachiku","asa","yofukashi","karada","gohoubi"]},"kenkou":{"label":"健康に目覚めた","nb":["diet","kintore","amai","sleep","yofukashi"]},"diet":{"label":"ダイエット決意","nb":["kenkou","amai","kintore","gohoubi","yofukashi"]},"kintore":{"label":"筋トレ","nb":["diet","kenkou","sauna","amai"]},"jisui":{"label":"ひとり暮らし自炊","nb":["kinketsu","kaji","cafe","amai","yofukashi"]},"kaji":{"label":"ズボラ家事","nb":["jisui","interior","asa","sleep","remote"]},"sauna":{"label":"ととのい","nb":["gohoubi","karada","kintore","outdoor"]},"cafe":{"label":"コーヒー沼","nb":["remote","amai","benkyo","jisui","interior"]},"amai":{"label":"甘党","nb":["diet","gohoubi","cafe","oshi","yofukashi"]},"interior":{"label":"部屋づくり","nb":["remote","kaji","otakuroom","haishin","sleep"]},"outdoor":{"label":"アウトドアに憧れ","nb":["sauna","ensei","kenkou","interior","remote"]},"oshi":{"label":"推し活","nb":["ensei","otakuroom","kinketsu","gohoubi","sousaku"]},"ensei":{"label":"遠征・現場","nb":["oshi","karada","kinketsu","sleep"]},"haishin":{"label":"配信者","nb":["gamer","remote","interior","yofukashi","sousaku"]},"gamer":{"label":"ゲーマー","nb":["haishin","yofukashi","karada","otakuroom"]},"sousaku":{"label":"創作・絵描き","nb":["haishin","yofukashi","otakuroom","shachiku","oshi"]},"otakuroom":{"label":"オタク部屋","nb":["oshi","interior","gamer","sousaku"]},"yofukashi":{"label":"深夜テンション","nb":["gamer","haishin","amai","sleep","shachiku"]}},"items":[["⚡","エナジードリンク",[["355ml×24本",4980],["500ml×24本 業務用ケース",7980],["250ml×30本 カロリーゼロ",11800],["355ml×48本 2ケース",9800]],["shachiku","yofukashi"],""],["💊","胃腸薬",[["60錠 徳用",1680],["120錠 大容量ボトル",2480],["顆粒 48包 飲み会シーズン用",3980]],["shachiku","karada"],""],["👁","目薬",[["クール度MAX 12ml",880],["疲れ目用 15ml×3本",1480],["使い切り 60本 防腐剤なし",1980]],["shachiku","karada","gamer"],""],["🧃","栄養ドリンク",[["100ml×10本",1280],["100ml×50本 箱買い",1980],["50ml×10本 ゴールド",3980]],["shachiku","sleep"],""],["🥫","缶コーヒー ブラック",[["185g×30本",2480],["185g×60本 2ケース",3980],["ボトル缶 400ml×24本",5980]],["shachiku","asa"],""],["🥤","ゼリー飲料",[["180g×30個",3480],["180g×36個 マスカット味",5480],["180g×60個 1日2個ペース",8480]],["shachiku","asa","ensei"],""],["🎒","ビジネスリュック",[["25L PC収納付き ブラック",7980],["35L 出張対応 ブラック",12800],["40L 防水 3泊対応",18800]],["shachiku","remote"],""],["👔","ワイシャツ 形態安定",[["白 5枚セット",5980],["白 10枚セット ノーアイロン",9480],["ストライプ 7枚 月曜〜日曜",13800]],["shachiku","kaji"],""],["🧦","ビジネスソックス",[["黒 10足組",1980],["黒 20足組 全部同じ柄",2980],["黒 30足組 片方なくしても安心",4980]],["shachiku","kaji"],""],["📅","卓上カレンダー",[["2027年 B6",880],["2027年 A5 書き込み欄大",1480],["2027年 祝日だけ赤い 2冊セット",1980]],["shachiku","remote"],""],["🗂","クリアファイル",[["A4 100枚",980],["A4 300枚 透明",1480],["A4 50枚 中身が見えない不透明",2480]],["shachiku"],""],["✉️","退職届用 封筒",[["白 10枚 毛筆用",680],["白 3枚 上質紙",980],["便箋セット 書き方見本付き",1480]],["shachiku"],"出すかどうかは別として、持っておくと心が軽くなります"],["🍜","カップ麺",[["しょうゆ 12個",2280],["4種アソート 20個",3480],["ビッグサイズ 12個",5480]],["shachiku","kinketsu","yofukashi"],""],["🍫","高カカオチョコ",[["カカオ72% 60枚",1480],["カカオ86% 大袋 1kg",2480],["カカオ95% 30枚 修行用",3480]],["shachiku","amai","kenkou"],""],["💆","ネックマッサージャー",[["温熱付き",5980],["温熱付き 首と肩 2台セット",9480],["コードレス 強さ15段階",13800]],["shachiku","karada","remote"],""],["🛏","仮眠用まくら",[["デスクに突っ伏す用",1980],["U字ネックピロー 低反発",2980],["顔がはまる穴あき型",4980]],["shachiku","sleep"],""],["🎧","ノイズキャンセリングイヤホン",[["ブラック",12800],["ホワイト 2台目用",19800],["右耳だけ 片耳なくした人用",6980]],["shachiku","remote"],""],["🔋","モバイルバッテリー",[["10000mAh",2980],["20000mAh 2台同時充電",4980],["40000mAh 災害級",6980]],["shachiku","ensei"],""],["🧴","ハンドクリーム",[["30g×3本",1280],["50g×5本 デスク・カバン・ポケット用",1980],["業務用 1kg ポンプ",2980]],["shachiku","kaji"],""],["📓","手帳",[["A5 2027年 週間レフト",1680],["B6 2027年 月間のみ",2480],["A5 3冊セット 今年こそ続ける用",3980]],["shachiku","benkyo"],""],["🖊","ボールペン",[["黒 0.5mm 10本",980],["黒 0.7mm 30本",1480],["4色 20本 会議でメモしてる感",2480]],["shachiku","benkyo"],""],["🗒","付箋",[["75mm角 20冊",880],["貼ってはがせる 100冊",1480],["蛍光色 400枚×12冊",1980]],["shachiku","benkyo"],""],["🚿","ドライシャンプー",[["スプレー 150g",1080],["シート 30枚×3",1480],["会社に置く用 3本セット",2480]],["shachiku","yofukashi"],""],["👞","防水 革靴",[["ブラック 26cm",6980],["ブラック 2足セット",10800],["走れる革靴 ストレッチ素材",16800]],["shachiku"],""],["☂️","折りたたみ傘",[["ブラック 軽量180g",1980],["晴雨兼用 3本 会社・家・カバン用",2980],["自動開閉 大きめ 70cm",4980]],["shachiku","ensei"],""],["🍬","ミントタブレット",[["50粒×10個",1980],["激辛ミント 20個",2980],["眠気ざまし 業務用 1000粒",4980]],["shachiku","sleep"],""],["🧊","冷却シート",[["おでこ用 16枚",780],["首用 24枚",980],["会議前に頭を冷やす用 48枚",1980]],["shachiku","karada"],""],["📊","表計算ソフトの本",[["逆引き辞典",1980],["関数大全 600ページ",2980],["ショートカット早見ポスター付き",4980]],["shachiku","benkyo"],""],["🥜","プロテインバー",[["チョコ味 12本",2980],["4種アソート 24本",4980],["ランチ代わり 48本",6980]],["shachiku","kintore"],""],["🫖","ハーブティー",[["カモミール 30包",1480],["ノンカフェイン 5種 60包",2480],["リラックスブレンド 100包",3480]],["shachiku","sleep"],""],["📌","ToDoメモ帳",[["A6 100枚",780],["A5 2冊 やること多すぎ用",980],["マグネット付き 3冊",1980]],["shachiku","remote"],""],["💼","名刺入れ",[["本革 ブラック",2980],["本革 ネイビー 50枚収納",4980],["アルミ製 2個セット",6980]],["shachiku"],""],["🧥","軽量ダウンジャケット",[["ブラック M",8980],["ブラック L 通勤用",13800],["ロング丈 ひざ下まで",21800]],["shachiku","asa"],""],["🧯","消臭スプレー 衣類用",[["370ml",780],["370ml×3本",980],["詰め替え 2L",1980]],["shachiku","kaji"],""],["🎽","ハンディ扇風機",[["1台",1980],["2台 会社用と家用",2980],["首掛け 冷却プレート付き",4980]],["shachiku","ensei"],""],["🧻","ポケットティッシュ",[["30個",680],["60個",980],["会社の引き出し用 100個",1480]],["shachiku","ensei"],""],["🍙","おにぎりケース",[["1個用",680],["2個用",980],["6個 まとめて運べる",1480]],["shachiku","kinketsu"],""],["💳","社員証ケース",[["ストラップ付き",980],["伸びるリール付き",1480],["2個セット 予備付き",2480]],["shachiku"],""],["🗓","スケジュール帳 2冊目",[["B6 予備",1280],["A6 持ち歩き用",1980],["1年分の予定が入らない人用 A4",2980]],["shachiku"],""],["🥡","冷凍弁当",[["7食",4980],["14食 和洋中",7980],["28食 4週間分",11800]],["shachiku","kaji","jisui"],""],["🎙","ボイスレコーダー",[["小型 16GB",3980],["32GB 文字起こし対応",6480],["ペン型",9480]],["shachiku","benkyo"],""],["🔦","キーライト",[["1個",880],["3個",1480],["防水 カラビナ付き",1980]],["shachiku"],""],["🧾","領収書ファイル",[["A5 12か月",1280],["A4 蛇腹式",1980],["A4 3冊 確定申告前用",2980]],["shachiku","kinketsu"],""],["🧷","ネクタイピン",[["シルバー",1480],["ゴールド",2480],["3本セット 気分で変える",3480]],["shachiku"],""],["👜","書類ケース",[["A4 ファスナー付き",980],["B4 マチ付き",1480],["A4 10枚 色違い",2480]],["shachiku","benkyo"],""],["💻","ノートPCスタンド",[["アルミ 6段階",2980],["折りたたみ 持ち運び",4980],["角度自由 アーム式",6980]],["remote","karada"],""],["🖥","モニター",[["24インチ フルHD",19800],["27インチ 4K",31800],["34インチ ウルトラワイド 湾曲",47800]],["remote","gamer"],""],["⌨️","ワイヤレスキーボード",[["テンキー付き 静音",3980],["テンキーレス 白",6480],["メカニカル 青軸 打鍵音大きめ",9480]],["remote","gamer"],""],["🖱","ワイヤレスマウス",[["静音 ブラック",2480],["エルゴノミクス 縦型",3980],["トラックボール 親指操作",5980]],["remote","karada"],""],["🪴","観葉植物",[["ポトス 4号鉢",2480],["サンスベリア 6号鉢",3980],["フェイクグリーン 水やり不要 3鉢",5980]],["remote","interior"],""],["🔌","電源タップ",[["6口 2m",1980],["10口 USB付き 3m",2980],["雷ガード 12口",4980]],["remote","haishin"],""],["💡","デスクライト",[["LED 調光10段階",3980],["モニター掛け式",6480],["クリップ式 2台セット",9480]],["remote","benkyo"],""],["📹","Webカメラ",[["フルHD",3980],["4K オートフォーカス",6480],["レンズカバー付き 映りたくない日用",9480]],["remote","haishin"],""],["🪟","遮光カーテン",[["1級遮光 幅100×丈178cm 2枚",4980],["完全遮光 昼でも夜",7980],["防音 3重構造",11800]],["remote","sleep","interior"],""],["🛋","オフィスチェア",[["メッシュ ブラック",14800],["ヘッドレスト付き",23800],["リクライニング 170度 寝られる",35800]],["remote","karada"],""],["🧶","ひざ掛け",[["70×100cm",1980],["電気ひざ掛け 洗える",2980],["特大 140×200cm",4980]],["remote","sleep"],""],["🍪","個包装おかし",[["100個",2980],["アソート 300個",4980],["ひとくちサイズ 業務用 2kg",6980]],["remote","amai"],""],["⭕","リングライト",[["10インチ",2980],["18インチ スタンド付き",4980],["卓上 オンライン会議 盛れる用",6980]],["remote","haishin"],""],["☕","保温マグカップ",[["350ml ステンレス",1980],["500ml フタ付き",2980],["電動保温コースター セット",4980]],["remote","cafe"],""],["🟫","デスクマット",[["PUレザー 80×40cm",1480],["90×45cm 大判 グレー",2480],["120×60cm 机全体",3480]],["remote","gamer"],""],["🗄","デスクワゴン",[["3段 キャスター付き",5980],["鍵付き 3段",9480],["幅60cm スチール",13800]],["remote","interior"],""],["🦶","フットレスト",[["低反発",2480],["高さ調節 3段階",3980],["足元ヒーター付き",5980]],["remote","karada"],""],["🔇","吸音パネル",[["30×30cm 12枚",3980],["30×30cm 24枚 部屋一面",6480],["六角形 18枚 カラフル",9480]],["remote","haishin"],""],["📶","Wi-Fi中継器",[["コンセント直挿し",3980],["メッシュWi-Fi 2台セット",6480],["メッシュWi-Fi 3台 家中どこでも",9480]],["remote","gamer"],""],["🖨","複合機プリンター",[["A4 インクジェット",9800],["A4 モノクロレーザー",15800],["インク 6色 大容量セット",23800]],["remote"],""],["🔗","USBハブ",[["4ポート",1980],["7ポート 電源付き",2980],["ドッキングステーション 11in1",4980]],["remote","haishin"],""],["🦾","モニターアーム",[["シングル",4980],["デュアル",7980],["トリプル 社長気分",11800]],["remote","gamer"],""],["🧼","アルコールウェットティッシュ",[["80枚×3",980],["80枚×12 箱買い",1480],["詰め替え 400枚",2480]],["remote","kaji"],""],["🫖","電気ケトル",[["0.8L",2980],["1.2L 温度調節付き",4980],["0.5L 一人分 最速",6980]],["remote","jisui","cafe"],""],["⬜","ホワイトボード",[["A3 マグネット付き",1980],["60×90cm 壁掛け",2980],["卓上 両面",4980]],["remote","benkyo"],""],["🩴","ルームシューズ",[["もこもこ L",1480],["洗える 2足セット",2480],["スリッパ型 かかと踏んでOK",3480]],["remote","kaji"],""],["🎚","スタンディングデスク",[["手動昇降 100cm",19800],["電動昇降 120cm",31800],["電動 140cm メモリー機能付き",47800]],["remote","karada"],""],["📎","ケーブルクリップ",[["10個",780],["30個",980],["マグネット式 50個",1980]],["remote","haishin"],""],["🪧","在室ランプ",[["会議中ランプ",1980],["USB給電 3色",2980],["ドアに掛ける 話しかけないで札",4980]],["remote"],"オンライン会議中に家族が入ってくる事故を防ぎます"],["🔭","モバイルモニター",[["13インチ",14800],["15.6インチ",23800],["タッチ対応 15.6インチ",35800]],["remote","haishin"],""],["🧹","卓上ほうき",[["ミニ ちりとり付き",980],["充電式 卓上クリーナー",1480],["2個セット",2480]],["remote","kaji"],""],["🕰","デジタル置き時計",[["温度湿度付き",1980],["大画面",2980],["会議の残り時間が見えるタイマー付き",4980]],["remote","interior"],""],["🧃","ウォーターサーバー",[["卓上",9800],["床置き",15800],["ボトル 12L×4本付き",23800]],["remote","kenkou"],""],["🎨","画面の背景用 ついたて",[["120cm",4980],["150cm 3連",7980],["180cm 4連 生活感隠し",11800]],["remote","haishin","interior"],""],["⏰","目覚まし時計",[["ベル式 爆音90dB",2480],["2台セット 枕元と部屋の反対側用",3980],["振動式 枕の下用",5980]],["asa","sleep"],""],["🏃","逃げる目覚まし時計",[["床を走り回る",3980],["2台セット 部屋の両端用",6480],["パズルを解かないと止まらない",9480]],["asa"],""],["🌅","光目覚まし時計",[["朝日を再現",5980],["30分前から明るくなる",9480],["スマホ連動 2台",13800]],["asa","sleep"],""],["🍞","トースター",[["2枚焼き",3980],["4枚焼き 時短",6480],["タイマー付き 焼いたまま放置OK",9480]],["asa","jisui"],""],["🥣","グラノーラ",[["800g",980],["1.2kg×2袋",1480],["ドライフルーツ多め 3kg",2480]],["asa","kenkou"],""],["🥐","冷凍パン",[["クロワッサン 20個",1980],["食パン 6枚×4袋",2980],["ミニサイズ 朝食用 40個",4980]],["asa","jisui"],""],["💇","寝ぐせ直しスプレー",[["280ml",880],["280ml×3本",1480],["詰め替え 業務用 1L",1980]],["asa"],""],["🧴","オールインワンジェル",[["80g",1980],["200g 大容量",2980],["詰め替え 3袋",4980]],["asa","kaji"],""],["🥛","飲むヨーグルト",[["900g×3本",1980],["180g×24本",2980],["プレーン 1L×6本",4980]],["asa","kenkou"],""],["🍌","バナナスタンド",[["木製",1280],["ステンレス 2本掛け",1980],["バナナ形ケース 3個",2980]],["asa","jisui"],""],["🧼","朝用 フェイスシート",[["32枚",1280],["32枚×3 洗顔代わり",1980],["大判 50枚 1枚で全部終わる",2980]],["asa","kaji"],""],["⌚","スマートウォッチ",[["睡眠計測付き",6980],["心拍・歩数 ブラック",10800],["振動アラーム 腕で起こす",16800]],["asa","sleep","kenkou"],""],["🪥","電動歯ブラシ",[["音波式",3980],["替えブラシ 8本付き",6480],["2分でお知らせ タイマー付き",9480]],["asa","kenkou"],""],["👟","スリッポン",[["ブラック 26cm",2980],["ホワイト 2足セット",4980],["かかとを踏める 2WAY",6980]],["asa","ensei"],""],["🚲","電動アシスト自転車",[["20インチ 折りたたみ",79800],["26インチ 3段変速",128000],["27インチ 坂道に強い",188000]],["asa","outdoor"],""],["🔑","キーファインダー",[["1個",1980],["4個 鍵・財布・リモコン用",2980],["スマホ連動 紛失防止タグ",4980]],["asa","kaji"],""],["🍳","ホットサンドメーカー",[["直火 シングル",2980],["電気 ダブル",4980],["タイマー付き 耳まで焼ける",6980]],["asa","jisui","outdoor"],""],["☕","インスタントコーヒー",[["80g 瓶",980],["180g 詰め替え×2",1480],["スティック 100本",2480]],["asa","cafe","shachiku"],""],["🥚","朝食用 スクランブルエッグメーカー",[["電子レンジ用",980],["2個セット",1480],["目玉焼きも焼ける",2480]],["asa","jisui"],""],["👗","着替えを前日に置いておくトレー",[["1段",1980],["3段",2980],["曜日別 7段",4980]],["asa","kaji"],""],["🪞","LED付き 卓上ミラー",[["丸型",2480],["拡大鏡付き",3980],["3面鏡",5980]],["asa","gohoubi"],""],["🍯","朝のはちみつレモン",[["500ml",1480],["1L×2本",2480],["濃縮 業務用 1.8L",3480]],["asa","kenkou"],""],["🌬","速乾ドライヤー",[["大風量",4980],["マイナスイオン",7980],["大風量 折りたたみ 2台",11800]],["asa","gohoubi"],""],["🧥","玄関用 コートハンガー",[["スタンド型",2980],["壁掛け 5フック",4980],["鏡付き",6980]],["asa","interior"],""],["🗝","スマートロック",[["後付け",9800],["オートロック",15800],["指紋認証",23800]],["asa","kaji"],""],["📻","朝のラジオ",[["ポケットサイズ",1980],["防水 お風呂用",2980],["目覚まし機能付き",4980]],["asa","sleep"],""],["🍰","ホールケーキ",[["いちご 5号",3980],["チョコ 6号",6480],["4号 1人で食べきるサイズ",9480]],["gohoubi","amai"],""],["🍣","冷凍寿司",[["10貫",2980],["大トロ入り 20貫",4980],["宴会サイズ 40貫",6980]],["gohoubi"],""],["🥩","和牛 焼肉用",[["300g",4980],["霜降り 500g",7980],["1kg 家族いないけど家族用",11800]],["gohoubi"],""],["🛁","入浴剤",[["12錠",1280],["アソート 30錠",1980],["高級バスソルト 1kg",2980]],["gohoubi","sauna","sleep"],""],["🕯","アロマキャンドル",[["ラベンダー",1980],["香り違い 3個セット",2980],["大型 400g 燃焼80時間",4980]],["gohoubi","interior"],""],["🍫","高級チョコ 詰め合わせ",[["9粒",2980],["16粒",4980],["36粒 自分用だと言い張る",6980]],["gohoubi","amai"],""],["💅","ネイルケアセット",[["8点",2480],["15点 電動やすり付き",3980],["ジェルネイル UVライト付き",5980]],["gohoubi","oshi"],""],["🧖","美顔スチーマー",[["コンパクト",5980],["ナノスチーム",9480],["温冷切替",13800]],["gohoubi"],""],["🛏","高級枕",[["低反発",7980],["高反発 高さ調節",12800],["6分割 オーダー風",18800]],["gohoubi","sleep"],""],["🍮","プリン",[["4個",1280],["とろとろ 12個",1980],["バケツサイズ 1.5L",2980]],["gohoubi","amai"],""],["🧸","特大ぬいぐるみ",[["クマ 80cm",4980],["クマ 120cm",7980],["クマ 160cm 抱き枕兼用",11800]],["gohoubi","otakuroom"],""],["💐","花束",[["ミニブーケ",2980],["季節の花 Mサイズ",4980],["バラ 50本 自分宛て",6980]],["gohoubi","oshi"],""],["🦀","ボイルガニ",[["1kg",8980],["ポーション 1.5kg",13800],["特大 2kg 年末用",21800]],["gohoubi"],""],["🍈","高級フルーツ",[["メロン 1玉",5980],["シャインマスカット 2房",9480],["大粒いちご 12粒",13800]],["gohoubi","amai"],""],["🌸","いい香りのボディクリーム",[["200g",2480],["400g",3980],["3種ギフトセット",5980]],["gohoubi"],""],["🍜","お取り寄せラーメン",[["4食",2980],["名店セット 8食",4980],["全国めぐり 16食",6980]],["gohoubi","yofukashi"],""],["🍨","高級アイス",[["6個",2480],["アソート 12個",3980],["業務用 バニラ 2L",5980]],["gohoubi","amai","diet"],""],["💺","マッサージチェア",[["コンパクト",59800],["全身 リクライニング",95800],["最上位モデル 足裏ローラー付き",138000]],["gohoubi","karada"],""],["🧳","スーツケース",[["機内持ち込み 35L",8980],["Mサイズ 65L",13800],["Lサイズ 100L 予定はない",21800]],["gohoubi","ensei"],""],["🎫","体験ギフトカタログ",[["温泉コース",10800],["スパ・エステコース",16800],["なんでも選べる 最上位",25800]],["gohoubi","sauna"],""],["🛋","人をダメにするクッション",[["Mサイズ",9980],["Lサイズ",15800],["XLサイズ 2人用",23800]],["gohoubi","yofukashi","interior"],""],["🥋","バスローブ",[["M",3980],["L ふわふわ厚手",6480],["フード付き 着る毛布兼用",9480]],["gohoubi","sauna"],""],["👛","ちょっといい財布",[["二つ折り 本革",9800],["長財布 本革",15800],["ミニ財布 3色",23800]],["gohoubi"],""],["🖋","万年筆",[["入門用",2980],["細字 ブラック",4980],["14金ペン先 名入れ",6980]],["gohoubi","benkyo"],""],["🧁","ご褒美スイーツ定期便",[["1か月",3980],["3か月",6480],["12か月 毎月届く",9480]],["gohoubi","amai"],""],["☕","お高いコーヒー豆",[["100g",2980],["200g 希少種",4980],["飲み比べ 4種",6980]],["gohoubi","cafe"],""],["🍱","高級おせち",[["1人前",9800],["2〜3人前",15800],["3段重 5人前",23800]],["gohoubi"],""],["🌹","プリザーブドフラワー",[["ミニ",3980],["ボックス入り",6480],["ドーム型 LED付き",9480]],["gohoubi","interior"],""],["🧣","カシミヤマフラー",[["グレー",5980],["キャメル",9480],["大判 ストール",13800]],["gohoubi"],""],["🎧","ハイレゾ ヘッドホン",[["ワイヤレス",19800],["有線 開放型",31800],["ノイキャン 最上位",47800]],["gohoubi","haishin"],""],["🍾","高級ジュース",[["りんご 1L",2980],["ぶどう 720ml×3本",4980],["ギフト 6本",6980]],["gohoubi"],""],["🥟","高級肉まん",[["4個",2480],["10個",3980],["特大 2個",5980]],["gohoubi","yofukashi"],""],["🍡","老舗の和菓子",[["6個",2980],["12個",4980],["季節の詰め合わせ 20個",6980]],["gohoubi","amai"],""],["🍝","乾燥パスタ",[["1kg",680],["業務用 5kg",980],["500g×20袋 1年分",1480]],["kinketsu","jisui"],""],["🍚","お米",[["5kg",2980],["10kg",4980],["30kg 玄米 精米機なし",6980]],["kinketsu","jisui"],""],["🐟","サバ缶",[["190g×12缶",2980],["水煮・味噌・醤油 24缶",4980],["48缶 1年分のDHA",6980]],["kinketsu","jisui","kenkou"],""],["🍥","袋麺",[["5食×6袋",1980],["しょうゆ・みそ・塩 5食×12袋",2980],["業務用 60食",4980]],["kinketsu","yofukashi"],""],["🌱","もやし栽培キット",[["1セット",980],["3セット",1480],["プランター付き 大型",2480]],["kinketsu","jisui"],""],["🐷","貯金箱",[["500円玉専用 10万円貯まる",1280],["開かないタイプ 30万円",1980],["透明 貯まってるのが見える",2980]],["kinketsu","oshi"],""],["📒","家計簿",[["A5 2027年",980],["B5 レシートが貼れる",1480],["3冊 今度こそ続く",2480]],["kinketsu"],""],["🧮","電卓",[["12桁",980],["大型 早打ち",1480],["手帳サイズ 2個",2480]],["kinketsu","shachiku"],""],["🍞","パンの耳",[["1kg",380],["業務用 2kg",580],["ラスク用 5kg",880]],["kinketsu","amai"],""],["🥚","卵",[["10個",380],["30個 箱",580],["60個 1か月分",880]],["kinketsu","jisui","kintore"],""],["🧂","業務用調味料セット",[["塩・砂糖 各1kg",1980],["醤油 1.8L×2本",2980],["全部入り 10点",4980]],["kinketsu","jisui"],""],["💧","ミネラルウォーター",[["2L×9本",980],["500ml×48本",1480],["2L×18本 2ケース",2480]],["kinketsu","shachiku"],""],["🌰","納豆",[["3P×12",1980],["ひきわり 3P×24",2980],["業務用 50食",4980]],["kinketsu","kenkou"],""],["🌾","小麦粉",[["1kg",480],["業務用 5kg",780],["強力粉 10kg パン屋気分",980]],["kinketsu","jisui"],""],["🪙","小銭入れ",[["がま口",1280],["本革 コインケース",1980],["小銭しか入らない財布 2個",2980]],["kinketsu"],""],["💳","ポイントカードケース",[["40枚収納",1280],["蛇腹式 100枚",1980],["200枚 全店網羅",2980]],["kinketsu"],""],["🍠","冷凍焼き芋",[["1kg",1280],["3kg",1980],["箱買い 5kg",2980]],["kinketsu","amai","kenkou"],""],["🌿","豆苗",[["3袋",580],["10袋",880],["再生栽培用 容器セット",1480]],["kinketsu","jisui"],""],["💡","LED電球",[["60W相当 4個",1980],["100W相当 6個",2980],["電気代が気になる 10個",4980]],["kinketsu","kaji"],""],["🍟","冷凍ポテト",[["1kg",780],["業務用 2.5kg",980],["皮付き 5kg",1980]],["kinketsu","yofukashi"],""],["📕","節約レシピ本",[["1週間1000円生活",1480],["100円おかず 300品",2480],["冷凍作りおき大全",3480]],["kinketsu","jisui"],""],["🍙","おにぎり型",[["2個取り",680],["6個取り",980],["三角・俵・丸 3点セット",1480]],["kinketsu","jisui"],""],["🍱","弁当箱",[["1段 600ml",1480],["2段 900ml",2480],["保温ジャー 1.2L 大盛り",3480]],["kinketsu","jisui","shachiku"],""],["🥤","水筒",[["500ml ステンレス",1980],["750ml 保冷保温",2980],["1.5L 部活みたいな量",4980]],["kinketsu","kenkou","ensei"],""],["🧊","製氷皿",[["2個",680],["5個",980],["一度に96個作れる",1480]],["kinketsu","jisui"],""],["🥖","業務用 食パン",[["6枚切り×3斤",1280],["8枚切り×5斤",1980],["冷凍 10斤",2980]],["kinketsu","asa"],""],["🥫","コーン缶",[["190g×12缶",1480],["400g×24缶",2480],["業務用 2kg",3480]],["kinketsu","jisui"],""],["🏺","ふりかけ",[["大袋 6種",980],["業務用 500g",1480],["おかか 1kg",2480]],["kinketsu","jisui"],""],["🧃","紙パックジュース",[["200ml×24本",1680],["1L×12本",2480],["野菜ミックス 48本",3980]],["kinketsu","kenkou"],""],["🏷","半額シール風 シール",[["100枚",480],["500枚",780],["1000枚 何に貼るかは自由",980]],["kinketsu"],"自分で貼っても安くはなりません"],["🔌","節電タップ",[["4口 個別スイッチ",1480],["6口",2480],["10口 待機電力カット",3480]],["kinketsu","kaji"],""],["🔢","クーポン整理ファイル",[["20ポケット",680],["40ポケット",980],["ジャバラ 13分類",1480]],["kinketsu"],""],["📘","資格の過去問題集",[["2027年版",2480],["2027年版 解説付き 800ページ",3980],["5年分 赤シート付き",5980]],["benkyo"],""],["🟥","赤シート",[["5枚",380],["予備込み 20枚",580],["A4 大判 3枚",880]],["benkyo"],""],["⏱","学習タイマー",[["消音 光で知らせる",1980],["100時間カウント",2980],["勉強時間 記録付き",4980]],["benkyo","remote"],""],["🦻","耳栓",[["10ペア",780],["50ペア",980],["シリコン 遮音33dB",1980]],["benkyo","sleep"],""],["📄","ルーズリーフ",[["B5 100枚",380],["B5 500枚",580],["方眼 1000枚",880]],["benkyo"],""],["🖍","蛍光ペン",[["5色",680],["半透明 10色",980],["詰め替えインク セット",1480]],["benkyo","shachiku"],""],["📙","単語帳",[["英単語 1900語",1480],["英単語 3000語 音声付き",2480],["白紙リングカード 20冊",3480]],["benkyo"],""],["📖","ブックスタンド",[["木製",1980],["アルミ 角度調節",2980],["2冊同時に開ける",4980]],["benkyo","jisui"],""],["🗣","英会話の本",[["1日5分",1580],["中学英語やり直し",2480],["ビジネス英語 フレーズ3000",3980]],["benkyo"],""],["🪑","姿勢矯正チェア",[["バランスチェア",6980],["座椅子タイプ",10800],["座ると勉強するしかない 硬め",16800]],["benkyo","karada"],""],["🍬","ブドウ糖タブレット",[["30g×10",980],["大袋 500g",1480],["業務用 1kg",2480]],["benkyo","shachiku"],""],["🗃","ファイルボックス",[["A4 5個",1980],["A4 白 10個",2980],["布製 フタ付き 3個",4980]],["benkyo","interior"],""],["✏️","シャープペン",[["0.5mm 3本",1280],["芯が折れない 0.3mm",1980],["替え芯 40本×10",2980]],["benkyo","sousaku"],""],["📚","分厚い参考書",[["入門 フルカラー",2980],["図解 2冊組",4980],["1000ページ 枕にもなる",6980]],["benkyo"],""],["🔦","ブックライト",[["クリップ式",1980],["首掛け",2980],["充電式 2個",4980]],["benkyo","yofukashi"],""],["🗓","学習計画表",[["ノート",980],["カレンダー型 ホワイトボード",1480],["マグネット式 100日分",2480]],["benkyo"],""],["🖥","電子辞書",[["英語強化",19800],["全教科",31800],["大画面 タッチペン付き",47800]],["benkyo"],""],["🎧","集中用 イヤーマフ",[["子ども用",1980],["大人用",2980],["折りたたみ 2個",4980]],["benkyo","sousaku"],""],["📐","製図用 シャープペン",[["0.3mm",1480],["0.5mm 2本",2480],["0.3・0.5・0.7 3本",3480]],["benkyo","sousaku"],""],["🧠","記憶術の本",[["入門",1580],["1日10分",2480],["試験に出る 暗記法 200",3980]],["benkyo"],""],["🗒","暗記用 ノート",[["B5 5冊",980],["A5 10冊",1480],["赤シート対応 3冊",2480]],["benkyo"],""],["🏷","インデックスシール",[["100枚",480],["500枚",780],["色分け 12色",980]],["benkyo","shachiku"],""],["🪟","卓上パーテーション",[["1枚",2480],["3面 折りたたみ",3980],["吸音タイプ",5980]],["benkyo","remote"],""],["💯","合格祈願 えんぴつ",[["5本",680],["12本",980],["六角 名入れ 24本",1480]],["benkyo"],""],["🍵","眠気ざまし ガム",[["10個",980],["30個",1480],["業務用 500粒",2480]],["benkyo","shachiku"],""],["🦴","腰サポーター",[["M",2480],["L",3980],["コルセット型 ガチ仕様",5980]],["karada","shachiku"],""],["🧘","ストレッチポール",[["ハーフカット",2980],["フルサイズ 98cm",4980],["凹凸あり 上級者",6980]],["karada","kenkou"],""],["🦶","足つぼマット",[["30×40cm",1480],["60×40cm 激痛",2480],["青竹踏み 2本",3480]],["karada","kenkou"],""],["💆","マッサージガン",[["コンパクト",5980],["アタッチメント8種",9480],["静音 パワフル",13800]],["karada","kintore"],""],["🔥","貼るカイロ",[["10枚",680],["30枚",980],["腰用 大判 60枚",1480]],["karada","ensei"],""],["🧦","着圧ソックス",[["M 2足",1980],["L 3足",2980],["寝るとき用 5足",4980]],["karada","shachiku"],""],["👓","ブルーライトカット眼鏡",[["度なし",1980],["度なし 2本セット",2980],["PC用 拡大鏡付き",4980]],["karada","gamer","remote"],""],["♨️","ホットアイマスク",[["使い捨て 12枚",980],["使い捨て 30枚",1480],["USB充電式 繰り返し",2480]],["karada","sleep"],""],["🩹","湿布",[["7枚",1280],["24枚",1980],["大判 40枚 一家に一箱",2980]],["karada"],""],["🏐","バランスボール",[["55cm",1980],["65cm",2980],["75cm 椅子代わり",4980]],["karada","remote","kenkou"],""],["🪑","骨盤クッション",[["座るだけ",2980],["2個 会社と家",4980],["背もたれ付き",6980]],["karada","remote"],""],["🤲","手首サポーター",[["左右セット",1280],["マウス用 ジェル",1980],["腱鞘炎予防 2セット",2980]],["karada","gamer","sousaku"],""],["👟","ウォーキングシューズ",[["26cm",5980],["26.5cm 幅広",9480],["27cm 防水",13800]],["karada","kenkou"],""],["🦷","歯ぎしり用 マウスピース",[["1個",1480],["2個",2480],["お湯で成形 3個",3480]],["karada","sleep"],""],["🌀","首ストレッチャー",[["首枕型",2980],["電熱 温め",4980],["首を引っ張る器具",6980]],["karada"],""],["🔆","温熱ベルト",[["腰用",2980],["お腹用",4980],["肩・腰・お腹 3点セット",6980]],["karada","remote"],""],["💇","頭皮マッサージャー",[["手動 1個",1280],["電動 防水",1980],["ブラシ付き 3個",2980]],["karada","sauna"],""],["💧","コラーゲンドリンク",[["50ml×10本",2980],["50ml×30本",4980],["パウダー 300g",6980]],["karada","gohoubi"],""],["🪣","足湯バケツ",[["折りたたみ",2980],["保温・泡付き",4980],["膝下まで 大型",6980]],["karada","sauna"],""],["🛌","指圧マット",[["首・肩用",3980],["全身 180cm",6480],["電動 振動付き",9480]],["karada","sleep"],""],["🧤","握力グリップ",[["20kg",980],["40kg",1480],["調整式 5〜60kg",2480]],["karada","kintore"],""],["🫁","姿勢矯正ベルト",[["M",1980],["L",2980],["背中バキバキ用 強力",4980]],["karada","remote"],""],["🦿","ひざサポーター",[["片足",1980],["両足",2980],["スポーツ用 2枚",4980]],["karada","kenkou"],""],["🩺","血圧計",[["手首式",3980],["上腕式",6480],["スマホ連動 記録付き",9480]],["karada","kenkou"],""],["🧊","アイシングジェル",[["S",980],["M 2個",1480],["L 首肩用",2480]],["karada","kintore"],""],["🪥","歯間ブラシ",[["SSS 50本",980],["S 100本",1480],["全サイズ 200本",2480]],["karada","kenkou"],""],["👁‍🗨","目元エステ機",[["温熱",4980],["振動付き",7980],["アイマスク型 USB",11800]],["karada","gohoubi","gamer"],""],["🧴","塗るタイプ 温感ジェル",[["50g",980],["100g",1480],["大容量 200g",2480]],["karada"],""],["😴","アイマスク",[["シルク",980],["3D立体",1480],["遮光100% 2枚",2480]],["sleep","ensei"],""],["🛏","マットレス",[["シングル 10cm",19800],["シングル 高反発 20cm",31800],["セミダブル ポケットコイル",47800]],["sleep","interior"],""],["🫂","抱き枕",[["100cm",2980],["140cm",4980],["180cm ほぼ人",6980]],["sleep","otakuroom"],""],["🔊","ホワイトノイズマシン",[["小型",2980],["2台セット",4980],["枕に入れるタイプ",6980]],["sleep"],""],["🧦","寝るとき用 靴下",[["シルク 2足",1480],["もこもこ 3足",2480],["かかとなし 5足",3480]],["sleep"],""],["🧶","毛布",[["シングル",3980],["ダブル 厚手",6480],["2枚合わせ 重め",9480]],["sleep"],""],["⚖️","加重ブランケット",[["5kg",6980],["7kg",10800],["10kg ずっしり",16800]],["sleep"],""],["🌫","加湿器",[["超音波 2L",3980],["スチーム式 4L",6480],["アロマ対応 卓上",9480]],["sleep","interior"],""],["🌙","ピロースプレー",[["ラベンダー 100ml",1280],["2本",1980],["詰め替え 500ml",2980]],["sleep","gohoubi"],""],["💤","寝袋",[["封筒型 洗える",3980],["マミー型 -5℃対応",6480],["オフィス仮眠用 薄型",9480]],["sleep","outdoor","shachiku"],""],["🎀","シルクのナイトキャップ",[["1枚",1280],["2枚セット",1980],["ロング 髪が長い人用",2980]],["sleep","gohoubi"],""],["📵","スマホロックボックス",[["タイマー式",2980],["大きめ 2台入る",4980],["24時間 鍵付き",6980]],["sleep","benkyo","yofukashi"],""],["🎐","サーキュレーター",[["コンパクト",4980],["静音 寝室用",7980],["タワー型 首振り",11800]],["sleep","interior"],""],["🧣","ネックウォーマー",[["フリース",1280],["電熱 USB",1980],["シルク 寝るとき用",2980]],["sleep"],""],["🛌","敷きパッド",[["ひんやり シングル",2480],["あったか シングル",3980],["リバーシブル ダブル",5980]],["sleep"],""],["🕯","LED キャンドルライト",[["1個",1480],["3個",2480],["リモコン付き 6個",3480]],["sleep","interior"],""],["🍵","おやすみ前の ホットドリンク",[["ホットミルク用 粉末 20杯",1480],["はちみつジンジャー 30包",2480],["ノンカフェイン 60杯",3480]],["sleep","cafe"],""],["🎶","睡眠用 Bluetoothアイマスク",[["1個",2480],["2個",3980],["薄型 横向き寝対応",5980]],["sleep"],""],["🧼","枕カバー",[["シルク 1枚",1480],["綿 3枚",2480],["抗菌 5枚",3480]],["sleep"],""],["🌜","寝室用 間接照明",[["月型ライト 15cm",2980],["月型ライト 20cm",4980],["星空プロジェクター",6980]],["sleep","interior"],""],["🛋","ソファベッド",[["1人用",19800],["2人用",31800],["3WAY 折りたたみ",47800]],["sleep","interior"],""],["🌡","温湿度計",[["デジタル",980],["アナログ 2個",1480],["スマホ連動",2480]],["sleep","interior"],""],["🧸","安眠ぬいぐるみ 呼吸するタイプ",[["S",4980],["M",7980],["L",11800]],["sleep","gohoubi"],""],["🍗","サラダチキン",[["100g×10",2480],["4種 100g×30",3980],["業務用 1kg×5",5980]],["kenkou","diet","kintore"],""],["🍵","青汁",[["30包",2480],["抹茶風味 60包",3980],["90包 毎朝続ける用",5980]],["kenkou"],""],["🥛","豆乳",[["1L×6本",1480],["200ml×24本",2480],["無調整 1L×12本",3480]],["kenkou","diet"],""],["🥜","ミックスナッツ",[["500g",1480],["無塩 1kg",2480],["素焼き 2kg",3480]],["kenkou","diet"],""],["🚰","浄水ポット",[["1.5L",2480],["2.5L",3980],["カートリッジ 6個セット",5980]],["kenkou","jisui"],""],["🥭","ドライフルーツ",[["300g",1280],["1kg",1980],["マンゴー 500g",2980]],["kenkou","amai"],""],["🧘","ヨガマット",[["6mm",1980],["10mm 厚手",2980],["15mm ほぼ布団",4980]],["kenkou","diet","kintore"],""],["⚖️","体組成計",[["体重・体脂肪",3980],["スマホ連動 13項目",6480],["乗るだけで自動記録",9480]],["kenkou","diet"],""],["🍶","甘酒",[["1L×6本",2480],["125ml×24本",3980],["米麹 濃縮 500g",5980]],["kenkou","amai"],""],["🥦","冷凍ブロッコリー",[["500g",680],["1kg",980],["業務用 3kg",1480]],["kenkou","kintore"],""],["🍯","はちみつ",[["250g",1480],["500g",2480],["1kg 大瓶",3480]],["kenkou","amai"],""],["🌾","オートミール",[["1kg",980],["2.2kg",1480],["業務用 4kg",2480]],["kenkou","diet"],""],["🍋","レモン果汁",[["300ml",680],["1L",980],["500ml×6本",1480]],["kenkou"],""],["🏺","ヨーグルトメーカー",[["1L",2980],["2L",4980],["甘酒も作れる",6980]],["kenkou"],""],["🧂","減塩しょうゆ",[["500ml",680],["1L×2本",980],["スプレー式 2本",1480]],["kenkou","jisui"],""],["🏃","ランニングウェア",[["上下セット M",4980],["上下セット L",7980],["冬用 裏起毛",11800]],["kenkou","kintore"],""],["🚶","歩数計",[["クリップ式",1980],["腕時計型",2980],["1万歩で褒めてくれる",4980]],["kenkou"],""],["🍵","しょうが湯",[["20袋",980],["50袋",1480],["チューブ 業務用 1kg",2480]],["kenkou","karada"],""],["🌱","スプラウト栽培セット",[["ブロッコリー",1980],["5種",2980],["自動水やり付き",4980]],["kenkou","jisui"],""],["💊","マルチビタミン",[["60日分",1480],["90日分",2480],["180日分 半年続くか",3480]],["kenkou","shachiku"],""],["🧃","野菜ジュース",[["200ml×24本",2280],["200ml×48本",3480],["900g×12本",5480]],["kenkou","shachiku"],""],["🫖","ルイボスティー",[["30包",1480],["100包",2480],["ノンカフェイン 200包",3480]],["kenkou","sleep"],""],["🍎","りんご",[["3kg",2980],["5kg",4980],["訳あり 10kg",6980]],["kenkou","amai"],""],["🥗","サラダ用 ドレッシング",[["ノンオイル 3本",980],["6種セット",1480],["業務用 1L",2480]],["kenkou","diet"],""],["🫐","冷凍ブルーベリー",[["500g",980],["1kg",1480],["業務用 3kg",2480]],["kenkou","amai"],""],["🌰","くるみ",[["300g",1480],["1kg",2480],["殻付き 2kg 割る道具付き",3480]],["kenkou"],""],["🧄","黒にんにく",[["200g",1980],["500g",2980],["1kg 1年分",4980]],["kenkou"],""],["🥕","低速ジューサー",[["コンパクト",9800],["大口径",15800],["業務用",23800]],["kenkou","jisui"],""],["🍚","雑穀米",[["500g",980],["1kg",1480],["十六穀 3kg",2480]],["kenkou","jisui"],""],["🧴","日焼け止め",[["SPF50 50g",1280],["100g 3本",1980],["スプレー 3本",2980]],["kenkou","outdoor"],""],["🏸","フリスビー",[["1枚",980],["2枚",1480],["光る 夜用",2480]],["kenkou","outdoor"],""],["🥤","プロテイン",[["ココア味 1kg",3980],["ミルクティー味 3kg",6480],["バニラ 5kg 1年分",9480]],["diet","kintore"],""],["🍝","こんにゃく麺",[["180g×10",1980],["180g×24",2980],["業務用 48食",4980]],["diet"],""],["🥯","低糖質パン",[["10個",1980],["30個",2980],["冷凍 60個",4980]],["diet"],""],["🥛","置き換えダイエットシェイク",[["10食",2980],["30食",4980],["ミックス 60食",6980]],["diet"],""],["👖","ウエストゴムのパンツ",[["M",2980],["L",4980],["LL ストレッチ最強",6980]],["diet","remote"],""],["🍰","低糖質スイーツ",[["6個",2480],["12個",3980],["アソート 24個",5980]],["diet","amai"],""],["🎗","骨盤ベルト",[["M",1980],["L",2980],["寝るとき用",4980]],["diet","karada"],""],["🍽","小さめのお皿",[["直径15cm 5枚",1480],["直径12cm 10枚",2480],["大盛りに見える柄 6枚",3480]],["diet","jisui"],""],["🪢","縄跳び",[["カウント付き",1280],["コードレス",1980],["重り付き トレーニング用",2980]],["diet","kintore"],""],["🧴","むくみケアクリーム",[["150g",1980],["300g",2980],["ローラー付き",4980]],["diet","karada"],""],["📔","ダイエット記録ノート",[["3か月",980],["1年",1480],["365日分 体重グラフ付き",2480]],["diet"],""],["🍫","大袋チョコ",[["500g",1480],["業務用 1kg",2480],["割れチョコ 2kg",3480]],["diet","amai","yofukashi"],""],["🥔","ポテトチップス",[["60g×12袋",1980],["大袋 170g×12袋",2980],["業務用 1kg",4980]],["diet","yofukashi","gamer"],""],["🧼","炭酸水",[["500ml×24本",1980],["1L×15本",2980],["強炭酸 500ml×48本",4980]],["diet","kenkou"],""],["🍮","ゼロカロリーゼリー",[["150g×24個",2480],["150g×48個",3980],["6種アソート",5980]],["diet","amai"],""],["🧥","サウナスーツ",[["M",2480],["L",3980],["上下 ゴールド",5980]],["diet","sauna"],""],["🚴","フィットネスバイク",[["折りたたみ",14800],["マグネット式 静音",23800],["スピンバイク 本格",35800]],["diet","kintore","remote"],""],["🥬","サラダスピナー",[["小",1480],["大",2480],["ハンドル式 3L",3480]],["diet","jisui"],""],["🍠","おからパウダー",[["500g",880],["1kg",1480],["業務用 3kg",1980]],["diet","kenkou"],""],["🍡","寒天",[["10袋",980],["30袋",1480],["業務用 1kg",2480]],["diet","amai"],""],["🌶","カプサイシン入り スープ",[["10食",1980],["30食",2980],["激辛 60食",4980]],["diet"],""],["🎮","フィットネスゲーム用 リング",[["1個",3980],["2個",6480],["専用マット付き",9480]],["diet","gamer"],""],["🧃","スムージー 冷凍パック",[["7袋",2980],["14袋",4980],["30袋",6980]],["diet","kenkou"],""],["🥢","食べ過ぎ防止 フォーク",[["1本",1980],["2本",2980],["振動で知らせる",4980]],["diet"],""],["📏","メジャー ウエスト用",[["1本",480],["2本",780],["自動巻き取り 3本",980]],["diet"],""],["🍦","業務用 バニラアイス",[["2L",1980],["4L",2980],["2L×3個",4980]],["diet","amai","gohoubi"],""],["🍕","ピザ Lサイズ 冷凍",[["2枚",2480],["4枚",3980],["8枚",5980]],["diet","yofukashi"],""],["🏃","ダイエットスリッパ",[["M",1480],["L",2480],["かかとなし 2足",3480]],["diet","remote"],""],["⚡","EMS 腹筋ベルト",[["M",3980],["L",6480],["パッド替え 6枚付き",9480]],["diet","kintore"],""],["🏋️","ダンベル",[["2kg×2",2980],["5kg×2",4980],["可変式 24kg×2",6980]],["kintore"],""],["🪝","懸垂バー",[["ドア枠",3980],["壁掛け",6480],["自立式 チンニングスタンド",9480]],["kintore"],""],["🧤","トレーニンググローブ",[["M",1480],["L",2480],["リストラップ付き",3480]],["kintore"],""],["🎽","ジム用 タンクトップ",[["M",1980],["L",2980],["2枚セット 筋肉が映える",4980]],["kintore"],""],["🐔","鶏むね肉",[["2kg",1980],["4kg",2980],["業務用 10kg",4980]],["kintore","kinketsu","jisui"],""],["🧪","BCAA",[["500g",2980],["1kg",4980],["3kg",6980]],["kintore"],""],["🏐","メディシンボール",[["3kg",2980],["5kg",4980],["10kg",6980]],["kintore"],""],["🦵","ステッパー",[["ミニ",3980],["ハンドル付き",6480],["静音",9480]],["kintore","diet"],""],["➰","トレーニングチューブ",[["5本セット",1980],["11本セット",2980],["強度MAX",4980]],["kintore"],""],["💪","プッシュアップバー",[["1組",1280],["回転式",1980],["折りたたみ",2980]],["kintore"],""],["👜","ジムバッグ",[["30L",2980],["45L",4980],["シューズ収納付き 60L",6980]],["kintore"],""],["🍶","プロテインシェイカー",[["500ml",980],["700ml 2個",1480],["電動 自動で混ぜる",2480]],["kintore","diet"],""],["🪞","姿見",[["50×150cm",4980],["60×170cm",7980],["全身 180cm フィットネス用",11800]],["kintore","interior","oshi"],""],["🏃","ルームランナー",[["折りたたみ",29800],["最大12km",47800],["h",71800],["デスク下ウォーキング",94800]],["kintore","diet","remote"],""],["🧈","ピーナッツバター",[["340g",980],["1kg",1480],["無糖 2kg",2480]],["kintore","amai"],""],["🪵","トレーニングベンチ",[["フラット 折りたたみ",7980],["インクライン",12800],["耐荷重300kg",18800]],["kintore"],""],["🥚","ゆで卵メーカー",[["7個",1980],["14個",2980],["電子レンジ用 4個",4980]],["kintore","jisui"],""],["🧬","クレアチン",[["300g",2480],["600g",3980],["1kg",5980]],["kintore"],""],["🎯","ケトルベル",[["4kg",2980],["8kg",4980],["16kg",6980]],["kintore"],""],["⚙️","腹筋ローラー",[["1輪",1480],["2輪 安定",2480],["膝マット付き",3480]],["kintore","karada"],""],["🏅","リストラップ",[["1組",1480],["2組",2480],["ロング 60cm",3480]],["kintore"],""],["🧱","ジョイントマット",[["60cm 6枚",2980],["60cm 12枚",4980],["大判 厚手 16枚",6980]],["kintore","interior"],""],["🍖","ジャーキー",[["100g",1480],["300g",2480],["1kg 高たんぱく",3480]],["kintore","gamer"],""],["🦍","筋トレの本",[["自重トレ入門",1480],["1日5分",2480],["100日で変わる",3480]],["kintore"],""],["🩳","トレーニングショーツ",[["M",1980],["L",2980],["2枚セット",4980]],["kintore","kenkou"],""],["🔔","筋トレ用 タイマー",[["インターバル",1980],["大画面",2980],["壁掛け",4980]],["kintore"],""],["🥩","ステーキ肉",[["200g×3枚",3980],["500g",6480],["1kg 赤身",9480]],["kintore","gohoubi"],""],["🍳","卵白 液体",[["1kg",1980],["2kg",2980],["業務用 5kg",4980]],["kintore"],""],["🪢","バトルロープ",[["9m",5980],["12m",9480],["15m",13800]],["kintore"],""],["🍳","フライパン",[["20cm",2480],["26cm",3980],["28cm 深型",5980]],["jisui"],""],["🔪","包丁",[["三徳 16cm",2980],["牛刀 18cm",4980],["セラミック 2本セット",6980]],["jisui"],""],["🍲","電気圧力鍋",[["2L",9980],["3L",15800],["5L 予約機能付き",23800]],["jisui","kaji"],""],["🥘","土鍋",[["6号 1〜2人用",2980],["8号",4980],["10号 ひとりには大きい",6980]],["jisui"],""],["🧊","保存容器",[["10個",1980],["20個",2980],["耐熱ガラス 15点",4980]],["jisui","kaji"],""],["🍚","炊飯器",[["3合",6980],["5.5合",10800],["1合 早炊き",16800]],["jisui"],""],["🍝","電子レンジ調理器",[["パスタ用",1480],["ラーメン用",2480],["全部入り 5点",3480]],["jisui","kaji"],""],["🥢","菜箸",[["30cm 3膳",680],["シリコン 2膳",980],["トング 3本",1480]],["jisui"],""],["🌶","スパイスセット",[["10種",2480],["24種 ラック付き",3980],["カレー用 30種",5980]],["jisui"],""],["📖","レシピ本",[["5分でできる",1480],["1人分ごはん 200品",2480],["包丁を使わない",3480]],["jisui","kaji"],""],["🍛","カレールー",[["中辛 10皿分×4",1280],["辛口 業務用 1kg",1980],["甘口〜激辛 6種",2980]],["jisui"],""],["🧈","バター",[["200g×2",1280],["450g",1980],["業務用 1kg",2980]],["jisui"],""],["🍙","冷凍チャーハン",[["600g×3",2480],["450g×6",3980],["業務用 2kg",5980]],["jisui","kaji","kinketsu"],""],["🥟","冷凍餃子",[["12個×5袋",1480],["業務用 50個",2480],["水餃子 100個",3480]],["jisui","yofukashi"],""],["🔥","IHコンロ",[["1口",3980],["2口",6480],["卓上 鍋用",9480]],["jisui"],""],["🪵","まな板",[["抗菌 2枚",1480],["木製 大判",2480],["薄い 6枚セット",3480]],["jisui"],""],["🍽","食器セット",[["1人用 6点",2980],["2人用 12点",4980],["割れない 20点",6980]],["jisui"],""],["🏺","ぬか床",[["1kg",1980],["容器付き 2kg",2980],["冷蔵庫で育てるセット",4980]],["jisui","kenkou"],""],["🧅","みじん切り器",[["手動",1480],["電動",2480],["ひもを引くだけ 3個",3480]],["jisui"],""],["🍅","トマト缶",[["400g×12",1980],["400g×24",2980],["カット 48缶",4980]],["jisui","kinketsu"],""],["🍝","パスタソース",[["10食",1980],["アソート 20食",2980],["業務用 1kg",4980]],["jisui","kinketsu"],""],["🍕","冷凍ピザ",[["3枚",2480],["6枚",3980],["Lサイズ 4枚",5980]],["jisui","yofukashi","gamer"],""],["🧇","ワッフルメーカー",[["1枚焼き",2980],["2枚焼き",4980],["たい焼きプレート付き",6980]],["jisui","amai"],""],["🍤","電気フライヤー",[["0.5L",4980],["1.5L",7980],["ノンフライ 4L",11800]],["jisui"],""],["🥣","片手鍋",[["16cm",1980],["18cm",2980],["3点セット",4980]],["jisui"],""],["🧽","キッチンスポンジ",[["10個",680],["30個",980],["抗菌 50個",1480]],["jisui","kaji"],""],["🧻","キッチンペーパー",[["4ロール",980],["12ロール",1480],["業務用 24ロール",2480]],["jisui","kaji"],""],["🍶","めんつゆ",[["1L",680],["1.8L×2本",980],["濃縮 4倍 業務用",1480]],["jisui","kinketsu"],""],["🥡","作り置き用 タッパー",[["12個",1980],["24個",2980],["電子レンジOK 36個",4980]],["jisui"],""],["🍜","ラーメン どんぶり",[["1個",1480],["2個",2480],["特大 1.5L",3480]],["jisui","yofukashi"],""],["🍳","卵焼き器",[["小",1980],["中",2980],["銅製 本格",4980]],["jisui"],""],["🧀","ホットプレート",[["1人用",3980],["2〜3人用",6480],["たこ焼きプレート付き",9480]],["jisui","yofukashi"],""],["🍴","カトラリーセット",[["1人用 4点",1980],["2人用 10点",2980],["ゴールド 20点",4980]],["jisui","interior"],""],["🫕","鍋の素",[["6種セット",1980],["12袋",2980],["業務用 2L",4980]],["jisui"],""],["🍖","ローストビーフ",[["300g",2980],["500g",4980],["1kg ソース付き",6980]],["jisui","gohoubi"],""],["🥗","冷凍カット野菜",[["500g×4",1980],["1kg×4",2980],["業務用 10kg",4980]],["jisui","kaji"],""],["🧄","チューブ調味料",[["にんにく・しょうが 2本",680],["6種セット",980],["業務用 1kg",1480]],["jisui"],""],["🧂","岩塩",[["ミル付き",980],["ピンク 500g",1480],["ブロック 1kg",2480]],["jisui","interior"],""],["🤖","ロボット掃除機",[["スタンダード",19800],["水拭き対応",31800],["ゴミ自動収集",47800]],["kaji"],""],["🧺","洗濯ネット",[["5枚",980],["10枚",1480],["大型 20枚",2480]],["kaji"],""],["🧼","洗濯洗剤 ジェルボール",[["30個",1480],["60個",2480],["詰め替え 120個",3480]],["kaji"],""],["🧹","フローリングワイパー",[["本体",1980],["ドライシート 60枚",2980],["ウェットシート 120枚",4980]],["kaji"],""],["🍽","食洗機",[["タンク式 工事不要",29800],["3人用",47800],["コンパクト 1人用",71800]],["kaji","jisui"],""],["🧽","メラミンスポンジ",[["30個",680],["100個",980],["業務用 500個",1480]],["kaji"],""],["👕","衣類スチーマー",[["ハンディ",3980],["アイロン 2WAY",6480],["大容量",9480]],["kaji","shachiku"],""],["🗑","ゴミ箱",[["20L",2980],["分別 2段 45L",4980],["センサー式 自動開閉",6980]],["kaji","interior"],""],["🧻","トイレットペーパー",[["12ロール",1480],["48ロール",2480],["6倍巻き 24ロール",3480]],["kaji","kinketsu"],""],["🧴","食器用洗剤",[["詰め替え 1L",780],["業務用 4L",980],["泡スプレー 3本",1980]],["kaji"],""],["🌀","コードレス掃除機",[["スティック",9980],["ハンディ 2WAY",15800],["自走式 吸引強",23800]],["kaji"],""],["🪝","物干しハンガー",[["角ハンガー 40ピンチ",1980],["伸縮 2個",2980],["部屋干しスタンド",4980]],["kaji"],""],["💨","衣類乾燥除湿機",[["コンパクト",9980],["6L",15800],["ハイパワー 10L",23800]],["kaji"],""],["🧷","粘着クリーナー",[["本体＋替え3本",980],["替え 10本",1480],["幅広 業務用",2480]],["kaji","otakuroom"],""],["🍴","紙皿",[["20枚",780],["100枚",980],["深型 200枚 洗い物ゼロ",1980]],["kaji","kinketsu"],""],["🥢","割り箸",[["100膳",680],["500膳",980],["業務用 3000膳",1480]],["kaji","kinketsu"],""],["🪶","ハンディモップ",[["本体＋替え10枚",1280],["替え 30枚",1980],["伸縮 2m",2980]],["kaji","otakuroom"],""],["🧺","ランドリーバスケット",[["30L",1980],["3段 45L",2980],["折りたたみ 3個",4980]],["kaji"],""],["🌼","柔軟剤",[["詰め替え 1.2L",1280],["超特大 2.5L",1980],["香り長持ち 3本",2980]],["kaji"],""],["🛁","お風呂用洗剤",[["1本",680],["詰め替え 2L",980],["こすらない 3本",1480]],["kaji"],""],["📡","スマートリモコン",[["1台",3980],["2台",6480],["声で家電を全部動かすセット",9480]],["kaji","interior"],""],["🧤","ゴム手袋",[["M 3双",680],["L 10双",980],["使い捨て 100枚",1480]],["kaji"],""],["🪣","バケツ",[["10L",980],["折りたたみ 2個",1480],["フタ付き 20L",2480]],["kaji"],""],["🏺","排水口ネット",[["50枚",480],["100枚",780],["ストッキングタイプ 300枚",980]],["kaji"],""],["🦠","カビ取り剤",[["1本",680],["3本",980],["ジェル 2本",1480]],["kaji"],""],["🧹","ちりとりセット",[["ミニ",1480],["自立式",2480],["ほうき付き 3点",3480]],["kaji"],""],["👔","形状記憶ハンガー",[["10本",1480],["30本",2480],["すべらない 50本",3480]],["kaji","shachiku"],""],["🪟","窓用ワイパー",[["1本",980],["2本",1480],["電動 窓掃除ロボット",19800]],["kaji"],""],["🧼","洗濯槽クリーナー",[["1回分",880],["3回分",1480],["12回分 1年分",1980]],["kaji"],""],["🍳","コンロ用 汚れ防止シート",[["10枚",680],["30枚",980],["IH用 50枚",1480]],["kaji","jisui"],""],["🛒","折りたたみ買い物カート",[["20L",2980],["35L",4980],["保冷 50L",6980]],["kaji","kinketsu"],""],["📦","宅配ボックス",[["折りたたみ 40L",3980],["鍵付き 60L",6480],["大型 100L",9480]],["kaji"],""],["🧯","置くだけ 消臭剤",[["1個",680],["3個",980],["詰め替え 6個",1480]],["kaji"],""],["🔄","ドラム式洗濯乾燥機",[["7kg",128000],["10kg",198000],["12kg 全自動 洗剤自動投入",308000]],["kaji"],""],["🧴","詰め替え用 ボトル",[["3本",1480],["6本",2480],["ラベル付き 10本",3480]],["kaji"],""],["🧢","サウナハット",[["フェルト",1980],["タオル地 2枚",2980],["ととのい 刺繍入り",4980]],["sauna"],""],["🟦","サウナマット",[["1枚",980],["3枚",1480],["防水 携帯用",2480]],["sauna"],""],["⌚","サウナ用 防水時計",[["12分計付き",2980],["耐熱 ブラック",4980],["砂時計型 キーホルダー",6980]],["sauna"],""],["🌡","水風呂用 温度計",[["浮かべるタイプ",980],["デジタル",1480],["2個",2480]],["sauna"],""],["🧥","ポンチョタオル",[["M",2480],["L",3980],["フード付き 2枚",5980]],["sauna","outdoor"],""],["💧","サウナ後の化粧水",[["200ml",1480],["500ml",2480],["オールインワン 3本",3480]],["sauna","gohoubi"],""],["⛺","家庭用サウナテント",[["1人用",29800],["1.5人用",47800],["スチーム発生器付き",71800]],["sauna","outdoor"],""],["👝","温泉バッグ",[["ビニール 2個",1480],["メッシュ",2480],["防水 大容量",3480]],["sauna"],""],["🛁","今治タオル",[["フェイス 5枚",2980],["バス 3枚",4980],["スポーツ 10枚",6980]],["sauna","gohoubi"],""],["🥤","経口補水液",[["500ml×24本",2980],["500ml×48本",4980],["パウダー 30包",6980]],["sauna","ensei","kenkou"],""],["📗","サウナの本",[["入門",1480],["全国サウナ巡り 200施設",2480],["ととのいの科学",3480]],["sauna"],""],["🌿","ヴィヒタ",[["白樺 1束",2480],["3束",3980],["ドライ 壁掛け用",5980]],["sauna"],""],["🪵","木製 桶",[["小",1980],["大",2980],["ひしゃく付き",4980]],["sauna","interior"],""],["🩴","サウナ用 サンダル",[["M",1480],["L",2480],["2足セット",3480]],["sauna"],""],["🧊","水風呂用 アイスバス",[["家庭用 折りたたみ",9800],["大型",15800],["保冷 蓋付き",23800]],["sauna"],""],["🫖","ロウリュ用 アロマ水",[["ヒノキ 100ml",1980],["3種セット",2980],["業務用 1L",4980]],["sauna"],""],["🎧","お風呂用 防水スピーカー",[["小型",1980],["吸盤付き",2980],["ライト付き",4980]],["sauna","yofukashi"],""],["🍹","サ飯 用 レトルト",[["カレー 5食",1980],["麺 10食",2980],["サ飯セット 20食",4980]],["sauna","jisui"],""],["🧖","ボディタオル",[["1枚",680],["3枚",980],["ナイロン 硬め 5枚",1480]],["sauna"],""],["🌊","足元 ジェットバス",[["折りたたみ",5980],["泡付き",9480],["ローラー付き",13800]],["sauna","karada"],""],["🌰","コーヒー豆",[["深煎り 200g",1480],["中煎り 500g",2480],["3種飲み比べ 1kg",3480]],["cafe","remote"],""],["☕","ハンドドリップセット",[["ドリッパー＋サーバー",2980],["電動ミル付き 5点",4980],["スケール付き プロ仕様",6980]],["cafe"],""],["⚙️","電動コーヒーミル",[["小型",2980],["臼式",4980],["業務用",6980]],["cafe"],""],["🍮","エスプレッソマシン",[["コンパクト",19800],["全自動",31800],["ミルクフォーマー付き",47800]],["cafe"],""],["🥛","ミルクフォーマー",[["ハンディ",980],["電動 カップ型",1480],["2台",2480]],["cafe","amai"],""],["🌛","カフェインレスコーヒー",[["100g",1280],["300g",1980],["スティック 50本",2980]],["cafe","sleep"],""],["🍪","焼き菓子 詰め合わせ",[["12個",1980],["24個",2980],["48個",4980]],["cafe","amai","gohoubi"],""],["🧊","水出しコーヒーポット",[["1L",1480],["1.5L",2480],["パック 30袋付き",3480]],["cafe"],""],["🧋","タピオカ",[["冷凍 10食",1980],["業務用 1kg",2980],["太ストロー 100本付き",4980]],["cafe","amai"],""],["🏺","コーヒーキャニスター",[["200g",1980],["500g",2980],["真空 2個",4980]],["cafe","interior"],""],["🏺","カフェ風マグ",[["陶器 350ml",1480],["ペア 2個",2480],["ジャンボ 700ml",3480]],["cafe","interior"],""],["⚖️","ドリップスケール",[["0.1g単位",2480],["タイマー付き",3980],["防水",5980]],["cafe"],""],["📒","コーヒーの教科書",[["入門",1680],["抽出の科学",2480],["ラテアート 練習ドリル",3980]],["cafe"],""],["🍯","フレーバーシロップ",[["キャラメル 750ml",1980],["バニラ 3本",2980],["6種アソート",4980]],["cafe","amai"],""],["🥛","ドリップバッグ",[["20袋",1480],["50袋",2480],["5種 100袋",3480]],["cafe","shachiku"],""],["🫖","ドリップケトル",[["細口 0.6L",2980],["電気 温度調節",4980],["銅製 1L",6980]],["cafe"],""],["🧉","紅茶 茶葉",[["100g",1480],["3種 300g",2480],["ティーバッグ 200個",3480]],["cafe"],""],["🥄","ラテアート用 ピッチャー",[["350ml",1480],["600ml",2480],["2個セット",3480]],["cafe"],""],["☕","コーヒーメーカー",[["2杯用",4980],["5杯用",7980],["ミル付き 全自動",11800]],["cafe","remote"],""],["🍫","ココアパウダー",[["300g",980],["1kg",1480],["業務用 2kg",2480]],["cafe","amai"],""],["🫖","ティーポット",[["ガラス 500ml",1980],["陶器 800ml",2980],["保温 1L",4980]],["cafe"],""],["🍵","抹茶 点てるセット",[["茶筅のみ",2980],["茶碗付き 3点",4980],["本格 5点",6980]],["cafe"],""],["🥐","カフェ風 トレー",[["木製 小",1480],["中",2480],["大 3枚",3480]],["cafe","interior"],""],["🥤","タンブラー",[["350ml",1980],["500ml",2980],["2個 ペア",4980]],["cafe","remote"],""],["🧾","カフェメニュー風 黒板",[["A4",1480],["A3",2480],["立て看板 A型",3480]],["cafe","interior"],""],["🍩","コーヒー豆 定期便",[["1か月",2980],["3か月",4980],["12か月",6980]],["cafe"],""],["🍩","ドーナツ",[["6個",1980],["12個",2980],["冷凍 24個",4980]],["amai"],""],["🍪","クッキー缶",[["20枚",2480],["48枚",3980],["割れクッキー 業務用 2kg",5980]],["amai","gohoubi"],""],["🍡","和菓子 詰め合わせ",[["8個",2480],["16個",3980],["どら焼き 20個",5980]],["amai"],""],["🐻","グミ",[["100g×10袋",1980],["大袋 1kg",2980],["業務用 3kg",4980]],["amai","yofukashi"],""],["🍫","板チョコ",[["ミルク 10枚",1480],["ブラック 20枚",2480],["ホワイト 30枚",3480]],["amai"],""],["🍭","アイスキャンディー",[["10本",1980],["20本",2980],["業務用 50本",4980]],["amai"],""],["🧁","マカロン",[["6個",2480],["12個",3980],["30個",5980]],["amai","gohoubi"],""],["🍥","ロールケーキ",[["1本",1980],["2本",2980],["ハーフ 4本",4980]],["amai"],""],["☁️","わたあめ機",[["家庭用",2980],["ザラメ付き",4980],["業務用",6980]],["amai"],""],["🥛","練乳",[["チューブ 130g×5本",980],["1kg",1480],["缶 12個",2480]],["amai"],""],["🍓","いちごジャム",[["400g",780],["1kg",980],["業務用 2kg",1980]],["amai","jisui"],""],["⛲","チョコレートファウンテン",[["小",3980],["中",6480],["大 3段タワー",9480]],["amai","oshi"],""],["🥞","ホットケーキミックス",[["200g×4袋",680],["1kg",980],["業務用 5kg",1480]],["amai","jisui"],""],["🍠","干し芋",[["300g",1480],["1kg",2480],["箱 2kg",3480]],["amai","kenkou"],""],["🍑","フルーツ缶",[["12缶",1980],["24缶",2980],["業務用 2kg",4980]],["amai"],""],["🎂","ケーキ型",[["丸 15cm",980],["18cm 3点",1480],["パウンド型 2個",2480]],["amai","jisui"],""],["🍬","飴",[["大袋 1kg",980],["のど飴 2kg",1480],["個包装 500個",2480]],["amai","shachiku"],""],["🍘","せんべい",[["100枚",1480],["200枚",2480],["割れせんべい 1kg",3480]],["amai","remote"],""],["🥧","バームクーヘン",[["1個",1980],["ハード 2本",2980],["切り落とし 1kg",4980]],["amai"],""],["🍵","抹茶スイーツ 詰め合わせ",[["6個",2480],["12個",3980],["抹茶パウダー 100g付き",5980]],["amai"],""],["🍧","かき氷機",[["手動",2980],["電動",4980],["ふわふわ 業務用",6980]],["amai"],""],["🍮","カステラ",[["1本",1480],["2本",2480],["切り落とし 1kg",3480]],["amai"],""],["🥮","大福",[["6個",1980],["12個",2980],["いちご大福 20個",4980]],["amai"],""],["🍯","あんこ",[["300g",680],["1kg",980],["業務用 3kg",1480]],["amai","jisui"],""],["🍫","チョコレート 製菓用",[["500g",1480],["1kg",2480],["3kg",3480]],["amai","jisui"],""],["🍬","マシュマロ",[["200g",780],["1kg",980],["特大 業務用 2kg",1980]],["amai","outdoor"],""],["🧇","冷凍ワッフル",[["10枚",1980],["20枚",2980],["40枚",4980]],["amai","asa"],""],["🍨","ジェラート",[["6個",2480],["12個",3980],["業務用 2L",5980]],["amai","gohoubi"],""],["🍎","りんご飴",[["1個",980],["3個",1480],["手作りキット 10本分",2480]],["amai","oshi"],""],["🍰","チーズケーキ",[["1ホール",2980],["2ホール",4980],["バスク風 4号",6980]],["amai","gohoubi"],""],["🍫","チョコ菓子 個包装",[["100個",1980],["300個",2980],["業務用 1kg",4980]],["amai","remote"],""],["🥤","ミルクティー",[["500ml×24本",2480],["1L×12本",3980],["粉末 500g",5980]],["amai","yofukashi"],""],["🍦","ソフトクリームメーカー",[["家庭用",3980],["2WAY",6480],["業務用 小型",9480]],["amai"],""],["🎃","かぼちゃプリン",[["4個",1980],["8個",2980],["特大 1kg",4980]],["amai"],""],["🍯","メープルシロップ",[["250g",1480],["500g",2480],["1kg",3480]],["amai","asa"],""],["🛋","ソファ",[["1人掛け",19800],["2人掛け",31800],["カウチ ローソファ",47800]],["interior"],""],["🛏","ベッドフレーム",[["シングル",12800],["すのこ セミダブル",19800],["ロフトベッド",30800]],["interior","sleep"],""],["🪑","ローテーブル",[["60cm",4980],["折りたたみ 80cm",7980],["こたつ兼用",11800]],["interior"],""],["📦","収納ボックス",[["3個",2980],["6個",4980],["フタ付き 10個",6980]],["interior","kaji"],""],["📚","本棚",[["3段",4980],["5段",7980],["天井まで 8段",11800]],["interior","otakuroom"],""],["🌈","LEDテープライト",[["5m",2980],["10m",4980],["リモコン 16色 20m",6980]],["interior","haishin"],""],["🖼","ポスターフレーム",[["A2",1980],["B2",2980],["A1 2枚",4980]],["interior","oshi"],""],["🟫","ラグ",[["130×190cm",4980],["185×185cm",7980],["洗える 200×250cm",11800]],["interior"],""],["🪴","ハンギングプランター",[["1個",1480],["3個",2480],["天井から 5個",3480]],["interior"],""],["🪞","壁掛けミラー",[["30cm",2980],["丸 50cm",4980],["アーチ型 150cm",6980]],["interior"],""],["🗄","カラーボックス",[["3段",1980],["2個セット",2980],["引き出し付き 4個",4980]],["interior","kaji"],""],["🕰","壁掛け時計",[["30cm",2480],["静音 40cm",3980],["電波 2個",5980]],["interior"],""],["💡","シーリングライト",[["6畳",5980],["8畳",9480],["12畳 調光調色",13800]],["interior"],""],["🛋","クッション",[["45cm 2個",1980],["60cm 4個",2980],["フロアクッション 大",4980]],["interior"],""],["🍊","こたつ",[["75cm 正方形",8980],["105cm 長方形",13800],["こたつ布団セット",21800]],["interior","yofukashi"],""],["📐","ウォールシェルフ",[["1枚",1980],["3枚",2980],["石膏ボード対応 5枚",4980]],["interior","otakuroom"],""],["🧱","壁紙シール",[["10m",1980],["30m",2980],["レンガ柄 50枚",4980]],["interior","haishin"],""],["🌿","人工芝",[["1×2m",2980],["1×5m",4980],["ベランダ全面 2×10m",6980]],["interior","outdoor"],""],["🌸","リードディフューザー",[["100ml",1980],["超音波",2980],["大容量 500ml",4980]],["interior","gohoubi"],""],["🎏","のれん",[["85×150cm 無地",1980],["和柄",2980],["2枚セット",4980]],["interior"],""],["🪟","カフェカーテン",[["45cm",1480],["60cm",2480],["2枚セット",3480]],["interior"],""],["🧺","ラタン バスケット",[["小",1980],["中",2980],["3個セット",4980]],["interior","kaji"],""],["🏮","フロアランプ",[["和紙",4980],["北欧風",7980],["3灯 アーク型",11800]],["interior"],""],["🪑","スツール",[["木製",1980],["2脚",2980],["積み重ね 4脚",4980]],["interior"],""],["🖼","アートポスター",[["A3",1980],["A2",2980],["3枚セット",4980]],["interior"],""],["🧸","ぬいぐるみ用 ハンモック",[["1個",1480],["2個",2480],["壁掛け 大",3480]],["interior","otakuroom"],""],["🕸","突っ張り棚",[["1段",2980],["2段",4980],["3段 天井まで",6980]],["interior","kaji"],""],["🛏","ベッドサイドテーブル",[["木製",2980],["キャスター付き",4980],["充電ポート付き",6980]],["interior","sleep"],""],["🧭","地図柄 タペストリー",[["100×75cm",1980],["150×130cm",2980],["200×150cm",4980]],["interior"],""],["🔌","おしゃれな延長コード",[["木目 3口",1980],["ファブリック 2m",2980],["USB付き 6口",4980]],["interior","remote"],""],["🌸","水耕栽培キット",[["1株",2980],["3株",4980],["LEDライト付き",6980]],["interior","jisui"],""],["🐠","アクアリウムセット",[["30cm",4980],["45cm",7980],["60cm フルセット",11800]],["interior"],""],["🪟","すりガラスシート",[["90×100cm",1480],["90×200cm",2480],["2枚",3480]],["interior"],""],["🫖","おしゃれなゴミ箱",[["ステンレス 10L",2980],["ペダル式 20L",4980],["木目 30L",6980]],["interior","kaji"],""],["🧶","ブランケット 北欧柄",[["130×180cm",2480],["200×200cm",3980],["2枚",5980]],["interior","sleep"],""],["⛺","テント",[["1人用",9980],["2人用",15800],["4人用 ワンタッチ",23800]],["outdoor"],""],["🔥","焚き火台",[["コンパクト",4980],["A4サイズ",7980],["大型 グリル付き",11800]],["outdoor"],""],["🪑","アウトドアチェア",[["折りたたみ",2980],["ハイバック",4980],["ローチェア 2脚",6980]],["outdoor"],""],["🏮","LEDランタン",[["300ルーメン",1980],["1000ルーメン",2980],["USB充電 3個",4980]],["outdoor"],""],["🧊","クーラーボックス",[["10L",4980],["25L",7980],["キャスター付き 50L",11800]],["outdoor","ensei"],""],["🥾","トレッキングシューズ",[["26cm",8980],["防水 27cm",13800],["ハイカット",21800]],["outdoor"],""],["🎒","登山リュック",[["25L",6980],["40L",10800],["60L",16800]],["outdoor"],""],["🍱","メスティン",[["1個",1980],["2個",2980],["固形燃料 20個付き",4980]],["outdoor","jisui"],""],["🍖","BBQコンロ",[["卓上",3980],["折りたたみ",6480],["大型 5人用",9480]],["outdoor"],""],["🏕","タープ",[["3×3m",5980],["4×4m",9480],["ヘキサ型",13800]],["outdoor"],""],["🪵","薪",[["10kg",1980],["20kg",2980],["広葉樹 30kg",4980]],["outdoor"],""],["🧭","方位磁針",[["1個",980],["2個",1480],["腕時計型",2480]],["outdoor"],""],["🔥","シングルバーナー",[["小型",2980],["ガス缶 3本付き",4980],["風防付き",6980]],["outdoor","cafe"],""],["🦟","虫よけスプレー",[["200ml",880],["3本",1480],["業務用 1L",1980]],["outdoor"],""],["🎣","釣り竿セット",[["入門",3980],["リール付き 2.1m",6480],["ルアー 30個付き",9480]],["outdoor"],""],["🧥","防寒ジャケット",[["M",8980],["L",13800],["マイナス20℃対応",21800]],["outdoor","ensei"],""],["🛌","エアーマット",[["1人用",2980],["2人用",4980],["電動ポンプ付き",6980]],["outdoor","sleep"],""],["🍢","七輪",[["小",2980],["中",4980],["大 炭5kg付き",6980]],["outdoor"],""],["🧤","耐熱グローブ",[["1組",1480],["2組",2480],["ロング 肘まで",3480]],["outdoor"],""],["🪓","ハンドアックス",[["小型",2980],["薪割り用",4980],["収納ケース付き",6980]],["outdoor"],""],["🧺","ピクニックバスケット",[["2人用",2980],["4人用",4980],["保冷付き",6980]],["outdoor"],""],["🟩","レジャーシート",[["1人用",980],["4人用",1480],["厚手 10人用",2480]],["outdoor","ensei"],""],["🥾","レインブーツ",[["M",2980],["L",4980],["ショート丈",6980]],["outdoor"],""],["💧","ポータブル電源",[["300Wh",29800],["700Wh",47800],["1500Wh 3日間停電対応",71800]],["outdoor"],""],["🏞","キャンプの本",[["入門",1480],["ソロキャンプ",2480],["焚き火料理 100",3480]],["outdoor"],""],["🔦","ヘッドライト",[["200ルーメン",1980],["500ルーメン",2980],["充電式 2個",4980]],["outdoor"],""],["🧊","保冷剤",[["小 6個",980],["大 4個",1480],["ハード 2kg",2480]],["outdoor","ensei"],""],["🏕","コット",[["ロー",5980],["ハイ",9480],["2WAY",13800]],["outdoor","sleep"],""],["🫖","ケトル アウトドア用",[["0.8L",1980],["1.2L",2980],["ステンレス 2L",4980]],["outdoor","cafe"],""],["🌄","折りたたみテーブル",[["ミニ",2980],["80cm",4980],["ロール式 120cm",6980]],["outdoor"],""],["🦺","ライフジャケット",[["大人用",3980],["子ども用",6480],["2着",9480]],["outdoor"],""],["🛶","カヌー 体験用 パドル",[["1本",2980],["2本",4980],["組み立て式",6980]],["outdoor"],""],["🐾","ハンモック",[["1人用",2980],["自立式",4980],["2人用",6980]],["outdoor","interior"],""],["🔦","ペンライト",[["12色",2980],["24色 2本",4980],["単4電池 40本付き",6980]],["oshi","ensei"],""],["👜","痛バッグ",[["A4 缶バッジ用",2980],["大きめトート",4980],["リュック型 100個飾れる",6980]],["oshi","ensei"],""],["🛡","缶バッジカバー",[["57mm 50枚",980],["76mm 100枚",1480],["ハート型 200枚",2480]],["oshi"],""],["🧍","アクスタ用 ひな壇",[["3段",2980],["LED付き 5段",4980],["7段 祭壇サイズ",6980]],["oshi","otakuroom"],""],["📸","チェキ帳",[["60枚",980],["120枚",1480],["硬質 200枚",2480]],["oshi"],""],["🃏","トレカスリーブ",[["100枚",780],["500枚",980],["二重スリーブ 1000枚",1980]],["oshi","otakuroom"],""],["🗂","トレカファイル",[["9ポケット 20ページ",1980],["360枚",2980],["鍵付き 900枚",4980]],["oshi","otakuroom"],""],["💖","うちわ用 文字パネル",[["ひらがな50音",1480],["カタカナ＋ハート",2480],["反射ネオン 3セット",3480]],["oshi","ensei"],""],["🎁","プレゼントボックス",[["小",980],["中",1480],["大 リボン付き",2480]],["oshi","gohoubi"],""],["🎈","バースデーバルーン",[["数字 2個",1480],["30個セット",2480],["金 100cm 特大",3480]],["oshi","gohoubi"],""],["🖍","デコペン",[["12色",980],["24色",1480],["ラメ 36色",2480]],["oshi","sousaku"],""],["👗","ぬいぐるみ用の服",[["Sサイズ 3着",1980],["Mサイズ 10着",2980],["着せ替え 30点",4980]],["oshi"],""],["👝","ぬいぐるみポーチ",[["透明 1個",1480],["3個",2480],["窓付きリュック",3480]],["oshi","ensei"],""],["💳","推し色のICカードケース",[["1個",980],["3色",1480],["全色 12個",2480]],["oshi"],""],["📔","推し活手帳",[["A6",1480],["B6 2027年",2480],["スケジュール＋出費管理",3480]],["oshi","kinketsu"],""],["💰","推し活 貯金ファイル",[["12ポケット",980],["24ポケット",1480],["52週チャレンジ",2480]],["oshi","kinketsu"],""],["📺","大画面テレビ",[["50インチ",69800],["65インチ",108000],["75インチ 推しが等身大",168000]],["oshi","gamer"],""],["🖨","ミニフォトプリンター",[["スマホ用",8980],["ステッカー50枚付き",13800],["チェキ風 100枚",21800]],["oshi","sousaku"],""],["💅","推し色ネイルシール",[["10枚",980],["24枚",1480],["全色 100枚",2480]],["oshi"],""],["👕","推し色Tシャツ",[["M",1980],["L",2980],["12色 全部",19800]],["oshi","ensei"],""],["🧥","推し色パーカー",[["M",3980],["L",6480],["XL オーバーサイズ",9480]],["oshi"],""],["🔑","アクキーカバー",[["10枚",680],["50枚",980],["100枚",1480]],["oshi"],""],["🛍","ショッパー保存ファイル",[["A4",1480],["B4",2480],["大型 20枚",3480]],["oshi","otakuroom"],""],["💿","CD収納ケース",[["50枚",1980],["100枚",2980],["同じCD 30枚収納用",4980]],["oshi","otakuroom"],""],["🏠","ぬい撮り用 ミニチュア小物",[["10点",1980],["30点",2980],["背景セット付き",4980]],["oshi","sousaku"],""],["🎫","チケットホルダー",[["10枚",980],["30枚",1480],["年間 100枚",2480]],["oshi","ensei"],""],["🎤","Bluetoothカラオケマイク",[["1本",2980],["2本 デュエット",4980],["スピーカー付き",6980]],["oshi","haishin"],""],["📱","スマホスタンド 推しの配信を見る用",[["1台",1480],["2台",2480],["アーム式",3480]],["oshi","yofukashi"],""],["🎀","リボン",[["10m",880],["20m",1480],["推し色 12色",1980]],["oshi","sousaku"],""],["🧸","推しぬい用 ベッド",[["1個",1980],["2個",2980],["天蓋付き",4980]],["oshi","otakuroom"],""],["👒","推しぬい用 帽子",[["1個",980],["5個",1480],["季節ごと 12個",2480]],["oshi"],""],["🧳","推しぬい用 キャリーケース",[["1個",1980],["2個",2980],["透明窓付き",4980]],["oshi","ensei"],""],["🕶","推し色サングラス",[["1個",1480],["2個",2480],["ハート型",3480]],["oshi","ensei"],""],["💌","ファンレターセット",[["便箋10枚",980],["便箋30枚 シール付き",1480],["封筒 50枚",2480]],["oshi"],""],["🎂","推しの誕生日用 ケーキトッパー",[["1本",980],["3本",1480],["名入れ 5本",2480]],["oshi","amai"],""],["🗳","投票券 保管ボックス",[["小",1480],["中",2480],["大 鍵付き",3480]],["oshi"],""],["📆","推し活カレンダー",[["壁掛け",1280],["卓上",1980],["書き込み特大",2980]],["oshi"],""],["🧺","グッズ仕分けケース",[["20マス",1980],["40マス",2980],["仕切り自由 3段",4980]],["oshi","otakuroom"],""],["💄","推し色リップ",[["1本",1480],["3本",2480],["全12色",3480]],["oshi","gohoubi"],""],["🪞","推し色の手鏡",[["1個",980],["2個",1480],["拡大鏡付き",2480]],["oshi"],""],["🎟","現場用 パスケース",[["1個",980],["2個",1480],["首掛け 推し色",2480]],["oshi","ensei"],""],["📷","ぬい撮り用 カメラ",[["コンパクト",29800],["ミラーレス 入門",47800],["レンズ2本セット",71800]],["oshi","sousaku"],""],["🌟","ペンライト用 電池",[["単4 20本",980],["単4 60本",1480],["充電式 8本",2480]],["oshi","ensei"],""],["🔖","推し色のしおり",[["5枚",480],["10枚",780],["全色 30枚",980]],["oshi"],""],["🗞","雑誌 保存用 ファイル",[["10冊",1480],["30冊",2480],["切り抜き用 100ポケット",3480]],["oshi","otakuroom"],""],["💒","推しぬい用 祭壇",[["小",2980],["中",4980],["特大 LED付き",6980]],["oshi","otakuroom"],""],["👜","折りたたみボストンバッグ",[["30L",1980],["50L",2980],["3泊分",4980]],["ensei"],""],["🚌","夜行バス グッズセット",[["ネックピロー＋アイマスク",1980],["耳栓付き 3点",2980],["スリッパ付き 5点",4980]],["ensei","sleep"],""],["🧴","トラベルボトル",[["4本",980],["8本",1480],["シリコン 12本",2480]],["ensei"],""],["🔌","ホテル用 延長コード",[["1.5m 3口",1480],["USB 4ポート",2480],["2m 6口",3480]],["ensei","haishin"],""],["🎒","物販用 大容量ショルダー",[["5L",1980],["10L",2980],["防水 15L",4980]],["ensei","oshi"],""],["👟","厚底スニーカー",[["+3cm",4980],["+5cm",7980],["+8cm 後ろの席からでも見える",11800]],["ensei","oshi"],""],["🔭","双眼鏡",[["8倍",3980],["10倍",6480],["防振 12倍",9480]],["ensei","oshi","outdoor"],""],["🗺","全国 会場座席表ガイド",[["首都圏版",1980],["全国版",2980],["最新版 3冊",4980]],["ensei","oshi"],""],["🗜","衣類圧縮袋",[["5枚",980],["10枚",1480],["20枚",2480]],["ensei","kaji"],""],["🩹","靴擦れ防止パッド",[["10枚",780],["30枚",980],["かかと用 50枚",1980]],["ensei","karada"],""],["❄️","冷却スプレー",[["1本",980],["3本",1480],["業務用 6本",2480]],["ensei","outdoor"],""],["🍙","携帯食",[["ナッツ 30袋",1980],["ようかん 20本",2980],["カロリーバー 48本",4980]],["ensei","shachiku"],""],["🌧","レインポンチョ",[["1枚",980],["3枚",1480],["リュックごと入る",2480]],["ensei","outdoor"],""],["👖","トラベルパジャマ",[["M",1980],["L",2980],["上下 2セット",4980]],["ensei","sleep"],""],["🎎","必勝だるま",[["小",1980],["中",2980],["特大 30cm",4980]],["ensei","oshi","benkyo"],""],["👝","サコッシュ",[["1個",1480],["2個",2480],["推し色 全8色",3480]],["ensei"],""],["😪","ネックピロー",[["U字 低反発",1480],["空気式 2個",2480],["フード付き",3480]],["ensei","sleep"],""],["💨","携帯用 消臭スプレー",[["30ml",680],["3本",980],["詰め替え 500ml",1480]],["ensei"],""],["🗂","遠征用 書類ケース",[["A5",980],["A4",1480],["チケット仕分け 13ポケット",2480]],["ensei","oshi"],""],["🍬","のど飴 叫ぶ用",[["個包装 60粒",980],["大袋 1kg",1480],["はちみつ 100粒",2480]],["ensei","haishin"],""],["🧣","現場用 マフラータオル",[["1枚",1480],["2枚",2480],["推し色 3枚",3480]],["ensei","oshi"],""],["⏰","旅行用 目覚まし",[["小型",1480],["2台",2480],["振動式 ホテル用",3480]],["ensei","asa"],""],["🥾","履き慣れたスニーカー 予備",[["26cm",5980],["26.5cm",9480],["27cm",13800]],["ensei","kenkou"],""],["🧥","ウルトラライトダウン",[["M",4980],["L",7980],["ベスト 2枚",11800]],["ensei","outdoor"],""],["🧦","使い捨て 靴下",[["5足",980],["10足",1480],["30足",2480]],["ensei"],""],["👛","透明バッグ",[["ミニ",980],["A4",1480],["大きめトート",2480]],["ensei","oshi"],""],["🪥","携帯歯ブラシセット",[["1個",680],["3個",980],["10個 泊まり用",1480]],["ensei"],""],["🔋","充電ケーブル 3in1",[["1m",1480],["2m 2本",2480],["5本セット",3480]],["ensei","haishin"],""],["🗓","遠征スケジュール帳",[["A6",1280],["B6",1980],["1年分 ツアー全通用",2980]],["ensei","oshi"],""],["🍫","遠征のおやつ",[["小袋 30個",1980],["アソート 60個",2980],["遠征1回分 大袋",4980]],["ensei","amai"],""],["🧴","汗ふきシート",[["30枚",780],["30枚×3",980],["大判 100枚",1980]],["ensei","shachiku"],""],["🎙","コンデンサーマイク",[["USB",8980],["XLR アームセット",13800],["オーディオIF付き フルセット",21800]],["haishin"],""],["🦾","マイクアーム",[["卓上",2480],["ショックマウント付き",3980],["ポップガード付き 3点",5980]],["haishin"],""],["🎚","オーディオインターフェース",[["2in2out",12800],["4in4out",19800],["ミキサー機能付き",30800]],["haishin"],""],["🟩","グリーンバック",[["150×200cm",3980],["スタンド付き",6480],["椅子に掛ける折りたたみ",9480]],["haishin"],""],["💡","配信用ライト",[["ソフトボックス 2灯",5980],["LEDパネル 2台",9480],["キーライト 3点セット",13800]],["haishin"],""],["📹","キャプチャーボード",[["外付け 4K",12800],["内蔵",19800],["パススルー対応",30800]],["haishin","gamer"],""],["🎛","配信用ショートカットキーパッド",[["15キー",9980],["32キー",15800],["ダイヤル付き",23800]],["haishin"],""],["🎧","モニターヘッドホン",[["密閉型",9800],["開放型",15800],["2台 来客用",23800]],["haishin","gamer"],""],["🚪","組み立て式 防音室",[["0.8畳",198000],["1.2畳",318000],["2畳",478000]],["haishin"],""],["🕸","ポップガード",[["1枚",980],["2枚",1480],["金属製",2480]],["haishin"],""],["📱","スマホ三脚",[["60cm",1980],["160cm",2980],["卓上 2台",4980]],["haishin","oshi"],""],["😷","濡れマスク 喉保湿",[["3枚",980],["10枚",1480],["寝るとき用 20枚",2480]],["haishin","sleep"],""],["🍯","マヌカハニー",[["250g",3980],["500g",6480],["高グレード 250g",9800]],["haishin","kenkou"],""],["📝","配信のネタ帳",[["A5",980],["B5 3冊",1480],["リングノート 10冊",2480]],["haishin","sousaku"],""],["🎮","予備のコントローラー",[["1台",5980],["2台",9480],["背面ボタン付き",13800]],["haishin","gamer"],""],["📗","配信者の教科書",[["入門",1680],["機材編",2480],["トーク術 3冊",3980]],["haishin"],""],["💺","ゲーミングチェア",[["ブラック",19800],["白×ピンク",31800],["フットレスト付き",47800]],["haishin","gamer","karada"],""],["🧸","配信背景用ぬいぐるみ",[["小 3体",2980],["中 5体",4980],["大 映り込み用",6980]],["haishin","otakuroom"],""],["🔀","HDMI分配器",[["2分配",1980],["4分配",2980],["切替器 5入力",4980]],["haishin","gamer"],""],["🔈","コメント読み上げ用スピーカー",[["小型",2980],["Bluetooth 2台",4980],["360度",6980]],["haishin"],""],["📦","ケーブル収納ボックス",[["1個",1480],["3個",2480],["タップごと入る 大",3480]],["haishin","interior"],""],["🍀","配信背景用 フェイクグリーン",[["壁掛け 1枚",1980],["4枚",2980],["ウォール 12枚",4980]],["haishin","interior"],""],["🎤","ダイナミックマイク",[["USB",5980],["XLR",9480],["USB＋XLR 両対応",13800]],["haishin"],""],["🖥","配信用PC",[["ミドルスペック",149800],["ハイスペック",238000],["最上位 光る",358000]],["haishin","gamer"],""],["🌀","PC冷却ファン",[["120mm 3個",2980],["LED 6個",4980],["水冷キット",6980]],["haishin","gamer"],""],["🔴","ON AIRランプ",[["USB給電",2480],["リモコン付き",3980],["壁掛け 大",5980]],["haishin","remote"],"配信中に家族が部屋に入ってくる事故を防ぎます"],["🖊","配信用 サブディスプレイ",[["7インチ",9800],["10インチ",15800],["タッチ対応 13インチ",23800]],["haishin","remote"],""],["🔧","ケーブル 予備セット",[["USB 5本",1980],["HDMI 3本",2980],["全部入り 20本",4980]],["haishin","gamer"],""],["🧊","喉スプレー",[["20ml",1280],["3本",1980],["業務用 100ml",2980]],["haishin"],""],["💬","台本用 プロンプター",[["スマホ用",4980],["タブレット用",7980],["カメラ前 ガラス式",11800]],["haishin"],""],["🗣","ボイストレーニングの本",[["入門",1580],["滑舌改善",2480],["1日10分 発声",3980]],["haishin"],""],["🧴","喉に優しい加湿器",[["卓上",2980],["USB 2台",4980],["大容量 5L",6980]],["haishin","sleep"],""],["🖱","配信用 フットペダル",[["1ペダル",3980],["3ペダル",6480],["プログラム可能",9480]],["haishin","sousaku"],""],["🪟","配信部屋用 防音カーテン",[["1枚",5980],["2枚",9480],["4枚 3重構造",13800]],["haishin","interior"],""],["📷","配信用 ミラーレスカメラ",[["入門",59800],["単焦点レンズ付き",95800],["4K",138000]],["haishin"],""],["🎨","立ち絵用 デザイン資料集",[["ポーズ集",2480],["衣装集",3980],["表情 1000",5980]],["haishin","sousaku"],""],["🎂","周年配信用 くす玉",[["30cm",3980],["50cm",6480],["垂れ幕 文字入れ可",9480]],["haishin","oshi"],""],["🎵","配信BGM用 スピーカー",[["小型",2980],["2台",4980],["サウンドバー",6980]],["haishin"],""],["🖲","配信用 小型ミキサー",[["4ch",9800],["6ch",15800],["エフェクト付き",23800]],["haishin"],""],["🎮","ゲーム機",[["携帯型",39800],["据え置き型",63800],["携帯型＋据え置き型 両方",69800]],["gamer"],""],["🕹","アーケードコントローラー",[["レバーレス",9980],["静音ボタン",15800],["大型 天板",23800]],["gamer"],""],["🎧","ゲーミングヘッドセット",[["有線",5980],["ワイヤレス",9480],["7.1ch 光る",13800]],["gamer","haishin"],""],["🖱","ゲーミングマウス",[["軽量 60g",4980],["多ボタン 12個",7980],["ワイヤレス 光る",11800]],["gamer"],""],["⌨️","ゲーミングキーボード",[["60%",7980],["テンキーレス",12800],["フルサイズ 光る",18800]],["gamer"],""],["🟦","ゲーミングマウスパッド",[["45×40cm",1980],["90×40cm",2980],["120×60cm 机全面",4980]],["gamer"],""],["🪑","ゲーミングデスク",[["100cm",12800],["120cm",19800],["140cm L字",30800]],["gamer","remote"],""],["🔋","コントローラー充電スタンド",[["1台用",1980],["2台用",2980],["4台用",4980]],["gamer"],""],["☝️","ゲーム用 指サック",[["10個",680],["20個",980],["汗対策 30個",1480]],["gamer"],""],["🎒","ゲーム機収納ケース",[["ハード",1980],["ソフト24枚収納",2980],["周辺機器ごと 大容量",4980]],["gamer","ensei"],""],["🗄","ゲームソフト収納ラック",[["30本",2980],["60本",4980],["100本",6980]],["gamer","otakuroom"],""],["🖥","ゲーミングモニター",[["24インチ 165Hz",29800],["27インチ 240Hz",47800],["32インチ 4K",71800]],["gamer"],""],["💾","外付けSSD",[["1TB",9980],["2TB",15800],["4TB",23800]],["gamer","haishin","sousaku"],""],["🍿","ポップコーン",[["80g×12袋",1980],["電子レンジ用 24袋",2980],["業務用 2kg",4980]],["gamer","yofukashi"],""],["🎴","カードゲーム ストレージボックス",[["1000枚",1980],["3000枚",2980],["鍵付き 5000枚",4980]],["gamer","otakuroom"],""],["🎲","ボードゲーム",[["2人用",3980],["4人用 定番",6480],["パーティー用 10人",9480]],["gamer"],""],["🧩","ジグソーパズル",[["1000ピース",2480],["2000ピース",3980],["真っ白 1000ピース",5980]],["gamer","yofukashi"],""],["📕","ゲーム攻略本",[["完全版",2980],["設定資料集",4980],["1000ページ 枕サイズ",6980]],["gamer","otakuroom"],""],["🥤","ストロー付きボトル",[["500ml",1480],["1L",2480],["2L",3480]],["gamer","haishin"],""],["🥽","VRゴーグル",[["スタンドアロン",39800],["PC用",63800],["フェイスカバー 3枚付き",95800]],["gamer"],""],["🧤","指なし手袋",[["1組",980],["2組",1480],["電熱",2480]],["gamer","sousaku"],""],["🎯","ダーツボード",[["ソフト",3980],["ハード",6480],["電子 対戦機能付き",9480]],["gamer"],""],["🔊","ゲーミングスピーカー",[["2.0ch",4980],["2.1ch",7980],["光る サウンドバー",11800]],["gamer"],""],["⌚","ゲーム用 タイマー",[["30分",1480],["60分",2480],["1日2時間 ロック付き",3480]],["gamer","benkyo"],""],["💡","ゲーミングPC用 光るケース",[["ミドルタワー",9800],["フルタワー",15800],["ガラス 4面",23800]],["gamer"],""],["🎮","携帯ゲーム機用 グリップ",[["1個",1980],["2個",2980],["冷却ファン付き",4980]],["gamer"],""],["🗃","ゲーム機用 保護フィルム",[["1枚",980],["3枚",1480],["のぞき見防止 2枚",2480]],["gamer"],""],["🔌","ゲーム機用 充電ドック",[["1台",2980],["2台",4980],["4ポート",6980]],["gamer"],""],["🖲","トラックボール",[["親指",4980],["人差し指",7980],["大玉 55mm",11800]],["gamer","remote"],""],["🃏","トランプ",[["1組",680],["5組",980],["プラスチック製 10組",1480]],["gamer"],""],["♟","将棋盤セット",[["折りたたみ",2980],["マグネット",4980],["本格 木製",6980]],["gamer"],""],["🀄","麻雀牌",[["携帯用 ミニ",3980],["標準",6480],["特大 40mm",9480]],["gamer"],""],["🎳","家庭用 卓上ゲーム",[["ホッケー",4980],["ピンボール",7980],["サッカー盤",11800]],["gamer"],""],["🥤","ゲーマー向け 粉末ドリンク",[["30杯",2980],["60杯",4980],["100杯",6980]],["gamer","yofukashi"],""],["🎮","レトロゲーム機 互換",[["1台",4980],["コントローラー2個付き",7980],["100本内蔵",11800]],["gamer"],""],["🖐","ゲーム用 リストレスト",[["キーボード用",1480],["マウス用",2480],["2点セット",3480]],["gamer","karada"],""],["🛋","ゲーミング座椅子",[["ブラック",9800],["レッド",15800],["リクライニング 14段階",23800]],["gamer","yofukashi"],""],["✍️","液晶ペンタブレット",[["13インチ",39800],["16インチ",63800],["24インチ スタンド付き",95800]],["sousaku","haishin"],""],["🖊","ペンタブ用 替え芯",[["10本",980],["50本",1480],["フェルト芯 20本",2480]],["sousaku"],""],["🧤","二本指グローブ",[["S",680],["M 2枚",980],["L 5枚",1480]],["sousaku"],""],["🖌","アルコールマーカー",[["24色",3980],["72色",6480],["358色 全部",9480]],["sousaku"],""],["🪆","デッサン人形",[["30cm",1980],["2体",2980],["手のみ 左右",4980]],["sousaku"],""],["📓","クロッキー帳",[["A4",980],["B4 3冊",1480],["10冊",2480]],["sousaku"],""],["📄","漫画用 原稿用紙",[["B4 40枚",980],["100枚",1480],["A4 投稿用 100枚",2480]],["sousaku"],""],["🎨","水彩絵の具",[["24色",1980],["36色",2980],["固形 48色",4980]],["sousaku"],""],["📏","定規セット",[["雲形",1480],["テンプレート 10枚",2480],["全部入り 30点",3480]],["sousaku"],""],["📚","イラスト資料集",[["ポーズ集",2480],["背景集",3980],["手と足だけ 500ポーズ",5980]],["sousaku"],""],["📦","同人誌用 ダンボール",[["10枚",1980],["30枚",2980],["搬入用 キャリー付き",4980]],["sousaku","ensei"],""],["🪧","イベントブース用 スタンド",[["ポスタースタンド A1",2980],["卓上イーゼル 3個",4980],["テーブル布 90×180cm",6980]],["sousaku","ensei"],""],["🪙","釣り銭トレー",[["1枚",980],["3枚",1480],["コインカウンター付き",2480]],["sousaku","ensei"],""],["🗒","アイデアメモ",[["A6 3冊",980],["お風呂用 防水メモ",1480],["ふせん型 20冊",2480]],["sousaku","haishin"],""],["💡","トレース台",[["A4",2980],["A3",4980],["LED 調光",6980]],["sousaku"],""],["🦾","液タブ用アーム",[["1本",4980],["2本",7980],["重量級対応",11800]],["sousaku"],""],["🎹","左手デバイス",[["10キー",4980],["ダイヤル付き",7980],["片手キーボード",11800]],["sousaku","haishin"],""],["📃","画用紙",[["A4 100枚",980],["B4 200枚",1480],["ケント紙 500枚",2480]],["sousaku"],""],["🧵","手芸セット",[["基本",2980],["ミシン付き",4980],["ぬい服 型紙30種",6980]],["sousaku","oshi"],""],["🏷","ステッカー用紙",[["A4 20枚",980],["50枚",1480],["透明 100枚",2480]],["sousaku","oshi"],""],["🔗","アクキー自作キット",[["10個",1980],["30個",2980],["レジン液付き",4980]],["sousaku","oshi"],""],["🎞","動画編集の本",[["入門",2480],["中級",3980],["エフェクト 500選",5980]],["sousaku","haishin"],""],["🖋","つけペン セット",[["丸ペン 3本",1480],["Gペン 10本",2480],["インク付き 20点",3480]],["sousaku"],""],["🎨","ガッシュ",[["12色",2480],["24色",3980],["白 大容量 3本",5980]],["sousaku"],""],["🖼","キャンバス",[["F6",1980],["F10",2980],["F20 3枚",4980]],["sousaku","interior"],""],["🧽","練り消しゴム",[["1個",480],["5個",780],["大判 10個",980]],["sousaku"],""],["🧻","スクリーントーン",[["10枚",1980],["30枚",2980],["50枚 アソート",4980]],["sousaku"],""],["🖥","色校正用 モニター",[["24インチ",39800],["27インチ",63800],["キャリブレーター付き",95800]],["sousaku"],""],["🪑","作業用 アームレスト",[["1個",1980],["2個",2980],["クランプ式",4980]],["sousaku","karada"],""],["🗂","原稿用 ファイルケース",[["A4",1480],["B4",2480],["大容量 3個",3480]],["sousaku"],""],["📘","配色アイデア帖",[["入門",1680],["3000パターン",2480],["和の色",3980]],["sousaku"],""],["🖨","インクジェット用 写真用紙",[["L判 100枚",1480],["A4 50枚",2480],["光沢 200枚",3480]],["sousaku","oshi"],""],["🎨","パレット",[["使い捨て 50枚",980],["陶器",1480],["持ち運び用 2枚",2480]],["sousaku"],""],["🕶","作業用 ルーペ",[["手持ち",1480],["スタンド付き",2480],["頭に付ける",3480]],["sousaku"],""],["⏳","締切 カウントダウンタイマー",[["卓上",1980],["壁掛け",2980],["100日 表示",4980]],["sousaku","benkyo"],""],["🗃","小物収納 引き出し",[["10段",2980],["18段",4980],["透明 30段",6980]],["sousaku","interior"],""],["📚","同人誌 保管ボックス",[["A5 1箱",1980],["B5 3箱",2980],["大容量 10箱",4980]],["sousaku","otakuroom"],""],["🧪","レジン液",[["25g",980],["65g",1480],["業務用 500g",2480]],["sousaku"],""],["🔬","UVライト ハンディ",[["小型",1480],["中型",2480],["大型 ネイル兼用",3480]],["sousaku"],""],["🗄","コレクションケース",[["ガラス 2段",7980],["LED付き 4段",12800],["壁一面 6段",18800]],["otakuroom","oshi"],""],["🏺","フィギュアケース",[["1体用",1980],["5体 ひな壇",2980],["大型 ジオラマ用",4980]],["otakuroom"],""],["📚","漫画収納ラック",[["300冊",5980],["600冊",9480],["スライド式 1000冊",13800]],["otakuroom"],""],["📏","タペストリー用 突っ張り棒",[["60cm",1480],["100cm",2480],["天井まで 3本",3480]],["otakuroom","interior"],""],["💨","ブロワー",[["手動",980],["電動",1480],["エアダスター 6本",2480]],["otakuroom","kaji"],""],["🌞","UVカットフィルム",[["30×100cm",1980],["90×200cm",2980],["窓全部",4980]],["otakuroom","oshi"],""],["✉️","OPP袋",[["A4 100枚",980],["B5 200枚",1480],["各サイズ 500枚",2480]],["otakuroom","oshi"],""],["📗","透明ブックカバー",[["50枚",980],["100枚",1480],["文庫＋コミック 300枚",2480]],["otakuroom"],""],["🧱","有孔ボード",[["60×90cm",2980],["90×180cm",4980],["フック30本付き",6980]],["otakuroom","interior"],""],["🔦","展示用スポットライト",[["1灯",2980],["3灯",4980],["レール付き 6灯",6980]],["otakuroom","interior"],""],["⬛","ディスプレイ台",[["小 3個",1480],["中 5個",2480],["電動 回転台",3480]],["otakuroom"],""],["🫂","抱き枕の中身",[["150cm",2980],["160cm 低反発",4980],["2本",6980]],["otakuroom","sleep"],""],["📀","DVDケース",[["10枚",980],["50枚",1480],["スリム 100枚",2480]],["otakuroom"],""],["🧼","メガネ拭きクロス",[["5枚",680],["20枚",980],["大判 10枚",1480]],["otakuroom","oshi"],""],["✨","LEDイルミネーション",[["3m",1480],["10m",2480],["星型 30m",3480]],["otakuroom","interior","oshi"],""],["🗃","アクスタ用 収納ケース",[["10枚",1980],["30枚",2980],["100枚 仕切り付き",4980]],["otakuroom","oshi"],""],["🖼","色紙用 額縁",[["1枚",1480],["3枚",2480],["壁掛け 10枚",3480]],["otakuroom","oshi"],""],["🏷","ラベルライター",[["本体",3980],["テープ 5個付き",6480],["スマホ連動",9480]],["otakuroom","kaji"],""],["🧸","ぬいぐるみ用 ガラスケース",[["小",2980],["中",4980],["大",6980]],["otakuroom","oshi"],""],["📐","L字 ブックエンド",[["2個",980],["6個",1480],["大型 4個",2480]],["otakuroom"],""],["🧴","フィギュア用 ホコリよけカバー",[["10枚",980],["30枚",1480],["大型 5枚",2480]],["otakuroom"],""],["🗝","トランクルーム風 収納ボックス",[["1個",4980],["3個",7980],["大型 鍵付き",11800]],["otakuroom","kaji"],""],["🔒","鍵付き キャビネット",[["2段",9800],["3段",15800],["大型 4段",23800]],["otakuroom"],""],["🧯","除湿剤",[["3個",980],["12個",1480],["クローゼット用 24個",2480]],["otakuroom","kaji"],""],["🛏","ロフトベッド",[["シングル",19800],["机付き",31800],["階段付き",47800]],["otakuroom","interior"],""],["🎌","大判タペストリー用 ハンガー",[["60cm",1480],["80cm",2480],["100cm 3本",3480]],["otakuroom"],""],["🖥","壁掛けテレビ金具",[["32〜55インチ",3980],["65インチまで",6480],["アーム式",9480]],["otakuroom","gamer"],""],["📸","コレクション撮影用 背景布",[["白",1980],["黒",2980],["グラデーション 3枚",4980]],["otakuroom","oshi"],""],["🗂","雑誌スタンド",[["1個",1480],["3個",2480],["スリム 5個",3480]],["otakuroom"],""],["💿","CDラック",[["100枚",2980],["200枚",4980],["回転式 300枚",6980]],["otakuroom","oshi"],""],["🪟","壁一面 ディスプレイ棚",[["90cm",9800],["180cm",15800],["天井まで 240cm",23800]],["otakuroom"],""],["🍭","駄菓子 詰め合わせ",[["30個",1980],["100個",2980],["業務用 300個",4980]],["yofukashi","amai"],""],["🥤","コーラ",[["500ml×24本",2480],["1.5L×8本",3980],["ゼロ 350ml×48本",5980]],["yofukashi","gamer"],""],["🌙","ナイトライト",[["足元 2個",1980],["人感センサー 4個",2980],["月型 大",4980]],["yofukashi","sleep","interior"],""],["🍗","冷凍からあげ",[["1kg",1980],["2kg",2980],["業務用 5kg",4980]],["yofukashi","jisui"],""],["🧀","チーズ",[["ピザ用 1kg",1480],["さけるチーズ 30本",2480],["6P 12箱",3480]],["yofukashi","jisui"],""],["🎧","寝ホン",[["1個",2980],["2個",4980],["ヘッドバンド型",6980]],["yofukashi","sleep"],""],["📱","寝ながらスマホスタンド",[["アーム 1.2m",1980],["ベッド用",2980],["首掛け",4980]],["yofukashi","sleep"],""],["🛏","ベッドテーブル",[["折りたたみ",2980],["角度調節",4980],["昇降式",6980]],["yofukashi","sleep","remote"],""],["🌭","ホットドッグメーカー",[["2本",2480],["4本",3980],["トースター型",5980]],["yofukashi","jisui"],""],["🐙","冷凍たこ焼き",[["20個",1280],["50個",1980],["業務用 100個",2980]],["yofukashi","jisui"],""],["🍲","即席スープ",[["30食",1980],["アソート 60食",2980],["業務用 120食",4980]],["yofukashi","shachiku"],""],["🧥","着る毛布",[["M",2980],["L",4980],["フード＋足付き",6980]],["yofukashi","sleep","remote"],""],["📽","ホームプロジェクター",[["小型",12800],["フルHD",19800],["天井投影",30800]],["yofukashi","gamer","interior"],""],["🍵","お茶漬けの素",[["8袋",980],["30袋",1480],["業務用 100袋",2480]],["yofukashi"],""],["📲","お風呂用 防水スマホケース",[["1個",980],["2個",1480],["スタンド付き",2480]],["yofukashi","sauna"],""],["🍔","冷凍ハンバーガー",[["4個",2480],["10個",3980],["業務用 20個",5980]],["yofukashi"],""],["🍜","冷凍うどん",[["5食",1480],["20食",2480],["業務用 40食",3480]],["yofukashi","jisui","kinketsu"],""],["🥨","おつまみ スナック",[["ミックス 30袋",1980],["大袋 1kg",2980],["業務用 3kg",4980]],["yofukashi","gamer"],""],["🍦","カップアイス",[["6個",1980],["12個",2980],["業務用 30個",4980]],["yofukashi","amai"],""],["🍫","チョコバー",[["12本",1980],["24本",2980],["48本",4980]],["yofukashi","amai","gamer"],""],["🥚","味付けたまご",[["6個",980],["12個",1480],["業務用 30個",2480]],["yofukashi","kintore"],""],["🍘","揚げせんべい",[["大袋 300g",980],["業務用 1kg",1480],["割れ 2kg",2480]],["yofukashi","amai"],""],["🫕","ひとり鍋セット",[["1人用 土鍋",2980],["IHセット",4980],["鍋の素 10個付き",6980]],["yofukashi","jisui"],""],["🛒","ネットスーパー用 保冷バッグ",[["小",1480],["中",2480],["特大",3480]],["yofukashi","kaji"],""],["💡","調光できる電球",[["1個",1980],["2個",2980],["スマホ連動 4個",4980]],["yofukashi","interior"],""],["🧃","乳酸菌ドリンク",[["65ml×30本",1980],["80ml×50本",2980],["業務用 100本",4980]],["yofukashi","kenkou"],""],["🌯","冷凍ブリトー",[["5個",2480],["10個",3980],["業務用 30個",5980]],["yofukashi"],""],["🍥","カップうどん",[["12個",2280],["20個",3480],["特大 12個",5480]],["yofukashi","kinketsu"],""],["📖","夜中に読む 長編小説",[["上巻",1980],["上下巻",2980],["全10巻 セット",4980]],["yofukashi"],""],["🍪","夜食用 クッキー",[["大袋 1kg",1480],["個包装 60枚",2480],["業務用 2kg",3480]],["yofukashi","amai"],""],["🎶","深夜のラジオ用 スピーカー",[["小型",2480],["Bluetooth",3980],["レトロ風",5980]],["yofukashi"],""],["🎋","ししおどし",[["卓上サイズ",3980],["電動ポンプ式 屋内用",6480],["竹 1.5m 本格",9480]],["surreal"],"オンライン会議の沈黙を「カコーン」で埋めてくれます"],["🪨","漬物石",[["3kg",1980],["5kg",2980],["10kg 漬物はしない",4980]],["surreal"],"使い道は届いてから考えるタイプの商品です"],["🚥","信号機型ライト",[["卓上",2980],["壁掛け 3色",4980],["実物大 1m",6980]],["surreal"],"部屋の中の交通整理に"],["🗿","石像風 置物",[["15cm",2980],["40cm",4980],["1m 玄関用",6980]],["surreal"],"来客が必ず二度見します"],["🛢","ドラム缶",[["200L 空",8980],["2本セット",13800],["ドラム缶風呂用",21800]],["surreal"],"ベランダに置く勇気が試されます"],["🍣","家庭用 回転寿司レーン",[["2m",19800],["3.5m",31800],["5m 一周するタイプ",47800]],["surreal"],"ひとり暮らしでも回したい気持ちはわかります"],["🎳","ボウリングのピン",[["1本",2980],["3本",4980],["10本 フルセット",6980]],["surreal"],"ボールは別売りです"],["🪑","パイプ椅子",[["1脚",1980],["5脚",2980],["30脚 集会用",4980]],["surreal"],"何の集会を開くかはあなた次第です"],["🥁","和太鼓",[["30cm",9800],["50cm",15800],["大 バチ付き",23800]],["surreal"],"ご近所への挨拶もセットでどうぞ"],["🎌","大漁旗",[["70×100cm",4980],["100×150cm",7980],["180×270cm 特大",11800]],["surreal"],"何も釣っていなくても掲げてOK"],["🧍","マネキン",[["上半身",7980],["全身",12800],["全身 ポーズ可変",18800]],["surreal"],"夜中に見ると少しびっくりします"],["🎢","室内用 すべり台",[["ミニ",9980],["折りたたみ",15800],["2m 大人もいける",23800]],["surreal"],"大人が使っても怒られません（たぶん）"],["🏮","赤ちょうちん",[["40cm",2980],["60cm「おでん」",4980],["80cm 文字入れ可",6980]],["surreal"],"部屋が一瞬で屋台になります"],["🐚","ほら貝",[["小",5980],["中",9480],["本格 30cm",13800]],["surreal"],"出陣の合図に"],["🪵","丸太",[["30cm",2980],["60cm",4980],["1m 椅子にもなる",6980]],["surreal"],"インテリアと言い張れます"],["🍿","業務用ポップコーンマシン",[["卓上",9980],["カート型",15800],["映画館級",23800]],["surreal"],"映画は見ないけど作りたい"],["🎤","演説台",[["卓上",12800],["木製 床置き",19800],["マイクスタンド付き",30800]],["surreal"],"朝礼を自宅で開けます"],["🔔","呼び鈴",[["1個",1980],["3個",2980],["寺の鐘風 30cm",4980]],["surreal"],"家族を呼ぶのに便利です（呼べる家族がいれば）"],["🧱","レンガ",[["10個",1980],["50個",2980],["100個 庭はない",4980]],["surreal"],"何かを積み上げたい日に"],["🪁","和凧",[["60cm",1980],["連凧 20枚",2980],["巨大 3m",4980]],["surreal"],"最後に揚げたのはいつですか"],["🧲","強力マグネット",[["10個",1480],["50個",2480],["100kg持ち上げられる",3480]],["surreal"],"冷蔵庫には強すぎます"],["🚧","カラーコーン",[["1本",1980],["5本",2980],["10本 コーンバー付き",4980]],["surreal"],"自分の部屋を立入禁止にできます"],["🛎","卓上ベル",[["1個",980],["3個",1480],["10個 鳴らし放題",2480]],["surreal"],"鳴らしても誰も来ません"],["🎏","こいのぼり",[["ベランダ用 1.5m",4980],["庭用 5m",7980],["室内 ミニ",11800]],["surreal"],"季節は問いません"],["🎍","門松",[["卓上",2980],["30cm ペア",4980],["本格 1.5m ペア",6980]],["surreal"],"1年中お正月気分"],["🦩","フラミンゴの置物",[["1羽",2480],["3羽",3980],["等身大 1m",5980]],["surreal"],"片足で立っているのでバランスに注意"],["🌋","火山の実験キット",[["1回分",1480],["3回分",2480],["大噴火 10回分",3480]],["surreal"],"ストレス発散用です"],["🧪","試験管セット",[["10本",1980],["スタンド付き 30本",2980],["フラスコ付き 50点",4980]],["surreal"],"何かを研究したくなったときに"],["🦴","全身骨格模型",[["ミニ 45cm",5980],["85cm",9480],["等身大 170cm",13800]],["surreal"],"部屋に話し相手が増えます"],["🌐","地球儀",[["20cm",2980],["光る 30cm",4980],["回る 50cm",6980]],["surreal"],"世界を手のひらで回せます"],["🎵","リコーダー",[["ソプラノ",1480],["アルト",2480],["バス 120cm",3480]],["surreal"],"30年ぶりに吹きたくなる日が来ます"],["📢","拡声器",[["小型",2980],["録音機能付き",4980],["紙メガホン 10個",6980]],["surreal"],"部屋の中で使うと声が大きすぎます"],["🎶","カスタネット",[["1個",480],["10個",780],["業務用 30個",980]],["surreal"],"30個も何に使うのでしょう"],["🦆","お風呂のアヒル",[["10個",980],["50個",1480],["100個 浴槽が埋まる",2480]],["surreal"],"湯船が黄色になります"],["🍤","食品サンプル",[["からあげ",2980],["パフェ",4980],["箸が浮いてるラーメン",6980]],["surreal"],"食べられないけどお腹がすきます"],["🪆","入れ子人形",[["5個組",1980],["10個組",2980],["20個組",4980]],["surreal"],"最後の1個がすごく小さい"],["📦","りんご箱",[["1個",1980],["3個",2980],["10個 棚にもなる",4980]],["surreal"],"りんごは入っていません"],["🟩","畳",[["半畳 1枚",4980],["1畳 1枚",7980],["4.5畳分",11800]],["surreal"],"フローリングに置くだけで和室です"],["🪀","けん玉",[["競技用",1980],["光る",2980],["巨大 50cm",4980]],["surreal"],"もしかめは何回いけますか"],["🔩","ネジ詰め合わせ",[["1000本",980],["5000本",1480],["10kg 使う予定なし",2480]],["surreal"],"DIYを始める予感だけが届きます"],["🐚","貝殻詰め合わせ",[["300g",980],["1kg",1480],["3kg",2480]],["surreal"],"海に行かなくても海気分"],["🌵","サボテン",[["10cm",1980],["50cm",2980],["1.5m 人より大きい",4980]],["surreal"],"水やりを忘れても大丈夫な同居人"],["🍙","おにぎり型クッション",[["小",2980],["大",4980],["特大 1m",6980]],["surreal"],"具はありません"],["🍤","エビフライ型クッション",[["50cm",2480],["1m",3980],["2m 抱き枕",5980]],["surreal"],"衣のさくさく感はありません"],["🧊","業務用製氷機",[["小型",19800],["かき氷対応",31800],["1日50kg",47800]],["surreal"],"氷に困ることはもうありません"],["⛺","運動会用テント",[["2×2m",9980],["3×3m",15800],["3×6m 町内会用",23800]],["surreal"],"町内会長になる準備は万端です"],["🎼","メトロノーム",[["振り子式",1980],["電子",2980],["3台 同時に鳴らす",4980]],["surreal"],"生活にリズムが生まれます"],["🔭","天体望遠鏡",[["口径50mm",9980],["口径80mm",15800],["口径130mm ベランダから",23800]],["surreal"],"月のクレーターに感動します"],["🧍","等身大パネル用スタンド",[["1個",1980],["3個",2980],["パネルなし 本体のみ",4980]],["surreal"],"パネルは別売りです"],["🎐","風鈴",[["ガラス 1個",1480],["南部鉄器",2480],["10個 連なり",3480]],["surreal"],"冬でも鳴らしていいんです"],["🧹","竹ぼうき",[["1本",1480],["3本",2480],["魔女サイズ 1.5m",3480]],["surreal"],"乗って飛べるかは未確認です"],["🦖","恐竜フィギュア",[["30cm",4980],["1m",7980],["全長2m",11800]],["surreal"],"部屋が白亜紀になります"],["🏆","トロフィー",[["15cm",2980],["30cm",4980],["1m 優勝カップ 名入れ",6980]],["surreal"],"自分で自分を表彰するためのトロフィーです"],["🥇","金メダル",[["1個",980],["3個",1480],["10個 リボン付き",2480]],["surreal"],"毎日がんばっているあなたに"],["📜","表彰状用紙",[["10枚",1480],["50枚",2480],["額縁付き",3480]],["surreal"],"自分宛てに書くのがおすすめです"],["👑","王冠",[["子ども用",1980],["大人用",2980],["金属製 本格",4980]],["surreal"],"今日からあなたが王様です"],["🎗","たすき「本日の主役」",[["1本",680],["3本",980],["名入れ",1480]],["surreal"],"毎日が主役です"],["🎉","くす玉",[["30cm",3980],["50cm",6480],["垂れ幕 文字入れ可",9480]],["surreal"],"割るタイミングは自分で決めてください"],["🎊","紙吹雪",[["100g",980],["500g",1480],["業務用 1kg",2480]],["surreal"],"片付けのことは考えないでください"],["🚀","ペットボトルロケット キット",[["1台",1980],["3台",2980],["発射台付き",4980]],["surreal"],"大人になってからの方が楽しい"],["🪣","業務用ポリバケツ",[["45L",1980],["90L",2980],["120L",4980]],["surreal"],"入れるものはまだ決まっていません"],["🎅","サンタの衣装",[["大人用",2980],["トナカイ付き 2人分",4980],["着ぐるみ",6980]],["surreal"],"12月以外も着ていいんです"],["🐻","クマの着ぐるみ",[["大人用",5980],["子ども用",9480],["頭だけ",13800]],["surreal"],"中の人のことは聞かないでください"],["🐴","馬のマスク",[["1個",1480],["2個",2480],["ユニコーン",3480]],["surreal"],"使うべき場面は意外と来ません"],["🥸","鼻メガネ",[["1個",480],["10個",780],["50個",980]],["surreal"],"50人で付けると壮観です"],["⛑","工事用ヘルメット",[["白",1980],["黄色",2980],["ライト付き",4980]],["surreal"],"安全第一の心がけに"],["🦺","反射ベスト",[["1枚",980],["3枚",1480],["LED付き",2480]],["surreal"],"夜道でも目立ちます"],["⛳","パター練習マット",[["1m",2980],["3m",4980],["自動返球",6980]],["surreal"],"廊下がグリーンになります"],["🏓","卓球台",[["卓上ミニ",19800],["折りたたみ",31800],["公式サイズ",47800]],["surreal"],"置き場所は届いてから考えます"],["🥊","サンドバッグ",[["吊り下げ",7980],["自立式",12800],["人型",18800]],["surreal"],"月曜の朝に活躍します"],["🎹","足で弾くピアノマット",[["1枚",2480],["2枚",3980],["巨大 2m",5980]],["surreal"],"名曲が弾けるかは足次第"],["🎰","家庭用ガチャガチャマシン",[["1台",9980],["2台",15800],["本物サイズ",23800]],["surreal"],"中身を入れるのも自分です"],["🍬","ガムボールマシン",[["小",2980],["中",4980],["大 ガム1kg付き",6980]],["surreal"],"硬貨を入れる楽しさがあります"],["☎️","黒電話",[["1台",4980],["2台",7980],["ダイヤル式 インテリア",11800]],["surreal"],"ダイヤルを回す感触が懐かしい"],["📻","ラジカセ",[["カセット",4980],["CD付き",7980],["肩に担げる大型",11800]],["surreal"],"カセットテープは別売りです"],["📼","ビデオテープ",[["3本",980],["10本",1480],["30本 未使用",2480]],["surreal"],"再生機器はお持ちですか"],["💾","フロッピーディスク",[["10枚",1480],["30枚",2480],["ドライブ付き",3480]],["surreal"],"1.44MBに何を保存しますか"],["🧮","そろばん",[["23桁",1980],["27桁",2980],["巨大 1m 教室用",4980]],["surreal"],"暗算が速くなる気がします"],["🎯","だるま落とし",[["小",1480],["大",2480],["巨大 50cm",3480]],["surreal"],"最後に落ちるのはだるまか自分か"],["🏯","お城の模型",[["500分の1",4980],["250分の1",7980],["100分の1 巨大",11800]],["surreal"],"城主になれます"],["🚂","鉄道模型 レールセット",[["1周",9980],["2周",15800],["部屋一周",23800]],["surreal"],"部屋が駅になります"],["🛒","ショッピングカート",[["1台",9980],["2台",15800],["業務用 カゴ付き",23800]],["surreal"],"家の中で買い物気分"],["🚲","一輪車",[["16インチ",5980],["20インチ",9480],["24インチ",13800]],["surreal"],"乗れたらかっこいい"],["🦿","竹馬",[["子ども用",2480],["大人用",3980],["高さ1m",5980]],["surreal"],"目線が高くなります"],["🎋","流しそうめん機",[["卓上",2980],["竹 2m",4980],["竹 5m",6980]],["surreal"],"ひとりで流してひとりで食べます"],["🍢","おでん鍋 仕切り付き",[["8マス",3980],["12マス",6480],["業務用",9480]],["surreal"],"開店準備はできています"],["🪣","ペンキ",[["1L",1980],["4L",2980],["16L 何を塗るかは未定",4980]],["surreal"],"塗るものを探す旅が始まります"],["🏳️","白旗",[["小",980],["中",1480],["大 降参用",2480]],["surreal"],"いつでも降参できる安心感"],["💿","ミラーボール",[["20cm",2980],["30cm",4980],["50cm モーター付き",6980]],["surreal"],"部屋がダンスフロアに"],["🐟","金魚すくいセット",[["ポイ 100本",1980],["ポイ 500本",2980],["水槽付き",4980]],["surreal"],"金魚は付いていません"],["👘","はっぴ",[["1着",1980],["5着",2980],["名入れ",4980]],["surreal"],"祭りの予定はありません"],["🗽","自由の女神の置物",[["15cm",2980],["50cm",4980],["1.2m",6980]],["surreal"],"自由を感じたい日に"],["🪐","惑星の模型",[["太陽系セット",2980],["吊り下げ",4980],["光る 1m",6980]],["surreal"],"部屋が宇宙になります"],["🦉","フクロウの置物",[["1羽",1980],["3羽",2980],["等身大",4980]],["surreal"],"ずっと見られている気がします"],["🐸","カエルの置物",[["1匹",1480],["5匹",2480],["特大 50cm",3480]],["surreal"],"無事カエルの願いを込めて"],["🎠","木馬",[["小",9980],["大",15800],["揺れる 大人用",23800]],["surreal"],"揺られながら仕事ができます"],["⚓","いかり 置物",[["30cm",2980],["60cm",4980],["1m 本物風",6980]],["surreal"],"部屋が船になります"],["🧯","消火器",[["1本",4980],["2本",7980],["練習用 水消火器",11800]],["surreal"],"備えあれば憂いなし"],["🥄","大きなしゃもじ",[["50cm",1980],["1m",2980],["2m 必勝祈願",4980]],["surreal"],"何をすくうかはあなた次第"],["🧽","洗車ブラシ",[["1本",1980],["伸縮 2m",2980],["電動",4980]],["surreal"],"車は持っていません"],["🎐","ウインドチャイム",[["小",2480],["中",3980],["大 1m",5980]],["surreal"],"風が吹くたびに心が整います"],["🫖","巨大やかん",[["5L",2980],["10L",4980],["業務用 20L",6980]],["surreal"],"お湯がたくさん沸きます"],["🛁","ビニールプール",[["1人用",1980],["家族用",2980],["大型 3m",4980]],["surreal"],"ベランダがリゾートに"],["🏊","浮き輪",[["大人用",1480],["ドーナツ型",2480],["フラミンゴ型 特大",3480]],["surreal"],"海に行く予定はまだありません"],["🏖","ビーチパラソル",[["180cm",2980],["240cm",4980],["スタンド付き",6980]],["surreal"],"部屋の中で日差しをよけます"],["🎩","シルクハット",[["1個",1980],["2個",2980],["マジック用 鳩なし",4980]],["surreal"],"鳩は出てきません"],["🃏","マジック道具セット",[["入門",2980],["50種",4980],["ステージ用",6980]],["surreal"],"忘年会で一発逆転"],["🗝","宝箱",[["小",2980],["中",4980],["大 鍵付き",6980]],["surreal"],"中身は自分で用意します"],["⚔️","勇者の剣 風 傘",[["1本",2980],["2本",4980],["光る",6980]],["surreal"],"雨の日がちょっと楽しみになります"],["🦕","首長竜の 浮き輪",[["1個",2480],["2個",3980],["全長2m",5980]],["surreal"],"プールの主役になれます"],["🧤","軍手",[["12双",980],["60双",1480],["業務用 240双",2480]],["surreal"],"240双あれば一生安心"],["🧺","竹かご 背負うタイプ",[["小",3980],["中",6480],["大",9480]],["surreal"],"山菜採りの予定はありません"],["📦","段ボールハウス",[["1人用",2980],["2人用",4980],["秘密基地 窓付き",6980]],["surreal"],"大人の秘密基地です"],["🏕","室内用テント 子ども向け",[["1人用",2980],["2人用",4980],["トンネル付き",6980]],["surreal"],"大人も入れます"],["🚪","のれん「準備中」",[["1枚",1480],["2枚",2480],["「営業中」セット",3480]],["surreal"],"部屋の前に掛けると家族が察します"],["🔔","ハンドベル",[["8音",3980],["13音",6480],["25音",9480]],["surreal"],"ひとりで演奏するには手が足りません"],["🎻","ウクレレ",[["ソプラノ",4980],["コンサート",7980],["入門セット",11800]],["surreal"],"南国気分は今日から"],["🪘","カホン",[["入門",5980],["本格",9480],["収納付き",13800]],["surreal"],"座れる楽器です"],["🎶","オルゴール",[["1曲",1980],["3曲",2980],["手回し 自作キット",4980]],["surreal"],"心が穏やかになります"],["🛖","巨大クッション 家型",[["1人用",9980],["2人用",15800],["ドア付き",23800]],["surreal"],"家の中に家があります"],["🥤","朝食用 スムージーミキサー",[["ボトル型 1台",2980],["替えボトル 2本付き",4980],["コードレス 3台",6980]],["asa","kenkou"],""],["🍚","冷凍おにぎり 朝ごはん用",[["鮭 10個",1980],["3種 20個",2980],["業務用 40個",4980]],["asa","jisui"],""],["🩳","着たまま寝られる 部屋着",[["M",2980],["L",4980],["上下 2セット",6980]],["asa","sleep","remote"],""],["🧦","5本指ソックス",[["3足",1480],["5足",2480],["10足",3480]],["asa","karada"],""],["🚿","シャワーヘッド",[["節水",3980],["マイクロバブル",6480],["ミスト切替 3段階",9480]],["asa","gohoubi"],""],["👚","しわになりにくい ブラウス",[["M",3980],["L",6480],["3枚セット",9480]],["asa","shachiku"],""],["🎒","玄関に掛ける 持ち物チェックボード",[["マグネット式",1980],["ホワイトボード",2980],["鍵フック付き",4980]],["asa","kaji"],""],["🌞","日光を浴びる用 ライト",[["卓上",4980],["大型パネル",7980],["タイマー付き",11800]],["asa","sleep","kenkou"],""],["🥯","ベーグル",[["6個",1980],["12個",2980],["冷凍 24個",4980]],["asa","amai"],""],["🍙","朝ごはん用 ふりかけ",[["6種",980],["12種",1480],["業務用 1kg",2480]],["asa","kinketsu"],""],["📒","方眼ノート",[["A5 5冊",980],["B5 10冊",1480],["A4 20冊",2480]],["benkyo","sousaku"],""],["🎧","リスニング用 イヤホン",[["有線",2980],["ワイヤレス",4980],["骨伝導",6980]],["benkyo","kenkou"],""],["🪑","勉強用 クッション",[["低反発",1980],["ゲル",2980],["2個 家と図書館用",4980]],["benkyo","karada"],""],["📚","過去問 10年分",[["赤本風 1冊",3980],["解説編 2冊",6480],["上下巻 3冊",9480]],["benkyo"],""],["🧮","関数電卓",[["基本",1980],["グラフ機能付き",2980],["試験対応 2台",4980]],["benkyo"],""],["🖋","消せるボールペン",[["黒 10本",980],["3色 20本",1480],["替え芯 50本",2480]],["benkyo","shachiku"],""],["🗂","勉強用 ブックバンド",[["1本",680],["3本",980],["伸縮 5本",1480]],["benkyo"],""],["🕰","1日の勉強時間 記録ボード",[["マグネット式",1980],["卓上",2980],["365日分",4980]],["benkyo"],""],["🫖","集中用 ブレンドティー",[["30包",1480],["60包",2480],["ペパーミント 100包",3480]],["benkyo","cafe"],""],["🎓","合格 お守り風 キーホルダー",[["1個",680],["3個",980],["桜モチーフ 5個",1480]],["benkyo"],""],["🧴","ボディソープ 大容量",[["1L",1480],["詰め替え 2L",2480],["業務用 4L",3480]],["sauna","kaji"],""],["💇","サウナ用 くし",[["1本",680],["3本",980],["木製 5本",1480]],["sauna"],""],["🧖","サウナ用 ガウン",[["M",3980],["L",6480],["フード付き",9480]],["sauna","gohoubi"],""],["🏞","外気浴用 リクライニングチェア",[["1脚",5980],["2脚",9480],["インフィニティチェア",13800]],["sauna","outdoor"],""],["🥤","サウナ後の フルーツ牛乳",[["200ml×24本",2480],["500ml×12本",3980],["粉末 30杯",5980]],["sauna","amai"],""],["🛁","檜の 入浴剤",[["10個",1480],["30個",2480],["ヒノキ玉 1kg",3480]],["sauna","gohoubi"],""],["🌬","ととのい用 扇子",[["1本",1480],["2本",2480],["大判 檜",3480]],["sauna"],""],["🎒","サウナ用 リュック",[["15L",3980],["25L",6480],["防水 30L",9480]],["sauna"],""],["🧢","サウナハット 予備",[["1個",1480],["2個",2480],["タオル地 5個",3480]],["sauna"],""],["☕","カフェオレボウル",[["1個",1480],["2個",2480],["大 600ml",3480]],["cafe","asa"],""],["🍰","カフェ風 ケーキスタンド",[["2段",2480],["3段",3980],["アクリル 4段",5980]],["cafe","amai","interior"],""],["🥛","オーツミルク",[["1L×6本",2980],["1L×12本",4980],["バリスタ用 1L×12本",6980]],["cafe","kenkou"],""],["🧊","コーヒー用 氷トレー",[["丸氷 2個",980],["角氷 4個",1480],["シリコン 大 6個",2480]],["cafe"],""],["🍂","ほうじ茶",[["100g",980],["300g",1480],["ティーバッグ 100個",2480]],["cafe","sleep"],""],["🌰","生豆 自家焙煎用",[["500g",1980],["1kg",2980],["焙煎器付き",4980]],["cafe"],""],["☕","エスプレッソ用 カップ",[["2客",1980],["4客",2980],["ガラス 6客",4980]],["cafe"],""],["🍮","カフェプリン",[["4個",1980],["8個",2980],["特大 1kg",4980]],["cafe","amai"],""],["🥐","クロワッサン 冷凍生地",[["10個",1980],["20個",2980],["業務用 50個",4980]],["cafe","asa","amai"],""],["🫖","ミルクティー用 茶葉",[["100g",1480],["アッサム 300g",2480],["ティーバッグ 100個",3480]],["cafe","amai"],""],["👟","ダイエット用 ウォーキングシューズ",[["M",4980],["L",7980],["厚底",11800]],["diet","kenkou"],""],["🍜","春雨スープ",[["10食",1980],["30食",2980],["アソート 60食",4980]],["diet","shachiku"],""],["🍲","具だくさんスープ 冷凍",[["5食",2480],["10食",3980],["20食",5980]],["diet","kenkou"],""],["🍚","もち麦",[["800g",980],["1.5kg",1480],["業務用 3kg",2480]],["diet","kenkou"],""],["🥩","鶏ささみ",[["1kg",1480],["2kg",2480],["業務用 5kg",3480]],["diet","kintore"],""],["⏲","ファスティング 用 タイマー",[["卓上",1480],["腕時計型",2480],["16時間 カウント",3480]],["diet"],""],["🛁","発汗入浴剤",[["5回分",1480],["10回分",2480],["30回分",3480]],["diet","sauna"],""],["🏺","オートミール用 タッパー",[["3個",1280],["6個",1980],["大 1.5L",2980]],["diet"],""],["🍫","プロテインチョコ",[["10個",1980],["30個",2980],["業務用 60個",4980]],["diet","amai","kintore"],""],["🍌","バナナ",[["1房",380],["3房",580],["箱 13kg",880]],["kintore","asa"],""],["🦵","足首ウェイト",[["0.5kg×2",1480],["1kg×2",2480],["2kg×2",3480]],["kintore","diet"],""],["🥛","プロテイン 大袋",[["5kg",9800],["10kg",15800],["業務用 20kg",23800]],["kintore"],""],["🛁","筋肉痛用 入浴剤",[["10錠",1280],["30錠",1980],["大容量 2kg",2980]],["kintore","karada"],""],["🪑","ディップススタンド",[["1台",3980],["2台",6480],["折りたたみ",9480]],["kintore"],""],["🩱","コンプレッションウェア",[["M",2980],["L",4980],["上下セット",6980]],["kintore","kenkou"],""],["🧂","プロテイン用 フレーバー",[["3種",1480],["6種",2480],["業務用 1kg",3480]],["kintore"],""],["🏋️","バーベル セット",[["20kg",9800],["40kg",15800],["80kg ラック付き",49800]],["kintore"],""],["🪟","窓に貼る 目隠しシート",[["90×90cm",1480],["90×180cm",2480],["3枚",3480]],["remote","interior"],""],["🖥","PCメガネ用 拭きシート",[["50枚",680],["100枚",980],["300枚",1480]],["remote","gamer"],""],["🧺","おもちゃ箱 型 収納",[["小",1980],["中",2980],["大",4980]],["otakuroom","interior"],""],["🗃","カード用 ローダー",[["10枚",1480],["50枚",2480],["マグネット式 25個",3480]],["oshi","gamer"],""],["🎤","歌ってみた用 吸音ボックス",[["卓上",3980],["大型",6480],["折りたたみ",9480]],["haishin","sousaku"],""],["🎶","音楽制作用 MIDIキーボード",[["25鍵",8980],["49鍵",13800],["61鍵",21800]],["haishin","sousaku"],""],["🎧","イヤーパッド 交換用",[["1組",1480],["2組",2480],["冷感 3組",3480]],["haishin","gamer"],""],["🖥","配信用 縦型モニター",[["21.5インチ",14800],["24インチ",23800],["27インチ",35800]],["haishin"],""],["🧾","推しの出演情報 スクラップブック",[["A4",1480],["B4",2480],["3冊",3480]],["oshi","sousaku"],""],["🧸","ぬいぐるみ用 洗濯ネット",[["1枚",680],["3枚",980],["大 5枚",1480]],["oshi","kaji"],""],["🍰","推しの誕生日ケーキ用 型",[["ハート 15cm",1480],["丸 18cm",2480],["数字型 2個",3480]],["oshi","amai"],""],["📸","ぬい撮り用 リングライト",[["ミニ",1480],["卓上",2480],["スマホクリップ 2個",3480]],["oshi","haishin"],""],["🛏","深夜作業用 クッション 腰当て",[["1個",1980],["2個",2980],["メッシュ",4980]],["yofukashi","karada"],""],["🍜","夜食用 どんぶり 電子レンジ対応",[["1個",1480],["2個",2480],["フタ付き 3個",3480]],["yofukashi","jisui"],""],["🧃","エナドリ風 炭酸飲料",[["500ml×24本",2980],["350ml×48本",4980],["ゼロ 500ml×24本",6980]],["yofukashi","gamer"],""],["🧹","コロコロの替え",[["10本",1480],["30本",2480],["業務用 90本",3480]],["kaji"],""],["🧴","ハンドソープ 詰め替え",[["1L",980],["2L",1480],["業務用 4L",2480]],["kaji","kinketsu"],""],["🛁","風呂のふた",[["L-12",2980],["L-14",4980],["L-16",6980]],["kaji"],""],["🍳","オーブンレンジ",[["18L",19800],["26L",31800],["30L スチーム付き",47800]],["jisui"],""],["🍙","ラップ",[["22cm×50m",780],["30cm×100m",980],["業務用 3本",1980]],["jisui","kaji"],""],["🥗","サラダ用 ボウル",[["1個",1480],["3個",2480],["特大 30cm",3480]],["jisui","kenkou"],""],["🥒","浅漬けの素",[["500ml",480],["1L",780],["業務用 2L",980]],["jisui","kenkou"],""],["🌶","激辛ソース",[["1本",1480],["3本",2480],["世界の激辛 10本",3480]],["jisui","yofukashi"],""]],"comments":{"theme":{"shachiku":["月曜の朝に届くよう設定されています","レビュー：これがないと出社できない体になりました","定時で帰れる日を夢見て買う人が多い商品です","経費で落ちるかは要相談","会社の引き出しに常備している人が多数","残業中にカートに入れる人が急増中","「明日から本気出す」の前日によく売れます","レビュー：同僚にも布教しました"],"remote":["カメラに映らない部分にこそお金をかけたい","レビュー：家から出なくなりました","通勤時間ゼロで浮いた時間に届きます","家が職場になった人の必需品","オンライン会議の背景にさりげなく映り込ませたい","在宅勤務3日目くらいで欲しくなります","レビュー：仕事の効率が上がった気がします"],"asa":["レビュー：これでも起きられませんでした","朝の5分を買うという考え方","二度寝のプロにおすすめ","朝の自分に任せず、夜の自分が買っておく商品です","遅刻の言い訳が1つ減ります","「あと5分」が口癖の人へ"],"gohoubi":["頑張った自分に買ってあげてください","給料日当日によく売れています","レビュー：自分を甘やかすのも仕事です","「今月がんばったから」の言い訳にぴったり","ご褒美は週に何回あってもいい","ラッピング：自分宛て","誰にも見せずにひとりで楽しむ用です"],"kinketsu":["給料日の3日前に一番売れる商品です","レビュー：これで月末を乗り切りました","節約のためにお金を使うという矛盾","推しにお金を使った後の生活を支えます","財布の中身と相談してカートに入れてください","安さは正義"],"benkyo":["買った時点で合格した気分になれます","レビュー：まだ開けていません","試験3週間前に慌てて買う人が多い","「今年こそ」の気持ちと一緒にどうぞ","やる気は別売りです","机に置くだけで勉強した気分になれます"],"karada":["もう若くないと気づいた人から買っていきます","レビュー：体がバキバキだったのが嘘のよう","整体に行く時間がない人へ","立ち上がるとき「よいしょ」と言う人におすすめ","肩こりレベル：上級者向け","レビュー：もっと早く買えばよかった"],"sleep":["レビュー：使う前に寝落ちしました","睡眠は最高の自己投資","夜ふかしした翌日に買いがち","布団から出たくない人の味方","睡眠時間は増えませんが、質は上がるかもしれません","「今日こそ早く寝よう」と思った夜にカートに入る商品"],"kenkou":["健康診断の結果を見た翌日によく売れます","レビュー：3日続きました","体にいいことをしている気分代も込みです","意識の高さが届きます","「今日から生活を変える」と決めた人の味方","レビュー：家族に「どうしたの？」と聞かれました"],"diet":["明日から本気出す人のための商品","レビュー：買っただけで痩せた気がします","ダイエットは明日から","体重計に乗る勇気とセットでどうぞ","夏までに間に合うかは本人次第","カロリーは気にしたら負け"],"kintore":["筋肉は裏切らない","レビュー：届いて3日で筋肉痛","鏡の前でポーズをとる時間が増えます","ジムに行かなくてもジムにいる気分","腕まくりしたくなる商品","プロテインを飲む言い訳になります"],"jisui":["自炊を始めた人が最初に買うやつ","レビュー：作るより洗い物がつらい","料理ができる人っぽく見えます","ひとり暮らし1年目の味方","作りすぎて3日同じものを食べがち","外食よりお得…なはず"],"kaji":["家事は機械に任せる時代","レビュー：もっと早く買えばよかった","ズボラさんの救世主","家事の時間を推し活の時間に","洗濯物をたたむ日はこない","できるだけ何もしたくない人へ"],"sauna":["サウナ→水風呂→外気浴→カートに入れる","レビュー：ととのいました","サウナ好きなら持っていて当然と言われる商品","週末のサウナが待ちきれない人へ","サ活が捗ります","レビュー：毎日ととのっています"],"cafe":["家がカフェになります（雰囲気だけ）","レビュー：コーヒー代が浮くどころか増えました","豆にこだわり始めたら戻れません","朝の1杯のために生きている人へ","カフェ店員の気分が味わえます","1杯ごとの満足度が違います"],"amai":["甘いものは別腹です","レビュー：一瞬でなくなりました","疲れた脳には糖分","冷蔵庫に入れておくと幸せになれる","誰にもあげずにひとりで食べる用","カロリーは見なかったことにします"],"interior":["部屋が片付いているように見えます","レビュー：模様替えが止まりません","置くだけでおしゃれな人っぽくなる","インテリア雑誌を読んだ直後に欲しくなります","部屋の写真を撮りたくなる","理想の部屋への第一歩"],"outdoor":["ベランダで使う予定です","レビュー：まだ一度も外で使っていません","キャンプ動画を見た夜によく売れます","道具をそろえる段階が一番楽しい","いつか行くキャンプのために","自然に囲まれたい気持ちだけは本物"],"oshi":["推しは推せるときに推せ","レビュー：推しが今日も尊いです","推し色をお選びいただけます","推しの誕生日が近い人によく売れています","生活費とは別腹です","全通する人の必需品","推しに見せても恥ずかしくない一品"],"ensei":["遠征の荷物が1つ増えます","レビュー：現場で大活躍しました","遠征費は未来の自分が払います","会場までの長い道のりの相棒","当選メールを見た瞬間にカートへ","ホテルで開けるのが楽しみ"],"haishin":["配信の質が上がる（かもしれない）","レビュー：同接が増えた気がします","リスナーに「音良くなった？」と言われたい人へ","機材沼の入り口です","配信のサムネに映り込ませたい","レビュー：配信前の準備がはかどります"],"gamer":["あと1戦だけ…が止まらなくなります","レビュー：勝率が上がった気がします","負けたのを機材のせいにできなくなります","徹夜でゲームする人の相棒","ランクを上げたい人へ","「これで勝てる」と信じて買う商品"],"sousaku":["締切前によく売れています","レビュー：絵が上手くなった気がします","道具をそろえると描ける気がする現象","原稿が進まない夜にカートに入れがち","創作意欲が高まる（気がする）","神絵師への第一歩"],"otakuroom":["コレクションが映えます","レビュー：部屋が美術館になりました","飾る場所が足りなくなったら","見せる収納の極み","推しを最高の環境でお迎えするために","部屋の床が見えるようになります"],"yofukashi":["深夜テンションでカートに入れがちな商品","レビュー：気づいたら朝でした","夜中の2時に急に欲しくなります","明日の自分がなんとかしてくれる","夜ふかしのお供に","寝る前に見てはいけない商品"]},"cross":["この商品を買った人は「{o}」も一緒に買っています","「{o}」とセットで買うと満足度が2倍（当社調べ）","よく一緒に購入されている商品：{o}","「{o}」を買った人の9割がカートに入れています","「{o}」との相性は抜群です"],"named":["{n}が深夜2時にカートに入れた形跡があります","{n}が3回カートに入れて3回戻した商品です","{n}、これ前も見てましたよね？","{n}の誕生日に誰かが買ってくれるのを待っています","{n}に似合うと店員さんが言っていました","{n}のためにおすすめ順で一番上に表示されました","{n}がこっそりお気に入り登録していました"],"generic":["レビュー：もっと早く買えばよかった","レビュー：思ってたより大きかったです","レビュー：2個目を買いました","レビュー：家族に「何これ」と言われました","見た瞬間「わかる」と言った人が続出","なぜか定期的に買い足してしまう","買う理由は後から考えればいいんです","カートに入れるまでが一番楽しい","届いた日がちょっとした記念日になります","人生が少しだけ便利になります"],"delivery_jokes":["お届け日：あなたが本気を出したとき","お届け日：給料日の翌日","お届け日：思い出したころ","お届け日：次の三連休の初日"]}};
+(() => {
+"use strict";
+const SALT = "hoshiimo-v1";
+const HASHTAG = "#ほしいもメーカー";
+const X_LIMIT = 280;
+const $ = s => document.querySelector(s);
+const $$ = s => document.querySelectorAll(s);
+
+/* ---------- データの下準備 ---------- */
+const ITEMS = DATA.items.map(([e, n, v, t, c], i) => ({ i, e, n, v, t, c }));
+const THEMES = DATA.themes;
+const THEME_KEYS = Object.keys(THEMES);
+const byTheme = {};
+THEME_KEYS.forEach(k => byTheme[k] = []);
+const surreal = [];
+ITEMS.forEach(it => {
+  if (it.t.includes("surreal")) { surreal.push(it.i); return; }
+  it.t.forEach(k => byTheme[k] && byTheme[k].push(it.i));
+});
+const TOTAL = ITEMS.reduce((s, it) => s + it.v.length, 0);
+$("#totalCount").textContent = TOTAL.toLocaleString("ja-JP");
+
+/* ---------- 乱数（名前から毎回同じ結果） ---------- */
+function hash(str) {
+  let h1 = 0xdeadbeef, h2 = 0x41c6ce57;
+  for (let i = 0; i < str.length; i++) {
+    const ch = str.charCodeAt(i);
+    h1 = Math.imul(h1 ^ ch, 2654435761);
+    h2 = Math.imul(h2 ^ ch, 1597334677);
+  }
+  h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+  h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+  return (h2 >>> 0) ^ (h1 >>> 0);
+}
+function rng(seed) {
+  let a = seed >>> 0;
+  return () => {
+    a = (a + 0x6D2B79F5) | 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+const normalize = s => (s || "").normalize("NFKC").replace(/\s+/g, " ").trim();
+const honorific = n => /(さん|様|さま|ちゃん|くん|君|氏|殿|たん|先生|せんせい)$/.test(n) ? n : n + "さん";
+const yen = n => "￥" + n.toLocaleString("ja-JP");
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+function nicePrice(v) {
+  if (v < 1000) return Math.max(180, Math.round(v / 100) * 100 - 20);
+  if (v < 10000) return Math.round(v / 500) * 500 - 20;
+  if (v < 100000) return Math.round(v / 1000) * 1000 - 200;
+  return Math.round(v / 10000) * 10000 - 2000;
+}
+
+/* ---------- リストを作る ---------- */
+function makeList(rawName) {
+  const name = normalize(rawName);
+  const r = rng(hash(SALT + "|" + name));
+  const pick = arr => arr[Math.floor(r() * arr.length)];
+  const used = new Set();
+  const take = pool => {
+    for (let k = 0; k < 80; k++) {
+      const idx = pick(pool);
+      if (!used.has(idx)) { used.add(idx); return idx; }
+    }
+    const rest = ITEMS.filter(it => !used.has(it.i) && !it.t.includes("surreal"));
+    const idx = pick(rest).i; used.add(idx); return idx;
+  };
+  const T = pick(THEME_KEYS);
+  const U = pick(THEMES[T].nb);
+  const first = [take(byTheme[T]), take(byTheme[T]), take(byTheme[U])];
+  for (let i = first.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [first[i], first[j]] = [first[j], first[i]]; }
+  const extra = take(r() < 0.5 ? byTheme[T] : byTheme[U]);
+  const odd = take(surreal);
+  const order = r() < 0.5 ? [...first, odd, extra] : [...first, extra, odd];
+
+  const display = honorific(name);
+  const products = order.map(idx => buildProduct(ITEMS[idx], r, [T, U]));
+  const cnt = { cross: 0, named: 0, seen: new Set() };
+  products.forEach((p, k) => {
+    let c = "";
+    for (let tries = 0; tries < 6; tries++) { c = makeComment(p, products, k, display, r, cnt); if (!cnt.seen.has(c)) break; }
+    cnt.seen.add(c); p.comment = c;
+  });
+  return { name, display, theme: T, sub: U, products, total: products.reduce((s, p) => s + p.price, 0) };
+}
+
+function buildProduct(it, r, themes) {
+  // 後ろの仕様ほど「業務用」「1年分」など振り切った内容なので、少し出やすくする
+  const w = [1, 1.4, 2.4, 2.4].slice(0, it.v.length);
+  let x = r() * w.reduce((a, b) => a + b, 0), vi = 0;
+  while (x > w[vi] && vi < w.length - 1) { x -= w[vi]; vi++; }
+  const [spec, price] = it.v[vi];
+  const isOdd = it.t.includes("surreal");
+  const rating = Math.round((3.4 + r() * 1.55) * 10) / 10;
+  const reviews = Math.floor(Math.exp(r() * Math.log(48000))) + 2;
+  const home = themes.find(k => it.t.includes(k)) || it.t.find(k => THEMES[k]) || themes[0];
+  let badge = null;
+  const b = r();
+  if (b < 0.14) badge = { type: "best", cat: isOdd ? "なぜか売れている商品" : THEMES[home].label };
+  else if (b < 0.26) badge = { type: "choice" };
+  else if (b < 0.40) badge = { type: "bought", n: [50, 100, 200, 300, 500, 1000, 2000, 5000][Math.floor(r() * 8)] };
+  const sale = r() < 0.3 ? Math.floor(5 + r() * 36) : 0;
+  const ref = sale ? nicePrice(price / (1 - sale / 100)) : 0;
+  const days = 1 + Math.floor(r() * 4);
+  const joke = r() < 0.12 ? DATA.comments.delivery_jokes[Math.floor(r() * DATA.comments.delivery_jokes.length)] : null;
+  const stock = r() < 0.22 ? 1 + Math.floor(r() * 4) : 0;
+  const pre = r() < 0.18 ? ["【まとめ買い】", "【ほしいも限定】", "【在庫限り】", "【大人気】", "【訳あり】"][Math.floor(r() * 5)] : "";
+  const ptRate = [1, 1, 2, 3, 5, 10][Math.floor(r() * 6)];
+  return {
+    e: it.e, noun: it.n, spec, title: `${it.n} ${spec}`, pre, price, rating, reviews, badge, sale, ref,
+    days, joke, stock, isOdd, own: it.c, home, pts: Math.floor(price * ptRate / 100), ptRate,
+  };
+}
+
+function makeComment(p, list, k, display, r, cnt) {
+  const C = DATA.comments;
+  const pk = arr => arr[Math.floor(r() * arr.length)];
+  if (p.own && (p.isOdd || r() < 0.6)) return p.own;
+  const x = r();
+  if (x < 0.25 && cnt.cross < 1) {
+    const others = list.filter((_, j) => j !== k && !list[j].isOdd);
+    if (others.length) { cnt.cross++; return pk(C.cross).replace("{o}", pk(others).noun); }
+  }
+  if (x >= 0.25 && x < 0.42 && cnt.named < 1) { cnt.named++; return pk(C.named).replace("{n}", display); }
+  if (x < 0.88 && C.theme[p.home]) return pk(C.theme[p.home]);
+  return pk(C.generic);
+}
+
+/* ---------- 表示 ---------- */
+const WEEK = "日月火水木金土";
+function delivery(days) {
+  const d = new Date(); d.setDate(d.getDate() + days);
+  const label = days === 1 ? "明日 " : "";
+  return `${label}${d.getMonth() + 1}月${d.getDate()}日(${WEEK[d.getDay()]})`;
+}
+function starText(v) {
+  const full = Math.floor(v), half = v - full >= 0.5 ? 1 : 0;
+  return "★".repeat(full) + (half ? "★" : "") + "☆".repeat(5 - full - half);
+}
+function starHTML(v) {
+  const pct = v / 5 * 100;
+  return `<span class="s" style="background:linear-gradient(90deg,var(--star) ${pct}%,#d5d9d9 ${pct}%);-webkit-background-clip:text;background-clip:text;color:transparent">★★★★★</span>`;
+}
+function badgeHTML(p) {
+  const out = [];
+  if (p.badge?.type === "best") out.push(`<span class="b-best">ベストセラー1位</span><span class="b-cat">カテゴリ：${esc(p.badge.cat)}</span>`);
+  if (p.badge?.type === "choice") out.push(`<span class="b-choice">ほしいも<em>チョイス</em></span>`);
+  if (p.sale >= 20) out.push(`<span class="b-deal">タイムセール</span>`);
+  return out.length ? `<div class="badges">${out.join("")}</div>` : "";
+}
+function commentHTML(c) {
+  if (c.startsWith("レビュー：")) {
+    return `<div class="comment"><div class="who"><span class="avatar emj">👤</span>購入者<span class="s">★★★★★</span>ほしいもで購入</div>「${esc(c.slice(5))}」</div>`;
+  }
+  return `<div class="comment tip"><div class="who"><span class="emj">💬</span>ひとこと</div>${esc(c)}</div>`;
+}
+const todayStr = (() => { const d = new Date(); return `${d.getFullYear()}年${d.getMonth() + 1}月${d.getDate()}日`; })();
+
+function render(list) {
+  $("#listTitle").textContent = `${list.display}のほしい物リスト`;
+  $("#crumbName").textContent = `${list.display}のほしい物リスト`;
+  $("#deliverName").textContent = list.display;
+  $("#subtotal").textContent = yen(list.total);
+  $("#items").innerHTML = list.products.map((p, k) => `
+    <li class="item" style="animation-delay:${k * 90}ms">
+      <div class="thumb"><span class="rank">${k + 1}</span><span class="emj" aria-hidden="true">${p.e}</span></div>
+      <div>
+        ${badgeHTML(p)}
+        <h2 class="title"><a href="#" data-act="cart">${p.pre ? `<span class="pre">${esc(p.pre)}</span>` : ""}${esc(p.title)}</a></h2>
+        <div class="stars">${starHTML(p.rating)}<span>${p.rating.toFixed(1)}</span><a href="#" data-act="cart">${p.reviews.toLocaleString("ja-JP")}</a></div>
+        ${p.badge?.type === "bought" ? `<div class="bought">過去1か月で<b>${p.badge.n.toLocaleString("ja-JP")}点以上</b>購入されました</div>` : ""}
+        <div class="ship">${p.joke ? esc(p.joke) : `<b>${delivery(p.days)}</b> にお届け`}</div>
+        ${p.stock ? `<div class="stock low">残り${p.stock}点 ご注文はお早めに</div>` : `<div class="stock">在庫あり</div>`}
+        ${commentHTML(p.comment)}
+      </div>
+      <div class="buy">
+        <div class="price">${p.sale ? `<span class="off">-${p.sale}%</span>` : ""}<span class="yen"><small>￥</small>${p.price.toLocaleString("ja-JP")}</span></div>
+        ${p.sale ? `<div class="ref">参考価格：<s>${yen(p.ref)}</s></div>` : ""}
+        <div class="pt">${p.pts.toLocaleString("ja-JP")}pt (${p.ptRate}%)</div>
+        <div class="added">リストに追加日：${todayStr}</div>
+        <button class="btn btn-y" data-act="cart">カートに入れる</button>
+        <button class="btn btn-w" data-act="remove">削除</button>
+      </div>
+    </li>`).join("");
+}
+
+/* ---------- 画像を作る ---------- */
+const FONT = getComputedStyle(document.documentElement).getPropertyValue("--font");
+const EMOJI = getComputedStyle(document.documentElement).getPropertyValue("--emoji");
+function rr(ctx, x, y, w, h, r) {
+  ctx.beginPath();
+  if (ctx.roundRect) ctx.roundRect(x, y, w, h, r);
+  else { ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); }
+}
+function wrap(ctx, text, maxW, maxLines) {
+  const lines = []; let cur = "";
+  const noStart = "ーァィゥェォッャュョヮぁぃぅぇぉっゃゅょ、。，．・：）」』】〕！？)]!?%"; 
+  for (const ch of Array.from(text)) {
+    if (ctx.measureText(cur + ch).width > maxW && cur) {
+      let carry = "";
+      if (noStart.includes(ch) && cur.length > 1) { carry = cur.slice(-1); cur = cur.slice(0, -1); }
+      lines.push(cur); cur = carry + ch;
+      if (lines.length === maxLines) break;
+    } else cur += ch;
+  }
+  if (lines.length < maxLines) lines.push(cur);
+  else if (cur) { let last = lines[maxLines - 1]; while (ctx.measureText(last + "…").width > maxW) last = last.slice(0, -1); lines[maxLines - 1] = last + "…"; }
+  return lines;
+}
+function fitFont(ctx, text, weight, size, maxW, min) {
+  let s = size;
+  do { ctx.font = `${weight} ${s}px ${FONT}`; s -= 2; } while (ctx.measureText(text).width > maxW && s > min);
+}
+function drawImage(list) {
+  const cv = $("#cv"), ctx = cv.getContext("2d");
+  const W = 1200, H = 1200;
+  ctx.textBaseline = "alphabetic";
+  ctx.fillStyle = "#eaeded"; ctx.fillRect(0, 0, W, H);
+  // ヘッダー
+  ctx.fillStyle = "#131921"; ctx.fillRect(0, 0, W, 100);
+  ctx.fillStyle = "#ff9900"; rr(ctx, 40, 24, 52, 52, 12); ctx.fill();
+  ctx.font = `30px ${EMOJI}`; ctx.textAlign = "center"; ctx.fillText("🛒", 66, 62);
+  ctx.textAlign = "left"; ctx.font = `800 38px ${FONT}`; ctx.fillStyle = "#fff"; ctx.fillText("ほしいも", 108, 64);
+  const w1 = ctx.measureText("ほしいも").width; ctx.fillStyle = "#ff9900"; ctx.fillText("メーカー", 108 + w1, 64);
+  ctx.textAlign = "right"; ctx.font = `700 30px ${FONT}`; ctx.fillStyle = "#febd69"; ctx.fillText(HASHTAG, W - 40, 62);
+  ctx.fillStyle = "#232f3e"; ctx.fillRect(0, 100, W, 44);
+  ctx.textAlign = "left"; ctx.font = `22px ${FONT}`; ctx.fillStyle = "#fff";
+  ctx.fillText(`📍 お届け先：${list.display}`, 40, 130);
+  // カード
+  ctx.fillStyle = "#fff"; ctx.fillRect(30, 164, W - 60, 990);
+  ctx.fillStyle = "#0f1111"; ctx.textAlign = "left";
+  fitFont(ctx, `${list.display}のほしい物リスト`, 800, 46, W - 140, 26);
+  ctx.fillText(`${list.display}のほしい物リスト`, 64, 226);
+  ctx.font = `22px ${FONT}`; ctx.fillStyle = "#565959";
+  ctx.fillText("🌐 公開リスト ・ 5個の商品 ・ おすすめ順", 64, 264);
+  ctx.fillStyle = "#e7e7e7"; ctx.fillRect(64, 288, W - 128, 2);
+  const top = 302, rowH = 150;
+  list.products.forEach((p, k) => {
+    const y = top + k * rowH;
+    ctx.fillStyle = "#f7f8f8"; rr(ctx, 64, y + 10, 130, 130, 10); ctx.fill();
+    ctx.fillStyle = "#232f3e"; rr(ctx, 70, y + 16, 30, 26, 5); ctx.fill();
+    ctx.fillStyle = "#fff"; ctx.font = `700 18px ${FONT}`; ctx.textAlign = "center"; ctx.fillText(String(k + 1), 85, y + 36);
+    ctx.font = `76px ${EMOJI}`; ctx.fillText(p.e, 129, y + 103);
+    ctx.textAlign = "left"; ctx.font = `30px ${FONT}`; ctx.fillStyle = "#007185";
+    const lines = wrap(ctx, p.title, 640, 2);
+    lines.forEach((ln, j) => ctx.fillText(ln, 220, y + 52 + j * 38));
+    const sy = y + 52 + lines.length * 38 + 4;
+    ctx.font = `26px ${FONT}`; ctx.fillStyle = "#ffa41c"; ctx.fillText(starText(p.rating), 220, sy);
+    const sw = ctx.measureText(starText(p.rating)).width;
+    ctx.fillStyle = "#007185"; ctx.font = `22px ${FONT}`; ctx.fillText(p.reviews.toLocaleString("ja-JP"), 230 + sw, sy - 2);
+    ctx.textAlign = "right"; ctx.fillStyle = "#0f1111"; ctx.font = `600 40px ${FONT}`;
+    ctx.fillText(yen(p.price), W - 64, y + 70);
+    if (p.sale) { ctx.font = `700 22px ${FONT}`; ctx.fillStyle = "#cc0c39"; ctx.fillText(`-${p.sale}% タイムセール`, W - 64, y + 104); }
+    else if (p.badge?.type === "best") { ctx.font = `700 22px ${FONT}`; ctx.fillStyle = "#e47911"; ctx.fillText("ベストセラー1位", W - 64, y + 104); }
+    ctx.textAlign = "left";
+    if (k < 4) { ctx.fillStyle = "#eeeeee"; ctx.fillRect(220, y + rowH - 1, W - 284, 1); }
+  });
+  // 合計
+  const ty = top + 5 * rowH + 10;
+  ctx.fillStyle = "#f0f2f2"; rr(ctx, 64, ty, W - 128, 72, 10); ctx.fill();
+  ctx.fillStyle = "#0f1111"; ctx.font = `24px ${FONT}`; ctx.fillText("小計（5個の商品）", 90, ty + 46);
+  ctx.textAlign = "right"; ctx.font = `800 40px ${FONT}`; ctx.fillText(yen(list.total), W - 90, ty + 50);
+  // フッター
+  ctx.textAlign = "center"; ctx.fillStyle = "#565959"; ctx.font = `22px ${FONT}`;
+  ctx.fillText(`名前を入れるだけで作れる  ▶  ${siteLabel()}`, W / 2, 1184);
+  return new Promise(res => cv.toBlob(b => res(b), "image/png"));
+}
+function siteLabel() {
+  const u = siteUrl().replace(/^https?:\/\//, "").replace(/\/$/, "");
+  return u.length > 46 ? "ほしいもメーカーで検索" : u;
+}
+function siteUrl() {
+  const u = new URL(location.href); u.search = ""; u.hash = "";
+  return u.href.replace(/index\.html$/, "");
+}
+
+/* ---------- ポスト文 ---------- */
+function xLen(text) {
+  const url = /https?:\/\/\S+/g;
+  let n = 0;
+  const rest = text.replace(url, () => { n += 23; return ""; });
+  for (const ch of rest) {
+    const cp = ch.codePointAt(0);
+    n += (cp <= 0x10FF || (cp >= 0x2000 && cp <= 0x200D) || (cp >= 0x2010 && cp <= 0x201F) || (cp >= 0x2032 && cp <= 0x2037)) ? 1 : 2;
+  }
+  return n;
+}
+function postText(list) {
+  const head = `${list.display}のほしい物リストができました🛒`;
+  const tail = `\n合計 ${yen(list.total)}\n\n${HASHTAG}\n${siteUrl()}`;
+  for (const mode of ["full", "noun"]) {
+    for (let k = 5; k >= 2; k--) {
+      const body = list.products.slice(0, k).map((p, i) => `${i + 1}. ${mode === "full" ? p.title : p.noun}`).join("\n") + (k < 5 ? `\n…ほか${5 - k}点` : "");
+      const t = `${head}\n\n${body}\n${tail}`;
+      if (xLen(t) <= X_LIMIT) return t;
+    }
+  }
+  return `${head}\n${tail}`;
+}
+
+/* ---------- 端末判定 ---------- */
+const isMobile = () => (navigator.userAgentData && navigator.userAgentData.mobile) || /iPhone|iPad|iPod|Android/i.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+const isMac = () => /Mac/i.test(navigator.platform || navigator.userAgent) && !isMobile();
+const canShareFile = file => !!(navigator.canShare && navigator.canShare({ files: [file] }));
+
+/* ---------- 状態 ---------- */
+let current = null, blobPromise = null, previewUrl = null;
+let cart = 0;
+
+function run(raw) {
+  const name = normalize(raw);
+  if (!name) {
+    const f = document.activeElement && document.activeElement.form ? document.activeElement.form : $("#heroForm");
+    f.classList.remove("shake"); void f.offsetWidth; f.classList.add("shake");
+    toast("名前を入力してください");
+    return;
+  }
+  current = makeList(name);
+  render(current);
+  $("#heroName").value = name; $("#navName").value = name;
+  $("#result").hidden = false; $("#top").hidden = true;
+  $("#shareHint").innerHTML = isMobile()
+    ? "ポストボタンを押すと共有メニューが開きます。<b>X</b>を選ぶと画像と文章がそのまま入ります。"
+    : `ポストボタンを押すと<b>画像がコピー</b>されてXが開きます。投稿欄で <span class="kbd">${isMac() ? "⌘" : "Ctrl"}</span> + <span class="kbd">V</span> を押すと画像が貼り付けられます。`;
+  blobPromise = (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => drawImage(current));
+  blobPromise.then(b => { if (previewUrl) URL.revokeObjectURL(previewUrl); previewUrl = URL.createObjectURL(b); $("#preview").src = previewUrl; });
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+/* ---------- ポスト・保存 ---------- */
+function fileName() { return `hoshiimo_${current.name.replace(/[\\/:*?"<>|\s]/g, "_").slice(0, 20)}.png`; }
+function download(blob) {
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob); a.download = fileName();
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+}
+async function post() {
+  if (!current) return;
+  const text = postText(current);
+  const blob = await blobPromise;
+  const file = new File([blob], fileName(), { type: "image/png" });
+  if (isMobile() && canShareFile(file)) {
+    try { await navigator.share({ files: [file], text }); return; }
+    catch (e) { if (e && e.name === "AbortError") return; }
+  }
+  let copied = false;
+  if (!isMobile() && navigator.clipboard && window.ClipboardItem) {
+    try { await navigator.clipboard.write([new ClipboardItem({ "image/png": blob })]); copied = true; } catch (e) { copied = false; }
+  }
+  const intent = "https://x.com/intent/post?text=" + encodeURIComponent(text);
+  const w = window.open(intent, "_blank");
+  if (w) { try { w.opener = null; } catch (e) {} }
+  if (!copied) download(blob);
+  showGuide(copied, !w, intent);
+}
+async function save() {
+  if (!current) return;
+  const blob = await blobPromise;
+  const file = new File([blob], fileName(), { type: "image/png" });
+  if (isMobile() && canShareFile(file)) {
+    try { await navigator.share({ files: [file] }); return; } catch (e) { if (e && e.name === "AbortError") return; }
+  }
+  download(blob);
+  toast("画像を保存しました");
+}
+function showGuide(copied, blocked, intent) {
+  const key = isMac() ? "⌘" : "Ctrl";
+  $("#modalBody").innerHTML = copied
+    ? `<div class="step-ok"><span class="emj">✅</span><div><b>画像をコピーしました</b><br>Xの投稿画面で <span class="kbd">${key}</span> + <span class="kbd">V</span> を押すと、画像が貼り付けられます。</div></div>
+       <p>文章と <b>${HASHTAG}</b> は入力済みです。画像を貼ったらそのままポストしてね。</p>`
+    : `<div class="step-ok step-ng"><span class="emj">⬇️</span><div><b>画像を保存しました</b><br>このブラウザは画像のコピーに対応していないため、画像をダウンロードしました。Xの投稿画面で画像ボタンから添付してね。</div></div>
+       <p>文章と <b>${HASHTAG}</b> は入力済みです。</p>`;
+  $("#modalFoot").innerHTML = (blocked ? `<a class="btn btn-x" href="${esc(intent)}" target="_blank" rel="noopener">𝕏 投稿画面を開く</a>` : `<a class="btn btn-w" href="${esc(intent)}" target="_blank" rel="noopener">投稿画面をもう一度開く</a>`)
+    + `<button class="btn btn-y" data-act="close">OK</button>`;
+  $("#modal").classList.add("show");
+}
+
+/* ---------- トップのカード ---------- */
+function renderCards() {
+  const titles = {
+    shachiku: "限界社会人のみなさまへ", oshi: "推し活ストア", haishin: "配信者の機材部", gohoubi: "自分へのご褒美",
+    yofukashi: "深夜にポチりがち", kinketsu: "給料日前の味方", sauna: "ととのいストア", gamer: "ゲーマーの必需品",
+    remote: "在宅ワークを快適に", amai: "甘党のための売り場", karada: "体のガタに", sleep: "とにかく寝たい",
+  };
+  const keys = Object.keys(titles).sort(() => Math.random() - 0.5).slice(0, 4);
+  $("#cards").innerHTML = keys.map(k => {
+    const pool = [...byTheme[k]].sort(() => Math.random() - 0.5).slice(0, 4).map(i => ITEMS[i]);
+    return `<div class="card"><h2>${titles[k]}</h2><div class="card-grid">${pool.map(it => `<div><span class="emj">${it.e}</span>${esc(it.n)}</div>`).join("")}</div><a class="more" href="#heroName" data-act="focus">名前を入れて自分のリストを見る</a></div>`;
+  }).join("");
+}
+
+/* ---------- 小物 ---------- */
+let toastTimer;
+function toast(msg) {
+  const t = $("#toast"); t.textContent = msg; t.classList.add("show");
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove("show"), 2600);
+}
+function backToTop(focus) {
+  $("#result").hidden = true; $("#top").hidden = false;
+  window.scrollTo({ top: 0, behavior: "smooth" });
+  if (focus) setTimeout(() => { const i = $("#heroName"); i.focus(); i.select(); }, 250);
+}
+
+document.addEventListener("click", e => {
+  const el = e.target.closest("[data-act]");
+  if (!el) return;
+  const act = el.dataset.act;
+  if (act !== "focus") e.preventDefault();
+  if (act === "post") post();
+  else if (act === "save") save();
+  else if (act === "cart") { cart++; $("#cartCount").textContent = cart; toast("カートに入れました（※架空の商品なので届きません）"); }
+  else if (act === "cartall") { cart += 5; $("#cartCount").textContent = cart; toast(`合計 ${yen(current.total)}…お財布と相談してください`); }
+  else if (act === "remove") toast("ほしい物は、そう簡単には消せません");
+  else if (act === "again") backToTop(true);
+  else if (act === "close") $("#modal").classList.remove("show");
+  else if (act === "focus") { e.preventDefault(); $("#heroName").focus(); window.scrollTo({ top: 0, behavior: "smooth" }); }
+});
+$("#modal").addEventListener("click", e => { if (e.target.id === "modal") $("#modal").classList.remove("show"); });
+document.addEventListener("keydown", e => { if (e.key === "Escape") $("#modal").classList.remove("show"); });
+$("#heroForm").addEventListener("submit", e => { e.preventDefault(); run($("#heroName").value); });
+$("#navForm").addEventListener("submit", e => { e.preventDefault(); run($("#navName").value); });
+$("#toTop").addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+$("#cartBtn").addEventListener("click", () => toast(cart ? `カートに${cart}個入っています（買えません）` : "カートは空です"));
+document.querySelector(".logo").addEventListener("click", e => { if (current) { e.preventDefault(); backToTop(false); } });
+
+renderCards();
+const q = new URLSearchParams(location.search).get("n");
+if (q) run(q);
+})();
+</script>
+</body>
+</html>
