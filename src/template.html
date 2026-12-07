@@ -14,14 +14,14 @@
 <meta name="twitter:title" content="ほしいもメーカー">
 <meta name="twitter:description" content="名前を入れるだけで、あなたのほしい物リストが完成。#ほしいもメーカー">
 <meta name="twitter:image" content="__OG_IMAGE__">
-<meta name="theme-color" content="#131921">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23ff9900'/%3E%3Ctext x='50' y='70' font-size='60' text-anchor='middle'%3E%F0%9F%9B%92%3C/text%3E%3C/svg%3E">
+<meta name="theme-color" content="#1d1a35">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23ff7a59'/%3E%3Ctext x='50' y='70' font-size='60' text-anchor='middle'%3E%F0%9F%9B%92%3C/text%3E%3C/svg%3E">
 <style>
 :root{
-  --nav:#131921;--nav2:#232f3e;--nav3:#37475a;--bg:#eaeded;--card:#fff;
-  --text:#0f1111;--muted:#565959;--line:#d5d9d9;--link:#007185;--link-h:#c7511f;
-  --orange:#ff9900;--orange2:#febd69;--yellow:#ffd814;--yellow-b:#fcd200;--btn-o:#ffa41c;--btn-o-b:#ff8f00;
-  --star:#ffa41c;--deal:#cc0c39;--green:#007600;
+  --nav:#1d1a35;--nav2:#2c2952;--nav3:#403c6b;--bg:#efedf4;--card:#fff;
+  --text:#0f1111;--muted:#565959;--line:#d5d9d9;--link:#3a5bc7;--link-h:#d94f2b;
+  --orange:#ff7a59;--orange2:#ffb59e;--yellow:#ffd166;--yellow-b:#f5bd3c;--btn-o:#ff8a65;--btn-o-b:#f4704a;
+  --star:#ffb300;--deal:#d6264f;--green:#007600;
   --font:"Hiragino Kaku Gothic ProN","Hiragino Sans","Meiryo","Yu Gothic UI","Noto Sans JP",system-ui,sans-serif;
   --emoji:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji","Segoe UI Symbol",sans-serif;
 }
@@ -52,7 +52,7 @@ button{font-family:inherit;cursor:pointer}
 .search-cat{background:#e6e6e6;color:#555;font-size:12px;display:flex;align-items:center;padding:0 10px;border-right:1px solid #cdcdcd;white-space:nowrap}
 .search input{flex:1;border:0;outline:0;font-size:15px;padding:0 10px;min-width:0;font-family:inherit;color:var(--text)}
 .search button{width:48px;border:0;background:var(--orange2);font-size:18px}
-.search button:hover{background:#f3a847}
+.search button:hover{background:#ff9c80}
 .cart{display:flex;align-items:flex-end;gap:2px;font-weight:700;position:relative}
 .cart .emj{font-size:28px}
 .cart-count{position:absolute;left:18px;top:0;color:var(--orange);font-size:15px;font-weight:800}
@@ -63,22 +63,22 @@ button{font-family:inherit;cursor:pointer}
 .nav-sub a.all{font-weight:700}
 
 /* ---------- トップ ---------- */
-.hero{position:relative;background:linear-gradient(180deg,#1f6f7a 0%,#2a9aa2 38%,#9fd4cf 72%,var(--bg) 100%);padding:34px 16px 120px;overflow:hidden}
-.hero::after{content:"";position:absolute;inset:auto 0 0 0;height:110px;background:linear-gradient(180deg,rgba(234,237,237,0),var(--bg))}
+.hero{position:relative;background:linear-gradient(180deg,#3a2f7d 0%,#6a4fc4 38%,#f0c2cf 72%,var(--bg) 100%);padding:34px 16px 120px;overflow:hidden}
+.hero::after{content:"";position:absolute;inset:auto 0 0 0;height:110px;background:linear-gradient(180deg,rgba(239,237,244,0),var(--bg))}
 .hero-inner{position:relative;z-index:1;max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1.15fr .85fr;gap:24px;align-items:center}
 .hero-tag{display:inline-block;background:var(--deal);color:#fff;font-weight:700;font-size:13px;padding:3px 10px;border-radius:3px;margin-bottom:10px}
 .hero h1{margin:0 0 10px;color:#fff;font-size:clamp(26px,4.2vw,42px);line-height:1.25;font-weight:800;text-shadow:0 2px 0 rgba(0,0,0,.12)}
 .hero h1 em{font-style:normal;color:var(--yellow)}
-.hero p{margin:0 0 18px;color:#e9fbf9;font-size:15px}
+.hero p{margin:0 0 18px;color:#f3eefe;font-size:15px}
 .hero-form{display:flex;gap:8px;background:#fff;padding:8px;border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.18);max-width:560px}
 .hero-form input{flex:1;min-width:0;border:1px solid #888c8c;border-radius:6px;padding:0 12px;height:48px;font-size:17px;font-family:inherit;box-shadow:0 1px 2px rgba(15,17,17,.15) inset}
-.hero-form input:focus{outline:0;border-color:#e77600;box-shadow:0 0 0 3px #c8f3fa,0 1px 2px rgba(15,17,17,.15) inset}
+.hero-form input:focus{outline:0;border-color:#ff7a59;box-shadow:0 0 0 3px #ffd9cc,0 1px 2px rgba(15,17,17,.15) inset}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border-radius:100px;border:1px solid;padding:0 18px;height:36px;font-size:14px;color:var(--text);white-space:nowrap;text-decoration:none}
 .btn:hover{text-decoration:none;color:var(--text)}
 .btn-y{background:var(--yellow);border-color:var(--yellow-b);box-shadow:0 2px 5px rgba(213,217,217,.5)}
-.btn-y:hover{background:#f7ca00;border-color:#f2c200}
+.btn-y:hover{background:#ffc542;border-color:#eeb12a}
 .btn-o{background:var(--btn-o);border-color:var(--btn-o-b)}
-.btn-o:hover{background:#fa8900;border-color:#e3931e}
+.btn-o:hover{background:#f7764f;border-color:#e86a43}
 .btn-w{background:#fff;border-color:var(--line);box-shadow:0 2px 5px rgba(213,217,217,.5)}
 .btn-w:hover{background:#f7fafa}
 .btn-x{background:#0f1111;border-color:#0f1111;color:#fff;font-weight:700}
@@ -128,7 +128,7 @@ button{font-family:inherit;cursor:pointer}
 .thumb::after{content:"";position:absolute;bottom:14%;left:30%;right:30%;height:10px;border-radius:50%;background:rgba(0,0,0,.08);filter:blur(4px)}
 .rank{position:absolute;top:8px;left:8px;background:var(--nav2);color:#fff;font-size:12px;font-weight:700;padding:2px 7px;border-radius:3px;z-index:1}
 .badges{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px}
-.b-best{background:#e47911;color:#fff;font-size:12px;padding:2px 8px 2px 7px;clip-path:polygon(0 0,100% 0,94% 50%,100% 100%,0 100%);padding-right:14px}
+.b-best{background:#e8613c;color:#fff;font-size:12px;padding:2px 8px 2px 7px;clip-path:polygon(0 0,100% 0,94% 50%,100% 100%,0 100%);padding-right:14px}
 .b-best+.b-cat{font-size:12px;color:var(--link)}
 .b-choice{background:var(--nav2);color:#fff;font-size:12px;padding:2px 8px}
 .b-choice em{color:var(--orange);font-style:normal}
@@ -145,7 +145,7 @@ button{font-family:inherit;cursor:pointer}
 .ship b{font-weight:700}
 .stock{color:var(--green);font-size:13px}
 .stock.low{color:#b12704}
-.comment{margin-top:10px;background:#f7fafa;border-left:3px solid #c7e0e3;padding:8px 12px;font-size:14px;border-radius:0 4px 4px 0}
+.comment{margin-top:10px;background:#f7fafa;border-left:3px solid #cfd6f3;padding:8px 12px;font-size:14px;border-radius:0 4px 4px 0}
 .comment .who{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted);margin-bottom:2px}
 .comment .avatar{width:18px;height:18px;border-radius:50%;background:#d5d9d9;display:grid;place-items:center;font-size:10px}
 .comment .s{color:var(--star);font-size:12px}
@@ -174,7 +174,7 @@ button{font-family:inherit;cursor:pointer}
 
 /* ---------- フッター ---------- */
 .totop{display:block;background:var(--nav3);color:#fff;text-align:center;padding:15px 0;font-size:13px;border:0;width:100%}
-.totop:hover{background:#485769}
+.totop:hover{background:#4f4a80}
 .foot{background:var(--nav2);color:#ddd;padding:28px 16px;text-align:center;font-size:12px}
 .foot-links{display:flex;gap:22px;justify-content:center;flex-wrap:wrap;margin-bottom:16px}
 .foot-links span{color:#fff;font-size:14px}
@@ -583,15 +583,15 @@ function drawImage(list) {
   const cv = $("#cv"), ctx = cv.getContext("2d");
   const W = 1200, H = 1200;
   ctx.textBaseline = "alphabetic";
-  ctx.fillStyle = "#eaeded"; ctx.fillRect(0, 0, W, H);
+  ctx.fillStyle = "#efedf4"; ctx.fillRect(0, 0, W, H);
   // ヘッダー
-  ctx.fillStyle = "#131921"; ctx.fillRect(0, 0, W, 100);
-  ctx.fillStyle = "#ff9900"; rr(ctx, 40, 24, 52, 52, 12); ctx.fill();
+  ctx.fillStyle = "#1d1a35"; ctx.fillRect(0, 0, W, 100);
+  ctx.fillStyle = "#ff7a59"; rr(ctx, 40, 24, 52, 52, 12); ctx.fill();
   ctx.font = `30px ${EMOJI}`; ctx.textAlign = "center"; ctx.fillText("🛒", 66, 62);
   ctx.textAlign = "left"; ctx.font = `800 38px ${FONT}`; ctx.fillStyle = "#fff"; ctx.fillText("ほしいも", 108, 64);
-  const w1 = ctx.measureText("ほしいも").width; ctx.fillStyle = "#ff9900"; ctx.fillText("メーカー", 108 + w1, 64);
-  ctx.textAlign = "right"; ctx.font = `700 30px ${FONT}`; ctx.fillStyle = "#febd69"; ctx.fillText(HASHTAG, W - 40, 62);
-  ctx.fillStyle = "#232f3e"; ctx.fillRect(0, 100, W, 44);
+  const w1 = ctx.measureText("ほしいも").width; ctx.fillStyle = "#ff7a59"; ctx.fillText("メーカー", 108 + w1, 64);
+  ctx.textAlign = "right"; ctx.font = `700 30px ${FONT}`; ctx.fillStyle = "#ffb59e"; ctx.fillText(HASHTAG, W - 40, 62);
+  ctx.fillStyle = "#2c2952"; ctx.fillRect(0, 100, W, 44);
   ctx.textAlign = "left"; ctx.font = `22px ${FONT}`; ctx.fillStyle = "#fff";
   ctx.fillText(`📍 お届け先：${list.display}`, 40, 130);
   // カード
@@ -606,20 +606,20 @@ function drawImage(list) {
   list.products.forEach((p, k) => {
     const y = top + k * rowH;
     ctx.fillStyle = "#f7f8f8"; rr(ctx, 64, y + 10, 130, 130, 10); ctx.fill();
-    ctx.fillStyle = "#232f3e"; rr(ctx, 70, y + 16, 30, 26, 5); ctx.fill();
+    ctx.fillStyle = "#2c2952"; rr(ctx, 70, y + 16, 30, 26, 5); ctx.fill();
     ctx.fillStyle = "#fff"; ctx.font = `700 18px ${FONT}`; ctx.textAlign = "center"; ctx.fillText(String(k + 1), 85, y + 36);
     ctx.font = `76px ${EMOJI}`; ctx.fillText(p.e, 129, y + 103);
-    ctx.textAlign = "left"; ctx.font = `30px ${FONT}`; ctx.fillStyle = "#007185";
+    ctx.textAlign = "left"; ctx.font = `30px ${FONT}`; ctx.fillStyle = "#3a5bc7";
     const lines = wrap(ctx, p.title, 640, 2);
     lines.forEach((ln, j) => ctx.fillText(ln, 220, y + 52 + j * 38));
     const sy = y + 52 + lines.length * 38 + 4;
-    ctx.font = `26px ${FONT}`; ctx.fillStyle = "#ffa41c"; ctx.fillText(starText(p.rating), 220, sy);
+    ctx.font = `26px ${FONT}`; ctx.fillStyle = "#ffb300"; ctx.fillText(starText(p.rating), 220, sy);
     const sw = ctx.measureText(starText(p.rating)).width;
-    ctx.fillStyle = "#007185"; ctx.font = `22px ${FONT}`; ctx.fillText(p.reviews.toLocaleString("ja-JP"), 230 + sw, sy - 2);
+    ctx.fillStyle = "#3a5bc7"; ctx.font = `22px ${FONT}`; ctx.fillText(p.reviews.toLocaleString("ja-JP"), 230 + sw, sy - 2);
     ctx.textAlign = "right"; ctx.fillStyle = "#0f1111"; ctx.font = `600 40px ${FONT}`;
     ctx.fillText(yen(p.price), W - 64, y + 70);
-    if (p.sale) { ctx.font = `700 22px ${FONT}`; ctx.fillStyle = "#cc0c39"; ctx.fillText(`-${p.sale}% タイムセール`, W - 64, y + 104); }
-    else if (p.badge?.type === "best") { ctx.font = `700 22px ${FONT}`; ctx.fillStyle = "#e47911"; ctx.fillText("ベストセラー1位", W - 64, y + 104); }
+    if (p.sale) { ctx.font = `700 22px ${FONT}`; ctx.fillStyle = "#d6264f"; ctx.fillText(`-${p.sale}% タイムセール`, W - 64, y + 104); }
+    else if (p.badge?.type === "best") { ctx.font = `700 22px ${FONT}`; ctx.fillStyle = "#e8613c"; ctx.fillText("ベストセラー1位", W - 64, y + 104); }
     ctx.textAlign = "left";
     if (k < 4) { ctx.fillStyle = "#eeeeee"; ctx.fillRect(220, y + rowH - 1, W - 284, 1); }
   });
