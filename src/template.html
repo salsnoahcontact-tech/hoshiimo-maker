@@ -83,6 +83,8 @@ button{font-family:inherit;cursor:pointer}
 .btn-lg{height:52px;font-size:16px;padding:0 24px;border-radius:14px}
 .btn-block{width:100%}
 .hero-note{margin-top:12px;color:#fff;font-size:13px;opacity:.85}
+.hero-cmp{display:inline-flex;align-items:center;gap:6px;margin-top:12px;color:#fff;font-weight:700;font-size:14px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:6px 14px}
+.hero-cmp:hover{background:rgba(255,255,255,.24);text-decoration:none}
 .hero-art{position:relative;height:280px}
 .htag{position:absolute;background:#fff;border-radius:16px;box-shadow:0 16px 34px rgba(20,10,60,.3);padding:14px 16px 14px 14px;display:flex;align-items:center;gap:12px;width:250px;transform-origin:50% -40px}
 .htag::before{content:"";position:absolute;top:-46px;left:50%;width:2px;height:46px;background:rgba(255,255,255,.55)}
@@ -199,6 +201,86 @@ button{font-family:inherit;cursor:pointer}
 .shake{animation:shake .4s}
 @keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
 
+
+/* ---------- 激レア ---------- */
+.item.rare{position:relative;background:linear-gradient(#fff,#fff) padding-box,linear-gradient(135deg,#f7d774,#e0a526,#fff1b8,#d4911c) border-box;border:3px solid transparent;box-shadow:0 8px 26px rgba(224,165,38,.35)}
+.item.rare .thumb{background:radial-gradient(circle at 50% 40%,#fff6d6,#ffe7a3)}
+.item.rare .thumb::after{content:"";position:absolute;inset:0;border-radius:16px;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.75) 45%,transparent 60%);background-size:250% 100%;animation:shine 2.6s ease-in-out infinite}
+@keyframes shine{0%{background-position:130% 0}100%{background-position:-130% 0}}
+.item.rare .rank{background:linear-gradient(135deg,#f7d774,#d4911c)}
+.item.rare .tag{background:linear-gradient(135deg,#fff1b8,#f7d774)}
+.lb-rare{background:linear-gradient(135deg,#f7d774,#e0a526);color:#5a3a00}
+.rare-banner{display:flex;align-items:center;gap:12px;background:linear-gradient(135deg,#fff6d6,#ffe39a);border:2px solid #e0a526;border-radius:var(--r);padding:12px 16px;margin-bottom:14px;font-weight:700;color:#5a3a00}
+.rare-banner .emj{font-size:28px}
+.rare-banner small{display:block;font-weight:400;font-size:12px;color:#7a5a10}
+.confetti{position:fixed;inset:0;pointer-events:none;z-index:70;overflow:hidden}
+.confetti span{position:absolute;top:-40px;font-size:24px;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
+.r-row.rare span:first-child::before{content:"✨";margin-right:2px}
+
+/* ---------- くらべる ---------- */
+.cmp-form{display:flex;gap:8px;margin-top:10px}
+.cmp-form input{flex:1;min-width:0;border:2px solid var(--line);border-radius:12px;padding:0 12px;height:42px;font-size:15px;font-family:inherit;background:#faf9fd}
+.cmp-form input:focus,.cin:focus{outline:0;border-color:var(--coral);background:#fff}
+.cin-form{display:flex;flex-direction:column;gap:8px}
+.cin{border:2px solid var(--line);border-radius:12px;padding:0 12px;height:48px;font-size:16px;font-family:inherit;background:#faf9fd}
+.box p.sub{margin:0;color:var(--muted);font-size:12px}
+#compare{max-width:1240px;margin:0 auto;padding:22px 18px 34px}
+.cmp-top{display:grid;grid-template-columns:240px 1fr;gap:18px;background:#fff;border-radius:var(--r);padding:20px;box-shadow:0 2px 0 var(--line);margin-bottom:16px;align-items:center}
+.meter{position:relative;width:200px;height:200px;margin:0 auto;border-radius:50%;display:grid;place-items:center}
+.meter-in{width:156px;height:156px;border-radius:50%;background:#fff;display:grid;place-items:center;text-align:center}
+.meter-in small{display:block;font-size:12px;color:var(--muted);font-weight:700}
+.meter-in b{font-size:46px;font-weight:800;line-height:1}
+.meter-in b i{font-style:normal;font-size:20px}
+.cmp-facts{display:flex;flex-direction:column;gap:10px}
+.cmp-facts .comment{font-size:18px;font-weight:800;line-height:1.4}
+.fact{display:flex;gap:10px;align-items:flex-start;background:var(--bg);border-radius:12px;padding:10px 14px;font-size:14px}
+.fact .emj{font-size:20px}
+.fact b{font-weight:800}
+.cmp-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.cmp-col{background:#fff;border-radius:var(--r);padding:16px;box-shadow:0 2px 0 var(--line)}
+.cmp-col.win{box-shadow:0 0 0 3px var(--amber),0 2px 0 var(--line)}
+.cmp-name{display:flex;justify-content:space-between;align-items:baseline;gap:8px;border-bottom:2px dashed var(--line);padding-bottom:10px;margin-bottom:8px}
+.cmp-name h2{margin:0;font-size:18px;word-break:break-all;flex:1;min-width:0}
+.cmp-name span{font-weight:800;font-size:20px;white-space:nowrap}
+.crown{display:inline-block;background:var(--amber2);color:#8a5a00;font-size:12px;font-weight:800;border-radius:999px;padding:2px 9px;margin-left:6px;vertical-align:3px}
+.cmp-row{display:flex;gap:10px;align-items:center;padding:7px 0}
+.cmp-row .emj{width:46px;height:46px;border-radius:12px;background:var(--bg);display:grid;place-items:center;font-size:26px;flex-shrink:0}
+.cmp-row.rare .emj{background:#ffe7a3}
+.cmp-row div{flex:1;min-width:0;font-size:13px;font-weight:700;line-height:1.35}
+.cmp-row div small{display:block;color:var(--coral);font-weight:800;font-size:14px}
+.cmp-row.same div{color:#c2482a}
+.cmp-row.same div::after{content:" ←かぶった！";font-size:11px}
+.cmp-side{display:grid;grid-template-columns:1fr 320px;gap:16px;margin-top:16px;align-items:start}
+
+/* ---------- 商品の詳細 ---------- */
+.thumb,.title{cursor:pointer}
+.title:hover{color:var(--link)}
+.dbox{background:#fff;border-radius:22px;max-width:820px;width:100%;max-height:92vh;overflow:auto;box-shadow:0 20px 50px rgba(0,0,0,.35);position:relative}
+.dclose{position:sticky;top:10px;float:right;margin:10px 10px 0 0;width:38px;height:38px;border-radius:50%;border:0;background:var(--bg);font-size:18px;z-index:2}
+.dclose:hover{background:var(--line)}
+.dgrid{display:grid;grid-template-columns:280px minmax(0,1fr);gap:24px;padding:24px}
+.dimg{aspect-ratio:1;background:var(--bg);border-radius:20px;display:grid;place-items:center;position:sticky;top:24px}
+.dimg .emj{font-size:140px;filter:drop-shadow(0 12px 10px rgba(29,26,53,.2))}
+.dimg.rare{background:radial-gradient(circle at 50% 40%,#fff6d6,#ffe7a3)}
+.dinfo h2{margin:4px 0 8px;font-size:22px;line-height:1.4;word-break:auto-phrase}
+.dsec{margin-top:18px}
+.dsec h3{font-size:14px;margin:0 0 8px;display:flex;align-items:center;gap:6px}
+.vars{display:flex;flex-wrap:wrap;gap:8px}
+.var{border:2px solid var(--line);background:#fff;border-radius:12px;padding:7px 12px;font-size:13px;font-weight:700;text-align:left;line-height:1.35;color:var(--text)}
+.var small{display:block;color:var(--coral);font-size:12px}
+.var.on{border-color:var(--coral);background:var(--coral2)}
+.about{margin:0;padding-left:18px}
+.about li{margin:4px 0;font-size:14px}
+.spec{width:100%;border-collapse:collapse;font-size:13px}
+.spec th{text-align:left;color:var(--muted);font-weight:700;width:34%;padding:6px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.spec td{padding:6px 0;border-bottom:1px solid var(--line)}
+.rv{background:var(--bg);border-radius:14px;padding:10px 14px;margin-bottom:8px;font-size:14px}
+.rv .h{display:flex;gap:8px;align-items:center;font-size:12px;color:var(--muted);font-weight:700;margin-bottom:3px;flex-wrap:wrap}
+.rv .h .st{color:var(--star);font-size:13px}
+.dbuy{display:flex;gap:8px;margin-top:18px;flex-wrap:wrap}
+.dbuy .btn{flex:1}
+
 /* ---------- スマホ ---------- */
 @media (max-width:980px){
   .cards{grid-template-columns:repeat(2,1fr)}
@@ -209,6 +291,11 @@ button{font-family:inherit;cursor:pointer}
   .item{grid-template-columns:130px minmax(0,1fr)}
   .buy{grid-column:1 / -1;flex-direction:row;flex-wrap:wrap;align-items:center}
   .buy .tagbox{margin-right:auto}
+  .cmp-top{grid-template-columns:1fr}
+  .cmp-side{grid-template-columns:1fr}
+  .dgrid{grid-template-columns:1fr;padding:16px;gap:14px}
+  .dimg{position:static;max-width:240px;width:100%;margin:0 auto}
+  .dimg .emj{font-size:110px}
 }
 @media (max-width:640px){
   .hd-in{flex-wrap:wrap;gap:8px;padding:8px 12px}
@@ -234,6 +321,14 @@ button{font-family:inherit;cursor:pointer}
   .tag{font-size:20px}
   .buy .btn{flex:1}
   .buy .tagbox{flex-basis:100%}
+  .cmp-grid{grid-template-columns:1fr;gap:10px}
+  .cmp-col{padding:14px}
+  .cmp-name h2{font-size:16px}
+  .cmp-name span{font-size:17px}
+  .meter{width:170px;height:170px}
+  .meter-in{width:132px;height:132px}
+  .meter-in b{font-size:38px}
+  .dinfo h2{font-size:18px}
 }
 </style>
 </head>
@@ -282,6 +377,7 @@ button{font-family:inherit;cursor:pointer}
             <button class="btn btn-coral btn-lg" type="submit">リストを作る</button>
           </form>
           <div class="hero-note">同じ名前なら、何度やっても同じリストになります</div>
+          <a href="#" class="hero-cmp" data-act="cmpopen"><span class="emj">👥</span> ふたりの名前でくらべる →</a>
         </div>
         <div class="hero-art" aria-hidden="true">
           <div class="htag ht1"><span class="emj">⚡</span><div><b>エナジードリンク 355ml×24本</b><i>￥4,980</i></div></div>
@@ -315,8 +411,10 @@ button{font-family:inherit;cursor:pointer}
       <div class="res-actions">
         <button class="btn btn-x" data-act="post">𝕏 でポスト</button>
         <button class="btn btn-ghost" data-act="save"><span class="emj">⬇️</span>画像を保存</button>
+        <button class="btn btn-ghost" data-act="cmpfocus"><span class="emj">👥</span>くらべる</button>
       </div>
     </div>
+    <div id="rareBanner"></div>
     <div class="res-wrap">
       <ol class="items" id="items"></ol>
       <aside class="side">
@@ -327,11 +425,48 @@ button{font-family:inherit;cursor:pointer}
           <div class="share-hint" id="shareHint"></div>
           <a href="#top" class="again" data-act="again">別の名前でリストを作る →</a>
         </div>
+        <div class="box" id="cmpBox">
+          <h3><span class="emj">👥</span> 友だちとくらべる</h3>
+          <p class="sub">相手の名前を入れると、ふたりのリストを並べて「物欲の相性」を出します</p>
+          <form class="cmp-form" id="cmpForm" autocomplete="off">
+            <input id="cmpName" maxlength="20" placeholder="くらべる相手の名前" aria-label="くらべる相手の名前">
+            <button class="btn btn-coral" type="submit">くらべる</button>
+          </form>
+        </div>
         <div class="box">
           <h3>ポストされる画像</h3>
           <img id="preview" class="preview" alt="ほしい物リストの画像">
         </div>
       </aside>
+    </div>
+  </section>
+
+  <section id="compare" hidden>
+    <div class="res-head">
+      <div>
+        <span class="res-chip"><span class="emj">👥</span>ほしい物リストくらべ</span>
+        <h1 id="cmpTitle"></h1>
+        <div class="res-meta">同じふたりなら、何度くらべても同じ結果です</div>
+      </div>
+      <div class="res-actions">
+        <button class="btn btn-x" data-act="post">𝕏 でポスト</button>
+        <button class="btn btn-ghost" data-act="save"><span class="emj">⬇️</span>画像を保存</button>
+      </div>
+    </div>
+    <div class="cmp-top"><div class="meter" id="meter"></div><div class="cmp-facts" id="cmpFacts"></div></div>
+    <div class="cmp-grid" id="cmpGrid"></div>
+    <div class="cmp-side">
+      <div class="box">
+        <button class="btn btn-x btn-lg btn-block" data-act="post">𝕏 でポスト（画像つき）</button>
+        <button class="btn btn-ghost btn-block" data-act="save"><span class="emj">⬇️</span>画像を保存</button>
+        <div class="share-hint" id="cmpHint"></div>
+        <a href="#" class="again" data-act="backlist" id="backList"></a>
+        <a href="#top" class="again" data-act="again" style="margin-top:6px">別の名前でリストを作る →</a>
+      </div>
+      <div class="box">
+        <h3>ポストされる画像</h3>
+        <img id="cmpPreview" class="preview" alt="くらべた結果の画像">
+      </div>
     </div>
   </section>
 </main>
@@ -351,6 +486,7 @@ button{font-family:inherit;cursor:pointer}
     <div class="modal-foot" id="modalFoot"></div>
   </div>
 </div>
+<div class="modal" id="detail" role="dialog" aria-modal="true" aria-label="商品の詳細"><div class="dbox" id="dbox"></div></div>
 <canvas id="cv" width="1200" height="1200" hidden></canvas>
 
 <script>
@@ -368,8 +504,10 @@ const THEMES = DATA.themes;
 const THEME_KEYS = Object.keys(THEMES);
 const byTheme = {};
 THEME_KEYS.forEach(k => byTheme[k] = []);
-const surreal = [];
+const surreal = [], rareIdx = [];
+const RARE_RATE = 0.01; // 激レアが出る名前の割合（約1%）
 ITEMS.forEach(it => {
+  if (it.t.includes("rare")) { rareIdx.push(it.i); return; }
   if (it.t.includes("surreal")) { surreal.push(it.i); return; }
   it.t.forEach(k => byTheme[k] && byTheme[k].push(it.i));
 });
@@ -386,7 +524,7 @@ function hash(str) {
   }
   h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
   h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
-  return (h2 >>> 0) ^ (h1 >>> 0);
+  return ((h2 >>> 0) ^ (h1 >>> 0)) >>> 0;
 }
 function rng(seed) {
   let a = seed >>> 0;
@@ -420,7 +558,7 @@ function makeList(rawName) {
       const idx = pick(pool);
       if (!used.has(idx)) { used.add(idx); return idx; }
     }
-    const rest = ITEMS.filter(it => !used.has(it.i) && !it.t.includes("surreal"));
+    const rest = ITEMS.filter(it => !used.has(it.i) && !it.t.includes("surreal") && !it.t.includes("rare"));
     const idx = pick(rest).i; used.add(idx); return idx;
   };
   const T = pick(THEME_KEYS);
@@ -439,7 +577,20 @@ function makeList(rawName) {
     for (let tries = 0; tries < 6; tries++) { c = makeComment(p, products, k, display, r, cnt); if (!cnt.seen.has(c)) break; }
     cnt.seen.add(c); p.comment = c;
   });
-  return { name, display, theme: T, sub: U, products, no: String(seed % 1000000).padStart(6, "0"), total: products.reduce((s, p) => s + p.price, 0) };
+  const list = { name, display, theme: T, sub: U, products, no: String(seed % 1000000).padStart(6, "0"), rare: false, total: 0 };
+  // 激レア：別の乱数で判定するので、激レアが出ない名前の結果は変わらない
+  const rq = rng(hash(SALT + "|rare|" + name));
+  if (rareIdx.length && rq() < RARE_RATE) {
+    const pos = products.findIndex((p, i) => i >= 3 && !p.isOdd);
+    const removed = products.splice(pos, 1)[0];
+    const rp = buildProduct(ITEMS[rareIdx[Math.floor(rq() * rareIdx.length)]], rq, [T, U]);
+    Object.assign(rp, { rare: true, rating: 5, reviews: 1 + Math.floor(rq() * 9), badge: null, sale: 0, ref: 0, stock: 0, pre: "", joke: "お届け日：応相談", comment: rp.own || "伝説の商品です" });
+    products.unshift(rp);
+    products.forEach(p => { if (!p.rare && p.comment.includes(`「${removed.noun}」`)) p.comment = (DATA.comments.theme[p.home] || DATA.comments.generic)[0]; });
+    list.rare = true;
+  }
+  list.total = products.reduce((s, p) => s + p.price, 0);
+  return list;
 }
 
 function buildProduct(it, r, themes) {
@@ -464,7 +615,7 @@ function buildProduct(it, r, themes) {
   const stock = r() < 0.22 ? 1 + Math.floor(r() * 4) : 0;
   const pre = r() < 0.18 ? ["まとめ買い", "ほしいも限定", "在庫限り", "大人気", "訳あり"][Math.floor(r() * 5)] : "";
   r(); // （旧ポイント表示の名残。結果が変わらないよう乱数を1回消費）
-  return { e: it.e, noun: it.n, spec, title: `${it.n} ${spec}`, pre, price, rating, reviews, badge, sale, ref, days, joke, stock, isOdd, own: it.c, home };
+  return { idx: it.i, vi, e: it.e, noun: it.n, spec, title: `${it.n} ${spec}`, pre, price, rating, reviews, badge, sale, ref, days, joke, stock, isOdd, own: it.c, home };
 }
 
 function makeComment(p, list, k, display, r, cnt) {
@@ -490,6 +641,7 @@ function delivery(days) {
 const stars = v => { const f = Math.floor(v), h = v - f >= 0.5 ? 1 : 0; return "★".repeat(f + h) + "☆".repeat(5 - f - h); };
 function labelsHTML(p) {
   const out = [];
+  if (p.rare) out.push(`<span class="lb lb-rare"><span class="emj">✨</span>激レア（出現率 約1%）</span>`);
   if (p.badge?.type === "best") out.push(`<span class="lb lb-rank"><span class="emj">👑</span>${esc(p.badge.cat)}ランキング1位</span>`);
   if (p.badge?.type === "choice") out.push(`<span class="lb lb-pick"><span class="emj">👍</span>店長イチオシ</span>`);
   if (p.badge?.type === "bought") out.push(`<span class="lb lb-hot"><span class="emj">🔥</span>今週${p.badge.n.toLocaleString("ja-JP")}人がリストに追加</span>`);
@@ -509,11 +661,11 @@ function stamp() {
 function render(list) {
   $("#listTitle").textContent = `${list.display}のほしい物リスト`;
   $("#items").innerHTML = list.products.map((p, k) => `
-    <li class="item" style="animation-delay:${k * 90}ms">
-      <div class="thumb"><span class="rank">${k + 1}</span>${p.sale ? `<span class="off">${p.sale}%<br>OFF</span>` : ""}<span class="emj" aria-hidden="true">${p.e}</span></div>
+    <li class="item${p.rare ? " rare" : ""}" style="animation-delay:${k * 90}ms">
+      <div class="thumb" data-act="detail" data-k="${k}" title="商品の詳細を見る"><span class="rank">${k + 1}</span>${p.sale ? `<span class="off">${p.sale}%<br>OFF</span>` : ""}<span class="emj" aria-hidden="true">${p.e}</span></div>
       <div>
         ${labelsHTML(p)}
-        <h2 class="title">${p.pre ? `<span class="pre">${esc(p.pre)}</span>` : ""}${esc(p.title)}</h2>
+        <h2 class="title" data-act="detail" data-k="${k}">${p.pre ? `<span class="pre">${esc(p.pre)}</span>` : ""}${esc(p.title)}</h2>
         <div class="rate"><span class="sc"><span class="st">★</span>${p.rating.toFixed(1)}</span><span class="st">${stars(p.rating)}</span><span>${p.reviews.toLocaleString("ja-JP")}件のレビュー</span></div>
         <div class="ship"><span class="emj">🚚</span> ${p.joke ? esc(p.joke) : delivery(p.days)}</div>
         ${bubbleHTML(p.comment)}
@@ -527,9 +679,11 @@ function render(list) {
     </li>`).join("");
   $("#receipt").innerHTML = `
     <div class="r-head"><b>ほしいもメーカー</b><small>${stamp()}　No.${list.no}</small></div>
-    ${list.products.map(p => `<div class="r-row"><span>${esc(p.noun)}</span><span>${yen(p.price)}</span></div>`).join("")}
+    ${list.products.map(p => `<div class="r-row${p.rare ? " rare" : ""}"><span>${esc(p.noun)}</span><span>${yen(p.price)}</span></div>`).join("")}
     <div class="r-total"><span>合計（5点）</span><b>${yen(list.total)}</b></div>
     <div class="r-note">お支払い方法：未定（ほしいだけ）</div>`;
+  $("#rareBanner").innerHTML = list.rare
+    ? `<div class="rare-banner"><span class="emj">✨</span><div>激レア商品が出ました！<small>出現率は約1%。この名前の人だけが手に入れられるリストです</small></div></div>` : "";
 }
 
 /* ---------- 画像を作る ---------- */
@@ -551,7 +705,12 @@ function wrap(ctx, text, maxW, maxLines) {
       if (lines.length === maxLines) break;
     } else cur += ch;
   }
-  if (lines.length < maxLines) lines.push(cur);
+  if (lines.length < maxLines) {
+    lines.push(cur);
+    // 最後の行が1文字だけにならないよう、前の行から1文字もらう
+    const n = lines.length;
+    if (n > 1 && Array.from(lines[n - 1]).length === 1) { const prev = Array.from(lines[n - 2]); lines[n - 1] = prev.pop() + lines[n - 1]; lines[n - 2] = prev.join(""); }
+  }
   else if (cur) { let last = lines[maxLines - 1]; while (ctx.measureText(last + "…").width > maxW) last = last.slice(0, -1); lines[maxLines - 1] = last + "…"; }
   return lines;
 }
@@ -559,21 +718,19 @@ function fitFont(ctx, text, weight, size, maxW, min) {
   let s = size;
   do { ctx.font = `${weight} ${s}px ${FONT}`; s -= 2; } while (ctx.measureText(text).width > maxW && s > min);
 }
-function priceTag(ctx, right, mid, text) {
+function priceTag(ctx, right, mid, text, gold) {
   ctx.font = `800 34px ${FONT}`;
   const w = ctx.measureText(text).width + 62, h = 60, x = right - w, y = mid - h / 2;
   ctx.beginPath();
   ctx.moveTo(x + 24, y); ctx.lineTo(x + w - 12, y); ctx.quadraticCurveTo(x + w, y, x + w, y + 12);
   ctx.lineTo(x + w, y + h - 12); ctx.quadraticCurveTo(x + w, y + h, x + w - 12, y + h);
   ctx.lineTo(x + 24, y + h); ctx.lineTo(x, y + h / 2); ctx.closePath();
-  ctx.fillStyle = "#ffe7df"; ctx.fill();
+  ctx.fillStyle = gold ? "#f7d774" : "#ffe7df"; ctx.fill();
   ctx.beginPath(); ctx.arc(x + 20, y + h / 2, 6, 0, Math.PI * 2); ctx.fillStyle = "#fff"; ctx.fill();
   ctx.fillStyle = "#1d1b2e"; ctx.textAlign = "left"; ctx.fillText(text, x + 38, y + h / 2 + 12);
   return x;
 }
-function drawImage(list) {
-  const cv = $("#cv"), ctx = cv.getContext("2d");
-  const W = 1200, H = 1200;
+function drawFrame(ctx, W, H) {
   ctx.textBaseline = "alphabetic";
   // 背景
   const g = ctx.createLinearGradient(0, 0, W, H);
@@ -590,41 +747,55 @@ function drawImage(list) {
   ctx.textAlign = "right"; ctx.font = `700 30px ${FONT}`; ctx.fillStyle = "#ffd166"; ctx.fillText(HASHTAG, W - 46, 74);
   // カード
   ctx.fillStyle = "#fff"; rr(ctx, 40, 118, W - 80, 1006, 36); ctx.fill();
-  ctx.fillStyle = "#ffe7df"; rr(ctx, 80, 150, 290, 40, 20); ctx.fill();
-  ctx.fillStyle = "#c2482a"; ctx.font = `700 22px ${FONT}`; ctx.textAlign = "left"; ctx.fillText("💌 公開中のほしい物リスト", 98, 178);
+  // フッター
+  ctx.textAlign = "center"; ctx.fillStyle = "rgba(255,255,255,.9)"; ctx.font = `22px ${FONT}`;
+  ctx.fillText(`名前を入れるだけで作れる  ▶  ${siteLabel()}`, W / 2, 1168);
+  ctx.textAlign = "left";
+}
+function chip(ctx, x, y, text, bg, fg) {
+  ctx.font = `700 22px ${FONT}`;
+  const w = ctx.measureText(text).width + 40;
+  ctx.fillStyle = bg; rr(ctx, x, y, w, 40, 20); ctx.fill();
+  ctx.fillStyle = fg; ctx.textAlign = "left"; ctx.fillText(text, x + 20, y + 28);
+}
+function drawImage(list) {
+  const cv = $("#cv"), ctx = cv.getContext("2d");
+  const W = 1200, H = 1200;
+  drawFrame(ctx, W, H);
+  if (list.rare) chip(ctx, 80, 150, "✨ 激レア入りのほしい物リスト", "#f7d774", "#5a3a00");
+  else chip(ctx, 80, 150, "💌 公開中のほしい物リスト", "#ffe7df", "#c2482a");
   ctx.fillStyle = "#1d1b2e";
   fitFont(ctx, `${list.display}のほしい物リスト`, 800, 50, W - 170, 26);
   ctx.fillText(`${list.display}のほしい物リスト`, 80, 250);
   const top = 278, rowH = 148;
   list.products.forEach((p, k) => {
     const y = top + k * rowH;
-    ctx.fillStyle = "#f4f2f8"; rr(ctx, 80, y + 14, 120, 120, 26); ctx.fill();
+    if (p.rare) { ctx.fillStyle = "#fff6da"; rr(ctx, 62, y + 2, W - 124, rowH - 4, 26); ctx.fill(); ctx.strokeStyle = "#e0a526"; ctx.lineWidth = 4; ctx.stroke(); }
+    ctx.fillStyle = p.rare ? "#ffe7a3" : "#f4f2f8"; rr(ctx, 80, y + 14, 120, 120, 26); ctx.fill();
     ctx.fillStyle = "#000"; ctx.font = `70px ${EMOJI}`; ctx.textAlign = "center"; ctx.fillText(p.e, 140, y + 99);
-    ctx.fillStyle = k === 0 ? "#ff7a59" : "#1d1a35"; ctx.beginPath(); ctx.arc(84, y + 18, 20, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = p.rare ? "#e0a526" : k === 0 ? "#ff7a59" : "#1d1a35"; ctx.beginPath(); ctx.arc(84, y + 18, 20, 0, Math.PI * 2); ctx.fill();
     ctx.lineWidth = 5; ctx.strokeStyle = "#fff"; ctx.stroke();
     ctx.fillStyle = "#fff"; ctx.font = `800 20px ${FONT}`; ctx.fillText(String(k + 1), 84, y + 25);
+    const tx = priceTag(ctx, W - 80, y + 68, yen(p.price), p.rare);
     ctx.textAlign = "left"; ctx.font = `700 29px ${FONT}`; ctx.fillStyle = "#1d1b2e";
-    const lines = wrap(ctx, p.title, 600, 2);
+    const lines = wrap(ctx, p.title, Math.min(600, tx - 250), 2);
     lines.forEach((ln, j) => ctx.fillText(ln, 228, y + 58 + j * 38));
     const sy = y + 58 + lines.length * 38 + 2;
     ctx.font = `24px ${FONT}`; ctx.fillStyle = "#ffb300"; ctx.fillText(stars(p.rating), 228, sy);
     const sw = ctx.measureText(stars(p.rating)).width;
     ctx.fillStyle = "#6b6880"; ctx.font = `21px ${FONT}`; ctx.fillText(`${p.rating.toFixed(1)}（${p.reviews.toLocaleString("ja-JP")}件）`, 238 + sw, sy - 1);
-    const tx = priceTag(ctx, W - 80, y + 68, yen(p.price));
-    if (p.sale) { ctx.textAlign = "right"; ctx.font = `800 21px ${FONT}`; ctx.fillStyle = "#e0245e"; ctx.fillText(`${p.sale}%OFF`, W - 82, y + 126); }
+    if (p.rare) { ctx.textAlign = "right"; ctx.font = `800 21px ${FONT}`; ctx.fillStyle = "#b37800"; ctx.fillText("✨ 激レア 出現率約1%", W - 82, y + 126); }
+    else if (p.sale) { ctx.textAlign = "right"; ctx.font = `800 21px ${FONT}`; ctx.fillStyle = "#e0245e"; ctx.fillText(`${p.sale}%OFF`, W - 82, y + 126); }
     else if (p.badge?.type === "best") { ctx.textAlign = "right"; ctx.font = `800 21px ${FONT}`; ctx.fillStyle = "#b37800"; ctx.fillText("👑 ランキング1位", W - 82, y + 126); }
     ctx.textAlign = "left";
-    if (k < 4) { ctx.fillStyle = "#efedf4"; ctx.fillRect(228, y + rowH - 1, tx - 248, 2); }
+    if (k < 4 && !p.rare) { ctx.fillStyle = "#efedf4"; ctx.fillRect(228, y + rowH - 1, tx - 248, 2); }
   });
   // 合計（レシート風）
   const ty = top + 5 * rowH + 16;
   ctx.strokeStyle = "#d9d5e6"; ctx.lineWidth = 3; ctx.setLineDash([12, 10]);
   ctx.beginPath(); ctx.moveTo(80, ty); ctx.lineTo(W - 80, ty); ctx.stroke(); ctx.setLineDash([]);
   ctx.fillStyle = "#1d1b2e"; ctx.font = `700 28px ${FONT}`; ctx.fillText("合計（5点）", 84, ty + 62);
-  ctx.textAlign = "right"; ctx.font = `800 48px ${FONT}`; ctx.fillText(yen(list.total), W - 84, ty + 66);
-  // フッター
-  ctx.textAlign = "center"; ctx.fillStyle = "rgba(255,255,255,.9)"; ctx.font = `22px ${FONT}`;
-  ctx.fillText(`名前を入れるだけで作れる  ▶  ${siteLabel()}`, W / 2, 1168);
+  ctx.textAlign = "right"; fitFont(ctx, yen(list.total), 800, 48, 700, 28); ctx.fillText(yen(list.total), W - 84, ty + 66);
   return new Promise(res => cv.toBlob(b => res(b), "image/png"));
 }
 function siteLabel() {
@@ -647,7 +818,7 @@ function xLen(text) {
   return n;
 }
 function postText(list) {
-  const head = `${list.display}のほしい物リストができました🛍️`;
+  const head = list.rare ? `${list.display}のほしい物リストに✨激レア商品が入りました🛍️` : `${list.display}のほしい物リストができました🛍️`;
   const tail = `\n合計 ${yen(list.total)}\n\n${HASHTAG}\n${siteUrl()}`;
   for (const mode of ["full", "noun"]) {
     for (let k = 5; k >= 2; k--) {
@@ -665,42 +836,69 @@ const isMac = () => /Mac/i.test(navigator.platform || navigator.userAgent) && !i
 const canShareFile = file => !!(navigator.canShare && navigator.canShare({ files: [file] }));
 
 /* ---------- 状態 ---------- */
-let current = null, blobPromise = null, previewUrl = null;
+let current = null, share = null, cmp = null, previewUrl = null, cmpPreviewUrl = null;
 let wants = 0;
+
+function show(id) {
+  ["top", "result", "compare"].forEach(k => { $("#" + k).hidden = k !== id; });
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+function hintHTML() {
+  return isMobile()
+    ? "ポストボタンを押すと共有メニューが開きます。<b>X</b>を選ぶと画像と文章がそのまま入ります。"
+    : `ポストボタンを押すと<b>画像がコピー</b>されてXが開きます。投稿欄で <span class="kbd">${isMac() ? "⌘" : "Ctrl"}</span> + <span class="kbd">V</span> を押すと画像が貼り付けられます。`;
+}
+function shake(form, msg) {
+  form.classList.remove("shake"); void form.offsetWidth; form.classList.add("shake");
+  toast(msg);
+}
+const fontsReady = () => (document.fonts ? document.fonts.ready : Promise.resolve());
 
 function run(raw) {
   const name = normalize(raw);
   if (!name) {
     const f = document.activeElement && document.activeElement.form ? document.activeElement.form : $("#heroForm");
-    f.classList.remove("shake"); void f.offsetWidth; f.classList.add("shake");
-    toast("名前を入力してください");
-    return;
+    return shake(f, "名前を入力してください");
   }
-  current = makeList(name);
-  render(current);
-  $("#heroName").value = name; $("#navName").value = name;
-  $("#result").hidden = false; $("#top").hidden = true;
-  $("#shareHint").innerHTML = isMobile()
-    ? "ポストボタンを押すと共有メニューが開きます。<b>X</b>を選ぶと画像と文章がそのまま入ります。"
-    : `ポストボタンを押すと<b>画像がコピー</b>されてXが開きます。投稿欄で <span class="kbd">${isMac() ? "⌘" : "Ctrl"}</span> + <span class="kbd">V</span> を押すと画像が貼り付けられます。`;
-  blobPromise = (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => drawImage(current));
-  blobPromise.then(b => { if (previewUrl) URL.revokeObjectURL(previewUrl); previewUrl = URL.createObjectURL(b); $("#preview").src = previewUrl; });
-  window.scrollTo({ top: 0, behavior: "smooth" });
+  const list = current = makeList(name);
+  render(list);
+  $("#heroName").value = name; $("#navName").value = name; $("#cmpName").value = "";
+  $("#shareHint").innerHTML = hintHTML();
+  const blob = fontsReady().then(() => drawImage(list));
+  share = { text: () => postText(list), blob, file: fileName(list.name) };
+  blob.then(b => { if (previewUrl) URL.revokeObjectURL(previewUrl); previewUrl = URL.createObjectURL(b); $("#preview").src = previewUrl; });
+  show("result");
+  if (list.rare) setTimeout(confetti, 350);
+}
+
+function runCompare(rawA, rawB) {
+  const a = normalize(rawA), b = normalize(rawB);
+  if (!a || !b) return;
+  const c = cmp = makeCompare(a, b);
+  current = c.A;
+  renderCompare(c);
+  $("#cmpHint").innerHTML = hintHTML();
+  $("#navName").value = a; $("#heroName").value = a;
+  const blob = fontsReady().then(() => drawCompare(c));
+  share = { text: () => compareText(c), blob, file: fileName(`${c.A.name}_vs_${c.B.name}`) };
+  blob.then(bl => { if (cmpPreviewUrl) URL.revokeObjectURL(cmpPreviewUrl); cmpPreviewUrl = URL.createObjectURL(bl); $("#cmpPreview").src = cmpPreviewUrl; });
+  show("compare");
+  if (c.A.rare || c.B.rare) setTimeout(confetti, 350);
 }
 
 /* ---------- ポスト・保存 ---------- */
-function fileName() { return `hoshiimo_${current.name.replace(/[\\/:*?"<>|\s]/g, "_").slice(0, 20)}.png`; }
-function download(blob) {
+function fileName(n) { return `hoshiimo_${n.replace(/[\\/:*?"<>|\s]/g, "_").slice(0, 44)}.png`; }
+function download(blob, name) {
   const a = document.createElement("a");
-  a.href = URL.createObjectURL(blob); a.download = fileName();
+  a.href = URL.createObjectURL(blob); a.download = name;
   document.body.appendChild(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(a.href), 4000);
 }
 async function post() {
-  if (!current) return;
-  const text = postText(current);
-  const blob = await blobPromise;
-  const file = new File([blob], fileName(), { type: "image/png" });
+  if (!share) return;
+  const text = share.text();
+  const blob = await share.blob;
+  const file = new File([blob], share.file, { type: "image/png" });
   if (isMobile() && canShareFile(file)) {
     try { await navigator.share({ files: [file], text }); return; }
     catch (e) { if (e && e.name === "AbortError") return; }
@@ -712,21 +910,22 @@ async function post() {
   const intent = "https://x.com/intent/post?text=" + encodeURIComponent(text);
   const w = window.open(intent, "_blank");
   if (w) { try { w.opener = null; } catch (e) {} }
-  if (!copied) download(blob);
+  if (!copied) download(blob, share.file);
   showGuide(copied, !w, intent);
 }
 async function save() {
-  if (!current) return;
-  const blob = await blobPromise;
-  const file = new File([blob], fileName(), { type: "image/png" });
+  if (!share) return;
+  const blob = await share.blob;
+  const file = new File([blob], share.file, { type: "image/png" });
   if (isMobile() && canShareFile(file)) {
     try { await navigator.share({ files: [file] }); return; } catch (e) { if (e && e.name === "AbortError") return; }
   }
-  download(blob);
+  download(blob, share.file);
   toast("画像を保存しました");
 }
 function showGuide(copied, blocked, intent) {
   const key = isMac() ? "⌘" : "Ctrl";
+  $("#modalTitle").textContent = "Xにポストする";
   $("#modalBody").innerHTML = copied
     ? `<div class="step-ok"><span class="emj">✅</span><div><b>画像をコピーしました</b><br>Xの投稿画面で <span class="kbd">${key}</span> + <span class="kbd">V</span> を押すと、画像が貼り付けられます。</div></div>
        <p>文章と <b>${HASHTAG}</b> は入力済みです。画像を貼ったらそのままポストしてね。</p>`
@@ -737,6 +936,179 @@ function showGuide(copied, blocked, intent) {
   $("#modal").classList.add("show");
 }
 
+/* ---------- 激レアの演出 ---------- */
+function confetti() {
+  const box = document.createElement("div"); box.className = "confetti";
+  const set = ["✨", "🌟", "💛", "🎉", "⭐"];
+  for (let i = 0; i < 36; i++) {
+    const s = document.createElement("span"); s.className = "emj"; s.textContent = set[i % set.length];
+    s.style.left = Math.random() * 100 + "vw";
+    s.style.animationDuration = 1.8 + Math.random() * 1.6 + "s";
+    s.style.animationDelay = Math.random() * 0.6 + "s";
+    box.appendChild(s);
+  }
+  document.body.appendChild(box); setTimeout(() => box.remove(), 4200);
+  toast("✨ 激レア商品が出ました！（出現率 約1%）");
+}
+
+/* ---------- くらべる ---------- */
+function makeCompare(a, b) {
+  const A = makeList(a), B = makeList(b);
+  const same = A.name === B.name;
+  const shared = [A.theme, A.sub].filter((k, i, arr) => arr.indexOf(k) === i && (k === B.theme || k === B.sub));
+  const sameNouns = A.products.map(p => p.noun).filter(n => B.products.some(q => q.noun === n));
+  let score = 100;
+  if (!same) {
+    score = 22 + hash(SALT + "|pair|" + [A.name, B.name].sort().join("|")) % 61;
+    if (A.theme === B.theme) score += 14; else if (shared.length) score += 8;
+    score = Math.min(99, score + sameNouns.length * 5);
+  }
+  const comment = same ? "同じ名前です。相性はもちろん完璧です" : DATA.comments.compat.find(([min]) => score >= min)[1];
+  const win = A.total === B.total ? null : (A.total > B.total ? A : B);
+  return { A, B, same, shared, sameNouns, score, comment, win };
+}
+function sameText(c) {
+  if (c.sameNouns.length) return `かぶった商品：${c.sameNouns.join("、")}`;
+  if (c.shared.length) return `かぶった商品はなし。でも同じ「${c.shared.map(k => THEMES[k].label).join("・")}」の売り場をうろうろしています`;
+  return "かぶった商品はなし。まったく別の売り場にいるふたりです";
+}
+function compareText(c) {
+  const head = `${c.A.display}と${c.B.display}のほしい物リストをくらべました🛍️`;
+  const tail = `\n\n${HASHTAG}\n${siteUrl()}`;
+  const full = `${head}\n\n物欲の相性 ${c.score}%\n${c.A.display}：合計 ${yen(c.A.total)}\n${c.B.display}：合計 ${yen(c.B.total)}${tail}`;
+  if (xLen(full) <= X_LIMIT) return full;
+  const short = `${head}\n\n物欲の相性 ${c.score}%\n合計 ${yen(c.A.total)} vs ${yen(c.B.total)}${tail}`;
+  return xLen(short) <= X_LIMIT ? short : `ほしい物リストをくらべました🛍️\n物欲の相性 ${c.score}%${tail}`;
+}
+function renderCompare(c) {
+  const { A, B, win } = c;
+  $("#cmpTitle").textContent = `${A.display} vs ${B.display}`;
+  $("#meter").style.background = `conic-gradient(var(--coral) ${c.score * 3.6}deg, var(--line) 0)`;
+  $("#meter").innerHTML = `<div class="meter-in"><div><small>物欲の相性</small><b>${c.score}<i>%</i></b></div></div>`;
+  const facts = [`<div class="comment">${esc(c.comment)}</div>`];
+  facts.push(`<div class="fact"><span class="emj">💸</span><div>${win ? `物欲が強いのは <b>${esc(win.display)}</b>（差額 ${yen(Math.abs(A.total - B.total))}）` : "合計金額がまさかの同じ。物欲も互角です"}</div></div>`);
+  facts.push(`<div class="fact"><span class="emj">🎯</span><div>${esc(sameText(c))}</div></div>`);
+  if (A.rare || B.rare) facts.push(`<div class="fact"><span class="emj">✨</span><div><b>${esc([A, B].filter(x => x.rare).map(x => x.display).join("と"))}</b>のリストに激レア商品が入っています</div></div>`);
+  $("#cmpFacts").innerHTML = facts.join("");
+  $("#cmpGrid").innerHTML = [A, B].map(L => `
+    <div class="cmp-col${L === win ? " win" : ""}">
+      <div class="cmp-name"><h2>${esc(L.display)}${L === win ? `<span class="crown">👑 物欲王</span>` : ""}</h2><span>${yen(L.total)}</span></div>
+      ${L.products.map(p => `<div class="cmp-row${p.rare ? " rare" : ""}${c.sameNouns.includes(p.noun) && !c.same ? " same" : ""}"><span class="emj">${p.e}</span><div>${esc(p.title)}<small>${yen(p.price)}</small></div></div>`).join("")}
+    </div>`).join("");
+  $("#backList").textContent = `← ${A.display}のリストを見る`;
+}
+function drawCompare(c) {
+  const cv = $("#cv"), ctx = cv.getContext("2d");
+  const W = 1200, H = 1200;
+  drawFrame(ctx, W, H);
+  chip(ctx, 80, 150, "👥 ほしい物リストくらべ", "#ffe7df", "#c2482a");
+  const title = `${c.A.display} vs ${c.B.display}`;
+  ctx.fillStyle = "#1d1b2e"; ctx.textAlign = "left";
+  fitFont(ctx, title, 800, 46, W - 170, 24); ctx.fillText(title, 80, 244);
+  // 相性メーター
+  const cx = 186, cy = 376, R = 84;
+  ctx.lineWidth = 24; ctx.strokeStyle = "#efedf4"; ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.stroke();
+  ctx.strokeStyle = "#ff7a59"; ctx.lineCap = "round"; ctx.beginPath(); ctx.arc(cx, cy, R, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * c.score / 100); ctx.stroke(); ctx.lineCap = "butt";
+  ctx.textAlign = "center"; ctx.fillStyle = "#6b6880"; ctx.font = `700 18px ${FONT}`; ctx.fillText("物欲の相性", cx, cy - 20);
+  ctx.fillStyle = "#1d1b2e"; ctx.font = `800 50px ${FONT}`; ctx.fillText(`${c.score}%`, cx, cy + 32);
+  // ひとこと
+  const fx = 316, fw = W - 80 - fx - 16;
+  ctx.textAlign = "left"; ctx.fillStyle = "#1d1b2e"; ctx.font = `800 29px ${FONT}`;
+  const cl = wrap(ctx, c.comment, fw, 2);
+  cl.forEach((ln, j) => ctx.fillText(ln, fx, 322 + j * 40));
+  ctx.font = `600 23px ${FONT}`; ctx.fillStyle = "#4a4766";
+  const money = c.win ? `💸 物欲が強いのは ${c.win.display}（差額 ${yen(Math.abs(c.A.total - c.B.total))}）` : "💸 合計金額がまさかの同じ";
+  ctx.fillText(wrap(ctx, money, fw, 1)[0], fx, 322 + cl.length * 40 + 20);
+  ctx.fillText(wrap(ctx, "🎯 " + sameText(c), fw, 1)[0], fx, 322 + cl.length * 40 + 58);
+  // ふたりのリスト
+  const top = 492;
+  ctx.fillStyle = "#efedf4"; ctx.fillRect(W / 2 - 1, top, 2, 600);
+  [c.A, c.B].forEach((L, ci) => {
+    const x0 = ci ? W / 2 + 26 : 74, cw = W / 2 - 100;
+    const nm = (L === c.win ? "👑 " : "") + L.display;
+    ctx.textAlign = "left"; ctx.fillStyle = "#1d1b2e";
+    fitFont(ctx, nm, 800, 30, cw - 200, 16); ctx.fillText(nm, x0, top + 30);
+    ctx.textAlign = "right"; ctx.fillStyle = "#ff7a59";
+    fitFont(ctx, yen(L.total), 800, 30, 190, 16); ctx.fillText(yen(L.total), x0 + cw, top + 30);
+    ctx.strokeStyle = "#d9d5e6"; ctx.lineWidth = 2; ctx.setLineDash([8, 8]);
+    ctx.beginPath(); ctx.moveTo(x0, top + 50); ctx.lineTo(x0 + cw, top + 50); ctx.stroke(); ctx.setLineDash([]);
+    L.products.forEach((p, k) => {
+      const y = top + 66 + k * 106;
+      if (p.rare) { ctx.fillStyle = "#fff6da"; rr(ctx, x0 - 8, y - 6, cw + 16, 98, 18); ctx.fill(); }
+      ctx.fillStyle = p.rare ? "#ffe7a3" : "#f4f2f8"; rr(ctx, x0, y, 84, 84, 20); ctx.fill();
+      ctx.fillStyle = "#000"; ctx.textAlign = "center"; ctx.font = `50px ${EMOJI}`; ctx.fillText(p.e, x0 + 42, y + 60);
+      ctx.textAlign = "left"; ctx.fillStyle = c.sameNouns.includes(p.noun) && !c.same ? "#c2482a" : "#1d1b2e"; ctx.font = `700 22px ${FONT}`;
+      const lines = wrap(ctx, p.title, cw - 104, 2);
+      lines.forEach((ln, j) => ctx.fillText(ln, x0 + 100, y + 28 + j * 29));
+      ctx.fillStyle = "#ff7a59"; ctx.font = `800 22px ${FONT}`;
+      ctx.fillText(yen(p.price) + (p.rare ? "  ✨激レア" : ""), x0 + 100, y + 30 + lines.length * 29);
+    });
+  });
+  return new Promise(res => cv.toBlob(b => res(b), "image/png"));
+}
+function openCmpModal() {
+  $("#modalTitle").textContent = "ふたりでくらべる";
+  $("#modalBody").innerHTML = `<p>ふたりの名前を入れると、ほしい物リストを並べて「物欲の相性」を出します。</p>
+    <form id="cmpForm2" class="cin-form" autocomplete="off">
+      <input class="cin" id="cmpA" maxlength="20" placeholder="ひとり目の名前" value="${esc(normalize($("#heroName").value))}">
+      <input class="cin" id="cmpB" maxlength="20" placeholder="ふたり目の名前">
+      <button class="btn btn-coral btn-lg" type="submit">くらべる</button>
+    </form>`;
+  $("#modalFoot").innerHTML = "";
+  $("#modal").classList.add("show");
+  setTimeout(() => ($("#cmpA").value ? $("#cmpB") : $("#cmpA")).focus(), 60);
+}
+
+/* ---------- 商品の詳細 ---------- */
+function openDetail(k) {
+  const p = current && current.products[k];
+  if (!p) return;
+  const it = ITEMS[p.idx], C = DATA.comments;
+  const r = rng(hash(SALT + "|detail|" + current.name + "|" + p.noun));
+  const pk = arr => arr[Math.floor(r() * arr.length)];
+  const draw = (arr, n) => { const a = [...arr], out = []; while (out.length < n && a.length) out.push(a.splice(Math.floor(r() * a.length), 1)[0]); return out; };
+  const about = [`【内容】${p.title}`];
+  if (p.own && (p.isOdd || p.rare)) about.push(`【担当者より】${p.own}`);
+  else if (THEMES[p.home]) about.push(`【人気の売り場】${THEMES[p.home].label}`);
+  about.push(...draw(C.about, 2));
+  const themeRv = (C.theme[p.home] || []).filter(x => x.startsWith("レビュー：")).map(x => [5, x.slice(5)]);
+  const rvs = p.rare ? [[5, "本当に届きました。今でも信じられません"]] : themeRv.length && !p.isOdd ? [pk(themeRv)] : [];
+  rvs.push(...draw(C.reviews, 3 - rvs.length));
+  const ago = () => { const d = new Date(); d.setDate(d.getDate() - 1 - Math.floor(r() * 300)); return `${d.getFullYear()}/${d.getMonth() + 1}/${d.getDate()}`; };
+  const info = [
+    ["ブランド", "ほしいもセレクト"],
+    ["商品番号", "HM-" + String(hash(p.noun) % 1000000).padStart(6, "0")],
+    ["発売日", p.rare ? "不明（伝説）" : `${2019 + Math.floor(r() * 8)}年${1 + Math.floor(r() * 12)}月`],
+    ["原産国", p.rare ? "不明" : pk(["日本", "どこか", "地球", "たぶん日本", "ほしいも倉庫"])],
+    ["重さ", p.rare ? "測定不能" : pk(["思ったより重い", "思ったより軽い", "ちょうどいい", "片手で持てる", "両手で持てる"])],
+    ["ほしい度", p.rare ? "★★★★★★★" : "★".repeat(3 + Math.floor(r() * 3))],
+  ];
+  $("#dbox").innerHTML = `
+    <button class="dclose" data-act="dclose" aria-label="閉じる">✕</button>
+    <div class="dgrid">
+      <div><div class="dimg${p.rare ? " rare" : ""}"><span class="emj">${p.e}</span></div></div>
+      <div class="dinfo">
+        ${labelsHTML(p)}
+        <h2>${esc(p.title)}</h2>
+        <div class="rate"><span class="sc"><span class="st">★</span>${p.rating.toFixed(1)}</span><span class="st">${stars(p.rating)}</span><span>${p.reviews.toLocaleString("ja-JP")}件のレビュー</span></div>
+        <div class="tagbox"><span class="tag" id="dprice"><small>￥</small>${p.price.toLocaleString("ja-JP")}</span></div>
+        ${p.sale ? `<div class="was" id="dwas">通常 <s>${yen(p.ref)}</s>（${p.sale}%OFF）</div>` : ""}
+        <div class="ship"><span class="emj">🚚</span> ${p.joke ? esc(p.joke) : delivery(p.days)}</div>
+        <div class="dsec"><h3><span class="emj">📦</span>サイズ・種類</h3><div class="vars">${it.v.map(([s, pr], i) => `<button class="var${i === p.vi ? " on" : ""}" data-act="var" data-price="${pr}" data-orig="${i === p.vi ? 1 : 0}">${esc(s)}<small>${yen(pr)}</small></button>`).join("")}</div></div>
+        <div class="dsec"><h3><span class="emj">📝</span>この商品について</h3><ul class="about">${about.map(a => `<li>${esc(a)}</li>`).join("")}</ul></div>
+        <div class="dsec"><h3><span class="emj">🏷️</span>製品情報</h3><table class="spec">${info.map(([a, b]) => `<tr><th>${a}</th><td>${esc(b)}</td></tr>`).join("")}</table></div>
+        <div class="dsec"><h3><span class="emj">🗣️</span>買った人の声</h3>${rvs.map(([st, t]) => `<div class="rv"><div class="h"><span class="st">${"★".repeat(st)}${"☆".repeat(5 - st)}</span>${esc(pk(C.reviewers))} ・ ${ago()}</div>${esc(t)}</div>`).join("")}</div>
+        <div class="dbuy"><button class="btn btn-coral" data-act="want"><span class="emj">💗</span>ほしい！</button><button class="btn btn-ghost" data-act="dclose">閉じる</button></div>
+      </div>
+    </div>`;
+  $("#detail").classList.add("show");
+  $("#dbox").scrollTop = 0;
+}
+function pickVariant(el) {
+  el.parentElement.querySelectorAll(".var").forEach(v => v.classList.toggle("on", v === el));
+  $("#dprice").innerHTML = `<small>￥</small>${Number(el.dataset.price).toLocaleString("ja-JP")}`;
+  const was = $("#dwas"); if (was) was.style.display = el.dataset.orig === "1" ? "" : "none";
+}
 /* ---------- トップの売り場カード ---------- */
 function renderCards() {
   const titles = {
@@ -758,10 +1130,10 @@ function toast(msg) {
   clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove("show"), 2600);
 }
 function backToTop(focus) {
-  $("#result").hidden = true; $("#top").hidden = false;
-  window.scrollTo({ top: 0, behavior: "smooth" });
+  show("top");
   if (focus) setTimeout(() => { const i = $("#heroName"); i.focus(); i.select(); }, 250);
 }
+const closeModals = () => { $("#modal").classList.remove("show"); $("#detail").classList.remove("show"); };
 const WANT_MSG = ["ほしい度が上がりました", "その気持ち、わかります", "ほしい物リストに思いが届きました", "でも実際には買えません", "ほしい度がMAXです"];
 
 document.addEventListener("click", e => {
@@ -776,19 +1148,40 @@ document.addEventListener("click", e => {
   else if (act === "again") backToTop(true);
   else if (act === "close") $("#modal").classList.remove("show");
   else if (act === "focus") { $("#heroName").focus(); window.scrollTo({ top: 0, behavior: "smooth" }); }
+  else if (act === "detail") openDetail(Number(el.dataset.k));
+  else if (act === "dclose") $("#detail").classList.remove("show");
+  else if (act === "var") pickVariant(el);
+  else if (act === "cmpopen") openCmpModal();
+  else if (act === "cmpfocus") { $("#cmpBox").scrollIntoView({ behavior: "smooth", block: "center" }); setTimeout(() => $("#cmpName").focus(), 300); }
+  else if (act === "backlist") { if (cmp) run(cmp.A.name); }
 });
-$("#modal").addEventListener("click", e => { if (e.target.id === "modal") $("#modal").classList.remove("show"); });
-document.addEventListener("keydown", e => { if (e.key === "Escape") $("#modal").classList.remove("show"); });
+["modal", "detail"].forEach(id => $("#" + id).addEventListener("click", e => { if (e.target.id === id) $("#" + id).classList.remove("show"); }));
+document.addEventListener("keydown", e => { if (e.key === "Escape") closeModals(); });
+document.addEventListener("submit", e => {
+  if (e.target.id !== "cmpForm2") return;
+  e.preventDefault();
+  const a = $("#cmpA").value, b = $("#cmpB").value;
+  if (!normalize(a) || !normalize(b)) return shake(e.target, "ふたりの名前を入れてください");
+  $("#modal").classList.remove("show");
+  runCompare(a, b);
+});
 $("#heroForm").addEventListener("submit", e => { e.preventDefault(); run($("#heroName").value); });
 $("#navForm").addEventListener("submit", e => { e.preventDefault(); run($("#navName").value); });
+$("#cmpForm").addEventListener("submit", e => {
+  e.preventDefault();
+  const b = $("#cmpName").value;
+  if (!normalize(b)) return shake(e.target, "くらべる相手の名前を入れてください");
+  runCompare(current.name, b);
+});
 $("#cartBtn").addEventListener("click", () => toast("カートは空です（ここでは何も買えません）"));
 $("#wantBtn").addEventListener("click", () => toast(wants ? `これまでに${wants}回「ほしい！」しました` : "気になる商品に「ほしい！」を押してみてね"));
 document.querySelectorAll(".chips a").forEach(a => a.addEventListener("click", e => { e.preventDefault(); toast("名前を入れると、あなた専用の売り場ができます"); }));
 document.querySelectorAll(".logo").forEach(l => l.addEventListener("click", e => { if (current) { e.preventDefault(); backToTop(false); } }));
 
 renderCards();
-const q = new URLSearchParams(location.search).get("n");
-if (q) run(q);
+const qs = new URLSearchParams(location.search);
+if (qs.get("n") && qs.get("vs")) runCompare(qs.get("n"), qs.get("vs"));
+else if (qs.get("n")) run(qs.get("n"));
 })();
 </script>
 </body>

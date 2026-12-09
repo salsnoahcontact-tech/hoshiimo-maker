@@ -55,7 +55,11 @@ def nice_price(v: float) -> int:
         return int(round(v / 500.0)) * 500 - 20
     if v < 100000:
         return int(round(v / 1000.0)) * 1000 - 200
-    return int(round(v / 10000.0)) * 10000 - 2000
+    if v < 1000000:
+        return int(round(v / 10000.0)) * 10000 - 2000
+    # 激レア枠など桁が大きいものは、上から2桁で丸める（例：380,000,000円）
+    unit = 10 ** (len(str(int(v))) - 2)
+    return int(round(v / unit)) * unit
 
 
 def parse():
@@ -81,7 +85,7 @@ def parse():
                 continue
             tag_list = [t.strip() for t in tags.split(",") if t.strip()]
             for t in tag_list:
-                if t != "surreal" and t not in THEMES:
+                if t not in ("surreal", "rare") and t not in THEMES:
                     errors.append(f"{path.name}:{ln} 不明なタグ: {t}")
             variants = []
             for i, s in enumerate([s.strip() for s in specs.split("/") if s.strip()]):
@@ -117,7 +121,8 @@ def main():
 
     total = sum(len(it["v"]) for it in nouns)
     surreal = [it for it in nouns if "surreal" in it["t"]]
-    print(f"名詞: {len(nouns)}種 / 商品（名詞×仕様）: {total}件 / うちシュール枠: {sum(len(i['v']) for i in surreal)}件")
+    rare = [it for it in nouns if "rare" in it["t"]]
+    print(f"名詞: {len(nouns)}種 / 商品（名詞×仕様）: {total}件 / うちシュール枠: {sum(len(i['v']) for i in surreal)}件 / 激レア枠: {sum(len(i['v']) for i in rare)}件")
     for key, (label, _) in THEMES.items():
         n = sum(1 for it in nouns if key in it["t"])
         print(f"  {label:<10} {n:>3}種")
